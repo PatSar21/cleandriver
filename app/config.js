@@ -1,7 +1,7 @@
 /* CleanDriver config.
    Verbindung zum Supabase-Projekt "cleandriver" (eu-central-1, Frankfurt).
    Der Publishable Key darf öffentlich im Browser stehen — jede Tabelle ist per
-   Row Level Security geschützt (siehe supabase_setup.sql).
+   Row Level Security geschützt (siehe docs/supabase_setup.sql).
    Google-/Apple-Login bleiben aus, bis die Anbieter in Supabase eingerichtet sind. */
 window.CLEANDRIVER_CONFIG = {
   SUPABASE_URL: "https://kzghvpermkhlcqsqpyon.supabase.co",
