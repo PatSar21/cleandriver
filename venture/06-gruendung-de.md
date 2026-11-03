@@ -32,7 +32,7 @@
 
 | Programm | Passt es? |
 |---|---|
-| Gründungszuschuss (Agentur für Arbeit) | Setzt u. a. einen Restanspruch auf Arbeitslosengeld I voraus und ist eine Ermessensleistung. **Falls du ALG I beziehst oder Anspruch hast: vor der Gewerbeanmeldung** mit der Agentur für Arbeit sprechen – die Reihenfolge ist entscheidend. ⚠ Voraussetzungen aktuell prüfen |
+| Gründungszuschuss (Agentur für Arbeit) | **Für dich relevant (ALG I).** Ablauf und Voraussetzungen in `10-gruendungszuschuss.md`. ⚠ Voraussetzungen aktuell prüfen |
 | EXIST-Gründerstipendium | An Hochschulen gebunden – für dich vermutlich **nein** |
 | KfW-Gründerkredite (z. B. ERP-Förderkredit Gründung) | **möglich**, über die Hausbank; Konditionen ⚠ aktuell prüfen |
 | Berliner Förderung (IBB / IBB Ventures) | **möglich** – Programme wechseln häufig, aktuelle Liste bei der IBB ansehen |

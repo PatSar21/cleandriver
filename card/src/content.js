@@ -20,7 +20,7 @@ export const CONTENT = {
     nav: { work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
     hero: {
       eyebrow: "Digitale Visitenkarte",
-      role: "Senior Full Cycle Sales Manager & Gründer",
+      role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
         "Seit zwanzig Jahren im Vertrieb — und nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
       saveContact: "Kontakt speichern",
@@ -107,7 +107,7 @@ export const CONTENT = {
     nav: { work: "Projects", career: "Career", contact: "Contact", write: "Write" },
     hero: {
       eyebrow: "Digital business card",
-      role: "Senior Full Cycle Sales Manager & Founder",
+      role: "Founder & Full-Cycle Sales Expert",
       tagline:
         "Twenty years in sales — and on the side I build the products I kept wishing existed.",
       saveContact: "Save contact",
@@ -194,7 +194,7 @@ export const CONTENT = {
 
 export const CAREER = [
   {
-    from: "06/2026", to: null, company: "hey circle — Reusable Packaging",
+    from: "06/2026", to: "09/2026", company: "hey circle — Reusable Packaging",
     role: { de: "Senior Full Cycle Sales Manager", en: "Senior Full Cycle Sales Manager" },
     body: {
       de: "Mehrwegverpackungen statt Karton: der komplette Vertriebszyklus von der ersten Ansprache bis zum Abschluss.",

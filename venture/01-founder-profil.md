@@ -26,13 +26,12 @@ falsch ist, bitte korrigieren – die ganze Ideenbewertung hängt daran.
 - **Produktdesign/Industrie-Design** (falls haptisches Produkt): nicht in deinem Werdegang →
   freiberuflich einkaufen.
 
-## Harte Randbedingungen (vor allem anderen klären)
+## Randbedingungen (von dir bestätigt, Stand 03.11.2026)
 
-1. **Kein Arbeitgeber** (bestätigt) → keine Nebentätigkeits- oder Wettbewerbsfragen.
-2. **Zeitbudget:** Wie viele Stunden pro Woche realistisch? (offen – Vollzeit möglich?)
-3. **Einkommen in der Anlaufphase:** Wovon lebst du die ersten Monate? Bestimmt, wie schnell Umsatz nötig ist und ob z. B. Gründungszuschuss in Frage kommt.
-4. **Kapital:** Wie viel Eigenkapital kannst du verlieren, ohne dass es weh tut?
-   (Annahme: 5.000–15.000 €)
-5. **Ziel:** Lifestyle-Business (Gewinn, Freiheit) oder Venture-Scale (Investoren, Wachstum)?
-
-→ Die Punkte 2–5 sind offen. Sie verändern die Empfehlung in `02-ideen-scan.md`.
+| Punkt | Antwort | Folge für den Plan |
+|---|---|---|
+| Arbeitgeber | keiner (hey circle bis 09/2026) | keine Nebentätigkeits- oder Wettbewerbsfragen |
+| Zeit | **Vollzeit** | 90-Tage-Plan ist realistisch, Gates früher erreichbar |
+| Einkommen | **ALG I** | Gründungszuschuss prüfen – Reihenfolge der Schritte ist entscheidend (`10-gruendungszuschuss.md`) |
+| Kapital | **5.000 €** | nur Modelle mit kleinem Startkapital; Ware erst nach Vorbestellung |
+| Ziel | **profitables Geschäft für dich** | kein Investorenpfad nötig; Kennzahl Nr. 1 ist dein Gewinn pro Monat |

@@ -61,15 +61,25 @@ Verbindet die bestehende App mit einem physischen Abo (MOODBOWL-Rezeptur- und Ei
 
 Verworfen auf deinen Wunsch: Mehrweg-/Verpackungsideen (ehemals D).
 
-## Empfehlung (vorläufig)
+## Empfehlung (angepasst an Vollzeit, ALG I, 5.000 €, Ziel Profitabilität)
 
 **B als Geldmaschine und Lernlabor, A als eigentliches Produkt – in genau dieser Reihenfolge,
 aber verbunden:** Die ersten Kunden des Vertriebsstudios sind Vertriebsteams, die auf Messen
 gehen. Du lernst ihre Lead-Probleme aus erster Hand und validierst A mit echten Käufern,
 während B schon Geld bringt.
 
+Warum das zu deinen Randbedingungen passt:
+- **5.000 € reichen für B vollständig** (Werkzeuge, Website, Reisen zu Kunden). A startet erst,
+  wenn Vorbestellungen die erste Kleinserie bezahlen – dein Kapital wird nicht in Lager gebunden.
+- **Profitabel für dich:** B verdient ab dem ersten Kunden. A ist der zweite Umsatzstrom, der
+  später unabhängig von deinen Stunden wird.
+- **Gründungszuschuss:** Für den Antrag brauchst du ein Konzept, das nachvollziehbar deinen
+  Lebensunterhalt tragen kann. Ein Dienstleistungsmodell mit klaren Tagessätzen lässt sich
+  dafür einfacher plausibel rechnen als ein Produkt ohne Verkaufshistorie.
+  ⚠ Die Tragfähigkeit beurteilt die fachkundige Stelle, nicht ich.
+
 C, E: parken. Nicht löschen – im Entscheidungs-Log mit Begründung festhalten.
 
-**Was diese Empfehlung kippen würde:** < 5 h/Woche Zeit (dann nur A, langsam),
-Venture-Ambition mit Investoren (dann A von Anfang an als SaaS denken, B weglassen),
-oder Validierung zeigt keine Zahlungsbereitschaft (siehe Abbruchkriterien).
+**Was diese Empfehlung kippen würde:** Die Validierung zeigt keine Zahlungsbereitschaft für B
+(dann direkt A mit Vorverkauf testen), oder in den Interviews zeigt sich ein deutlich
+stärkeres Problem, das keine der Ideen trifft.

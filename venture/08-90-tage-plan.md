@@ -1,11 +1,12 @@
 # 08 – 90-Tage-Plan (13 Wochen)
 
-Zeitbudget noch offen (bei Vollzeit geht es schneller – Plan dann mit Claude straffen), Empfehlung B → A aus `02-ideen-scan.md`.
+Vollzeit, 5.000 € Startkapital, ALG I, Ziel: profitables Geschäft. Empfehlung B → A aus `02-ideen-scan.md`.
 Bei anderer Entscheidung den Plan mit Claude neu ableiten lassen.
 
 ## Woche 0 – Fundament (diese Woche)
-- [ ] Falls ALG-I-Anspruch: Gründungszuschuss **vor** Gewerbeanmeldung klären
-- [ ] Die offenen Randbedingungen (Punkte 2–5) in `01-founder-profil.md` beantworten
+- [ ] Restanspruch ALG I im Bescheid nachsehen (Tage) → `10-gruendungszuschuss.md`
+- [ ] Termin bei deiner Vermittlungsfachkraft: Gründungsabsicht ansprechen, Antragsunterlagen holen
+- [ ] **Kein Gewerbe anmelden, keine bezahlten Aufträge annehmen**, bevor der Antrag gestellt ist
 - [ ] Entscheidung: welches bestehende Projekt pausiert wird → `logs/entscheidungen.md`
 - [ ] Abbruchkriterien in `03-validierung.md` auf deine Werte setzen
 
@@ -22,6 +23,7 @@ Bei anderer Entscheidung den Plan mit Claude neu ableiten lassen.
 - [ ] Bestehende Visitenkarte (`card/`) zur Team-Version erweitern – nur was Piloten wirklich brauchen
 - [ ] 2–3 bezahlte Piloten anbieten (z. B. eine konkrete Messe eines Kunden)
 - [ ] Rechtsform-Gespräch mit Steuerberater/IHK
+- [ ] Businessplan + Tragfähigkeitsbescheinigung fertig, Gründungszuschuss beantragen (Zeitpunkt so wählen, dass genug Restanspruch bleibt)
 - **Gate 2 (Ende Woche 8):** ≥ 1 bezahlter Pilot oder Vorbestellung?
 
 ## Monat 3 – Liefern und lernen (Woche 9–13)

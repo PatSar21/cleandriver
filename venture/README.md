@@ -22,6 +22,7 @@ nicht auf generischen Gründer-Tipps.
 | [`07-kennzahlen.md`](07-kennzahlen.md) | Unit Economics, Nordstern-Kennzahl, Wochen-Dashboard |
 | [`08-90-tage-plan.md`](08-90-tage-plan.md) | 13 Wochen mit Entscheidungs-Gates |
 | [`09-pitch-und-kapital.md`](09-pitch-und-kapital.md) | Bootstrapping vs. Kapital, One-Pager, Pitch-Struktur |
+| [`10-gruendungszuschuss.md`](10-gruendungszuschuss.md) | Gründung aus ALG I: Ablauf, Reihenfolge, Unterlagen, Businessplan-Gliederung |
 | [`logs/`](logs/) | Interview-Log, Entscheidungs-Log, Wochen-Reviews (wächst mit) |
 
 ## Claude-Skills (im Repo unter `.claude/skills/`)
