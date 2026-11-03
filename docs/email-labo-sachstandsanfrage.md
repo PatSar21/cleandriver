@@ -1,6 +1,6 @@
 # Entwurf: E-Mail an das LABO – Sachstandsanfrage mit Fristsetzung (Feststellungsantrag § 10 PBefG)
 
-> **Status:** Als Antwortentwurf im Gmail-Konto angelegt (Thread „Antrag auf Entscheidung nach § 10 PBefG – Vermittlungsplattform „CleanDriver""), **nicht versendet**.
+> **Status:** Am 03.11.2026 über Gmail (patrick.sarpen21@gmail.com) als Antwort im Antrags-Thread an betriebspruefungen@labo.berlin.de, cc poststelle@labo.berlin.de, **versendet**. Versand über IONOS (hallo@cleandriver) erfolgt durch Patrick selbst.
 >
 > **Fakten aus dem Postfach (Stand 03.11.2026):**
 > - Antrag per E-Mail versendet am **20.08.2026** von patrick.sarpen21@gmail.com an betriebspruefungen@labo.berlin.de, cc poststelle@labo.berlin.de; Anlagen (AGB-v3-Entwurf, Buchungsablauf) am selben Tag nachgereicht.
