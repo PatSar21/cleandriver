@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Netlify local
+.netlify/
+
+# Local dev preview server (not needed for hosting)
+serve.ps1

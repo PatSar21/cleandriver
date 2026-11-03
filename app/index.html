@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanDriver — get your car out of the blue zone, safe.</title>
+  <meta name="description" content="Festival over? Don't drive drunk. Book a sober CleanDriver to get your car out of the blue zone and you home safe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#07040f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)CD.closeAuth()">
+    <div class="modal">
+      <button class="modal-x" onclick="CD.closeAuth()" aria-label="Close">×</button>
+      <div class="brand" style="justify-content:center;margin-bottom:6px"><span class="dot"></span></div>
+      <h3 class="modal-title" data-i18n="auth_title">Sign in to CleanDriver</h3>
+      <p class="modal-sub" data-i18n="auth_sub">Get home safe — or start earning as a clean driver.</p>
+
+      <label class="agb-check">
+        <input type="checkbox" id="agb-accept" onchange="CD.agbChanged()" />
+        <span data-i18n="agb_accept">Ich akzeptiere die AGB und die Datenschutzerklärung.</span>
+      </label>
+      <p class="agb-links">
+        <a href="#" onclick="CD.closeAuth();go('agb');return false" data-i18n="agb_link">AGB lesen</a> ·
+        <a href="#" onclick="CD.closeAuth();go('datenschutz');return false" data-i18n="dsgvo_link">Datenschutz lesen</a>
+      </p>
+
+      <form onsubmit="return CD.authEmail(event)">
+        <input class="input" id="auth-email" type="email" placeholder="you@email.com" autocomplete="email" required />
+        <button class="btn btn-cyan btn-block" id="auth-email-btn" type="submit" style="margin-top:10px" data-i18n="auth_email" disabled>Continue with email</button>
+      </form>
+
+      <div class="auth-or"><span data-i18n="auth_or">or</span></div>
+
+      <button class="btn btn-google btn-block" id="auth-google-btn" onclick="CD.authGoogle()" disabled>
+        <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 2.9-2.2 5.3-4.7 7l7.2 5.6c4.2-3.9 6.6-9.6 6.6-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.5l-7.2-5.6c-2 1.4-4.6 2.2-8.1 2.2-6.4 0-11.8-3.7-13.6-9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        <span data-i18n="auth_google">Continue with Google</span>
+      </button>
+      <button class="btn btn-apple btn-block" id="auth-apple-btn" onclick="CD.authApple()" disabled>
+        <svg width="15" height="15" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span data-i18n="auth_apple">Continue with Apple</span>
+      </button>
+      <p class="modal-fine">We'll email you a secure login link — no password needed.</p>
+    </div>
+  </div>
+
+  <!-- BOOKING CONSENT / SAFETY CHECKLIST MODAL (shown before every booking) -->
+  <div class="modal-overlay" id="consent-modal" onclick="if(event.target===this)CD.closeConsent()">
+    <div class="modal consent-modal">
+      <button class="modal-x" onclick="CD.closeConsent()" aria-label="Close">×</button>
+      <h3 class="modal-title" data-i18n="consent_title">Vor der Buchung bestätigen</h3>
+      <p class="modal-sub" data-i18n="consent_sub">Bitte bestätige jeden Punkt. Das sichert alle Beteiligten ab — CleanDriver vermittelt nur und ist nicht Vertragspartei der Fahrt.</p>
+      <form onsubmit="return CD.submitConsent(event)">
+        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i1">Der Fahrer besitzt einen gültigen Führerschein der passenden Klasse.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i2">Der Fahrer ist nüchtern (0,0 ‰) und fahrtüchtig.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i3">Der Fahrzeughalter erlaubt dem Fahrer ausdrücklich, das Fahrzeug zu führen.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i4">Die Kfz-Haftpflicht des Fahrzeugs deckt auch fahrzeugfremde Fahrer ab.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i5">Mir ist bewusst: Die Fahrt erfolgt auf eigenes Risiko; CleanDriver haftet nicht für ihren Verlauf.</span></label>
+        <button class="btn btn-cyan btn-block" id="consent-submit" type="submit" disabled style="margin-top:16px" data-i18n="consent_submit">Verbindlich bestätigen &amp; buchen</button>
+      </form>
+      <p class="modal-fine" data-i18n="consent_fine">Mit dem Bestätigen erklärst du diese Angaben als zutreffend; die Bestätigung wird mit Zeitstempel gespeichert. Es gelten die AGB.</p>
+    </div>
+  </div>
+
+  <!-- offline / low-signal banner -->
+  <div class="net-banner" id="net-banner">📴 You're offline — we'll keep the app running and send your messages the moment signal returns.</div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand" onclick="go('home')">
+        <span class="dot"></span>
+        <span class="neon">Clean<b>Driver</b></span>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" id="lang-switch"><!-- language selector, filled by app.js --></div>
+        <div class="nav-links" id="nav-actions"><!-- filled by app.js --></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME SCREEN -->
+  <main id="screen-home" class="app-screen active">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><span class="live"></span> <span data-i18n="hero_eyebrow">Festival season is live</span></span>
+        <h1>
+          <span class="g1" data-i18n="hero_t1">Too tipsy to drive?</span><br />
+          <span class="g2" data-i18n="hero_t2">A clean driver takes you home.</span>
+        </h1>
+        <p class="lead" data-i18n="hero_lead">The party's over and your car is stuck in the blue zone. Book a sober, vetted CleanDriver to drive your car — and you — safely out. Or sign up to drive and earn.</p>
+        <div class="hero-cta">
+          <button class="btn btn-cyan" onclick="login('browse')" data-i18n="hero_find">Find a clean driver</button>
+          <button class="btn btn-pink" onclick="login('offer')" data-i18n="hero_offer">Offer to drive</button>
+        </div>
+
+        <div class="trust">
+          <div class="item"><span class="ic">✓</span> <span data-i18n="trust_1">Sober, real people</span></div>
+          <div class="item"><span class="ic">✓</span> <span data-i18n="trust_2">Your own car, you in it</span></div>
+          <div class="item"><span class="ic">✓</span> <span data-i18n="trust_3">Email or Google sign-in</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDING PRINCIPLE -->
+    <section class="section principle">
+      <div class="wrap">
+        <div class="principle-card">
+          <span class="eyebrow"><span class="live"></span> <span data-i18n="prin_eyebrow">Our guiding principle</span></span>
+          <h2 data-i18n="prin_h">One community, one goal: everyone gets home safe.</h2>
+          <p data-i18n="prin_p">CleanDriver runs on honesty, common sense, and looking out for one another. Drivers and riders here aren't strangers passing through — you're part of a collective that turns a risky night into a safe way home. Be truthful. Be reasonable. Take care of each other. That's the whole deal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <h2 data-i18n="how_h">Out of the blue zone in 3 steps</h2>
+        <p class="sub" data-i18n="how_sub">No app to download. Sign in, find your festival, get home safe.</p>
+        <div class="steps">
+          <div class="card cyan">
+            <div class="num">1</div>
+            <h3 data-i18n="how1_h">Pick your festival</h3>
+            <p data-i18n="how1_p">Browse sober drivers available at your festival tonight, with their price up front.</p>
+          </div>
+          <div class="card purple">
+            <div class="num">2</div>
+            <h3 data-i18n="how2_h">Message a driver</h3>
+            <p data-i18n="how2_p">Found someone? Chat right here on the site to agree where to meet in the blue zone.</p>
+          </div>
+          <div class="card pink">
+            <div class="num">3</div>
+            <h3 data-i18n="how3_h">Get home safe</h3>
+            <p data-i18n="how3_p">They drive your car — with you in it — out of the parking and home. Simple.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:46px;">
+          <button class="btn btn-cyan" onclick="login('browse')" data-i18n="how_cta">Get started</button>
+          <div style="margin-top:16px;">
+            <button class="join-link" onclick="login('browse')" data-i18n="member_link">Free to join — get started →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-links">
+          <button class="footer-link" onclick="CD.openFaq()" data-i18n="footer_help">Help &amp; FAQ</button>
+          <button class="footer-link" onclick="go('impressum')">Impressum</button>
+          <button class="footer-link" onclick="go('datenschutz')">Datenschutz</button>
+          <button class="footer-link" onclick="go('agb')">AGB</button>
+          <button class="footer-link" onclick="go('widerruf')">Widerruf</button>
+        </div>
+        CleanDriver · Drive clean, get home safe · © <span id="yr"></span><br />
+        Never drink and drive. CleanDriver connects you with sober drivers — always confirm details before you meet.
+      </div>
+    </footer>
+  </main>
+
+  <!-- BROWSE SCREEN -->
+  <main id="screen-browse" class="app-screen">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 id="browse-title">Clean drivers near the blue zone</h1>
+        <p id="browse-sub">Sober drivers ready to get your car — and you — home safe. Pick your festival.</p>
+      </div>
+      <div class="browse-toggle svc-toggle" id="svc-toggle"></div>
+      <div class="browse-toggle" id="browse-toggle"></div>
+      <div class="filters" id="festival-filters"></div>
+      <div class="grid" id="driver-grid"></div>
+    </div>
+  </main>
+
+  <!-- OFFER SCREEN -->
+  <main id="screen-offer" class="app-screen">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 data-i18n="off_h">Offer to drive</h1>
+        <p data-i18n="off_sub">List yourself as a clean driver. Tell festival-goers where you'll be and what you charge.</p>
+      </div>
+      <form class="form-card" id="offer-form" onsubmit="return CD.submitOffer(event)">
+        <div class="browse-toggle svc-toggle" id="svc-toggle-of" style="margin-bottom:16px"></div>
+        <div class="field">
+          <label for="of-festival" data-i18n="off_qf">Which festival?</label>
+          <select class="select" id="of-festival" required>
+            <option value="" disabled selected data-i18n="off_choose">Choose a festival…</option>
+          </select>
+          <input class="input" id="of-festival-custom" placeholder="Type the festival name" data-i18n-ph="off_customph" style="display:none; margin-top:10px" />
+          <button type="button" class="add-fest-btn" onclick="CD.showAddFestival()" data-i18n="off_addbtn">➕ Add a festival that's not listed</button>
+          <input class="input" id="of-city" placeholder="Type your city" data-i18n-ph="svc_cityph" style="display:none" />
+        </div>
+        <div class="field">
+          <label for="of-date" data-i18n="off_qn">Which night are you available?</label>
+          <input class="input" id="of-date" type="date" required />
+        </div>
+        <div class="field">
+          <div class="hint" data-i18n="off_costnote">You don't set a price here. Any cost-sharing (fuel &amp; wear, max 30 ct/km) is agreed directly between you and the passenger — the platform sets no prices and handles no fares.</div>
+        </div>
+        <div class="field">
+          <label for="of-note"><span data-i18n="off_note">Anything to add?</span> <span style="opacity:.6" data-i18n="optional">(optional)</span></label>
+          <textarea class="textarea" id="of-note" placeholder="e.g. I'll be near the blue zone entrance from 1am. Up to 4 passengers." data-i18n-ph="off_noteph"></textarea>
+        </div>
+        <div class="fee-note">
+          <span class="fee-ic">✓</span>
+          <div>
+            <b data-i18n="off_feetitle">Free to publish — no fees, no membership.</b>
+            <span data-i18n="off_feebody">You keep your full fare, paid to you directly in cash or your preferred method. The platform only takes a 7% commission after a ride is completed — never before, and only on success.</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-pink btn-block" data-i18n="off_publish">Publish ride</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- REQUEST A DRIVER SCREEN -->
+  <main id="screen-request" class="app-screen">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 data-i18n="rq_h">Find a clean driver</h1>
+        <p data-i18n="rq_sub">You've got the car but need a sober driver? Post a request — drivers at your festival can reach out to you.</p>
+      </div>
+      <form class="form-card" id="request-form" onsubmit="return CD.submitRequest(event)">
+        <div class="browse-toggle svc-toggle" id="svc-toggle-rq" style="margin-bottom:16px"></div>
+        <div class="field">
+          <label for="rq-festival" data-i18n="off_qf">Which festival?</label>
+          <select class="select" id="rq-festival" required>
+            <option value="" disabled selected data-i18n="off_choose">Choose a festival…</option>
+          </select>
+          <input class="input" id="rq-city" placeholder="Type your city" data-i18n-ph="svc_cityph" style="display:none" />
+        </div>
+        <div class="field">
+          <label for="rq-date" data-i18n="rq_qn">Which night do you need a driver?</label>
+          <input class="input" id="rq-date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="rq-note"><span data-i18n="rq_note">Details</span> <span style="opacity:.6" data-i18n="optional">(optional)</span></label>
+          <textarea class="textarea" id="rq-note" placeholder="e.g. Blue Zone P, automatic car, 3 passengers, heading to Cologne." data-i18n-ph="rq_noteph"></textarea>
+        </div>
+        <button type="submit" class="btn btn-cyan btn-block" data-i18n="rq_post">Post my request</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- MESSAGES SCREEN -->
+  <main id="screen-messages" class="app-screen">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 data-i18n="msg_h">Messages</h1>
+        <p data-i18n="msg_sub">Arrange where to meet in the blue zone. Only you and the driver can see these.</p>
+      </div>
+      <div class="msg-layout">
+        <div class="convo-list" id="convo-list"></div>
+        <div class="thread" id="thread">
+          <div class="thread-empty" id="thread-empty">
+            <div>💬<br /><span data-i18n="msg_empty">Pick a conversation, or message a driver from Browse to start one.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ / HELP SCREEN -->
+  <main id="screen-faq" class="app-screen">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 data-i18n="footer_help">Help &amp; FAQ</h1>
+        <p data-i18n="faq_sub">Everything you need to get home safe — and to earn as a clean driver.</p>
+      </div>
+
+      <h2 class="faq-h" data-i18n="faq_s1">When people use CleanDriver</h2>
+      <div class="usecase-grid">
+        <div class="card cyan"><div class="uc-ic">🍺→🚗</div><h3 data-i18n="uc1_h">Too tipsy to drive</h3><p data-i18n="uc1_p">The festival's over and your car's stuck in the blue zone. Book a sober driver to get you and your car home safe.</p></div>
+        <div class="card purple"><div class="uc-ic">💸</div><h3 data-i18n="uc2_h">You want to earn</h3><p data-i18n="uc2_p">Staying sober tonight? List yourself and earn by driving festival-goers' cars out of the parking.</p></div>
+        <div class="card pink"><div class="uc-ic">👯</div><h3 data-i18n="uc3_h">A whole group needs a lift</h3><p data-i18n="uc3_p">You all came in one car — one clean driver takes you and your friends home in it.</p></div>
+      </div>
+
+      <h2 class="faq-h" data-i18n="faq_s2">Getting started</h2>
+      <details><summary data-i18n="q1">What is CleanDriver?</summary><p data-i18n="a1">CleanDriver connects festival-goers who can't drive with sober, vetted drivers who get you — and your own car — safely out of the festival parking (the blue zone) and home.</p></details>
+      <details><summary data-i18n="q2">Do I need to download an app?</summary><p data-i18n="a2">No. It runs in your browser. On your phone you can add it to your home screen to get an app icon — and then it even opens without signal.</p></details>
+      <details><summary data-i18n="q3">How do I sign in?</summary><p data-i18n="a3">Sign in with your email, Google or Apple. It's quick and secure — you only ever see your own listings and messages.</p></details>
+      <details><summary data-i18n="q4">Which festivals are covered?</summary><p data-i18n="a4">90+ across Europe. Pick yours from the dropdown when browsing or posting. Missing one? Tap Add a festival and it appears for everyone.</p></details>
+
+      <h2 class="faq-h" data-i18n="faq_s3">Finding a ride (for festival-goers)</h2>
+      <details><summary data-i18n="q5">How do I find a driver?</summary><p data-i18n="a5">Go to Browse, pick your festival, and you'll see the sober drivers available with their night and price. Tap Message on the one you like.</p></details>
+      <details><summary data-i18n="q6">How do I talk to a driver?</summary><p data-i18n="a6">Chatting is free — arrange everything inside the app first. When you both agree, one of you taps Confirm booking (free), which unlocks both sides' name and phone number. Tip: set a meeting point at the top of the chat — it's saved on your phone so you find each other even if signal drops.</p></details>
+      <details><summary data-i18n="q7">No driver listed for my festival?</summary><p data-i18n="a7">Check back later — new drivers list themselves throughout the night. You can also add your festival so drivers can find it.</p></details>
+
+      <h2 class="faq-h" data-i18n="faq_s4">Offering rides (for drivers)</h2>
+      <details><summary data-i18n="q8">How do I become a clean driver?</summary><p data-i18n="a8">Tap Offer to drive, choose your festival and night, and set your price. Your listing goes live instantly and festival-goers can message you.</p></details>
+      <details><summary data-i18n="q9">Does it cost me anything to post a ride?</summary><p data-i18n="a9">No — posting a ride is free, and chatting is free too. You keep your full fare.</p></details>
+      <details><summary data-i18n="q10">How do I get paid?</summary><p data-i18n="a10">The rider pays your fare directly to you — in cash or your preferred payment option. CleanDriver never touches your fare.</p></details>
+
+      <h2 class="faq-h" data-i18n="faq_s5">Costs &amp; payments</h2>
+      <details><summary data-i18n="q11">What does CleanDriver cost?</summary><p data-i18n="a11">Nothing to sign up, browse, chat or book — no membership, no monthly fee, no hidden costs. The platform earns only a 7% commission on the agreed fare, and only after a ride is actually completed. Example: a €150 ride means €10.50 to the platform. The fare itself is paid directly between rider and driver.</p></details>
+      <details><summary data-i18n="q12">How do I pay?</summary><p data-i18n="a12">Rider and driver settle the fare directly — cash, card, transfer, whatever suits you. CleanDriver is not a payment provider and never touches the fare; it simply invoices its 7% after a completed ride.</p></details>
+      <details><summary data-i18n="q13">Are there any monthly fees or memberships?</summary><p data-i18n="a13">No. There are no memberships, no monthly or base fees, and no hidden costs. The only charge is the 7% success commission — it exists only when a ride actually happens, so there's zero risk in signing up and looking around.</p></details>
+
+      <h2 class="faq-h" data-i18n="faq_s6">Safety</h2>
+      <details><summary data-i18n="q14">Is it safe?</summary><p data-i18n="a14">You stay with your car the whole time — the driver takes you and your vehicle together. Always confirm the driver's details and agree a clear meeting point before you set off.</p></details>
+      <details><summary data-i18n="q15">Any tips for a smooth pickup?</summary><p data-i18n="a15">Set a specific meeting point (for example the Blue Zone entrance at row P) and time in the chat, and add a fallback phone number. It's all saved on your phone so it works offline.</p></details>
+      <details><summary data-i18n="q16">The golden rule</summary><p data-i18n="a16">Never drink and drive. If in doubt, don't drive — that's exactly what CleanDriver is for.</p></details>
+
+      <h2 class="faq-h" data-i18n="faq_s7">At the festival (bad signal)</h2>
+      <details><summary data-i18n="q17">The internet is terrible on-site — will it still work?</summary><p data-i18n="a17">Yes. Add CleanDriver to your home screen and it opens and works offline. Your last-loaded drivers and chats stay visible.</p></details>
+      <details><summary data-i18n="q18">What happens if I send a message with no signal?</summary><p data-i18n="a18">It's saved and shown as waiting for signal, then sends automatically the moment you get a bit of reception. You don't have to do anything.</p></details>
+      <details><summary data-i18n="q19">How do I make sure we find each other offline?</summary><p data-i18n="a19">Agree a meeting point and time (and a fallback phone) in the chat while you still have signal — it's stored on your phone and stays visible even with zero connection.</p></details>
+
+      <div style="text-align:center; margin:44px 0 10px;">
+        <button class="btn btn-cyan" onclick="login('browse')" data-i18n="how_cta">Get started</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- IMPRESSUM -->
+  <main id="screen-impressum" class="app-screen">
+    <div class="wrap legal">
+      <div class="page-head"><h1>Impressum</h1></div>
+      <div class="legal-disclaimer">⚠️ <b>Vorlage.</b> Bitte die <span class="ph">[markierten]</span> Angaben durch deine echten Daten ersetzen und einmal rechtlich prüfen lassen (z. B. über einen Impressums-Generator oder Anwalt).</div>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        <span class="ph">[Firmenname / Betreibername]</span><br />
+        <span class="ph">[Straße und Hausnummer]</span><br />
+        <span class="ph">[PLZ und Ort]</span>, Deutschland
+      </p>
+
+      <h2>Vertreten durch</h2>
+      <p><span class="ph">[Geschäftsführer:in / Inhaber:in]</span></p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a><br />
+        Support: <a href="mailto:support@cleandriver.eu">support@cleandriver.eu</a><br />
+        Telefon: <span class="ph">[optional, Telefonnummer]</span>
+      </p>
+
+      <h2>Registereintrag</h2>
+      <p>
+        <i>(nur bei GmbH/UG/eingetragenem Gewerbe)</i><br />
+        Handelsregister: <span class="ph">[Registergericht]</span><br />
+        Registernummer: <span class="ph">[HRB …]</span>
+      </p>
+
+      <h2>Umsatzsteuer-ID</h2>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: <span class="ph">[DE… – falls vorhanden]</span></p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p><span class="ph">[Name und Anschrift wie oben]</span></p>
+
+      <h2>EU-Streitschlichtung</h2>
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr/</a>. Unsere E-Mail-Adresse findest du oben.</p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. <span class="ph">[ggf. anpassen]</span></p>
+
+      <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
+    </div>
+  </main>
+
+  <!-- DATENSCHUTZ -->
+  <main id="screen-datenschutz" class="app-screen">
+    <div class="wrap legal">
+      <div class="page-head"><h1>Datenschutzerklärung</h1></div>
+      <div class="legal-disclaimer">⚠️ <b>Vorlage nach DSGVO.</b> Bitte die <span class="ph">[markierten]</span> Angaben ergänzen und vor dem Live-Betrieb rechtlich prüfen lassen. Sobald echter Login &amp; Zahlung aktiv sind, sind die Abschnitte zu Google, Supabase und Mollie besonders wichtig.</div>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br /><span class="ph">[Firmenname, Anschrift, E-Mail — wie im Impressum]</span></p>
+
+      <h2>2. Welche Daten wir verarbeiten</h2>
+      <ul>
+        <li><b>Konto-/Anmeldedaten</b> (bei Anmeldung mit Google): Name, E-Mail-Adresse, ggf. Profilbild.</li>
+        <li><b>Nutzungsdaten:</b> von dir erstellte Fahrt-Inserate, Buchungen, Nachrichten, Treffpunkte, Bewertungen.</li>
+        <li><b>Zahlungsdaten:</b> werden ausschließlich beim Zahlungsdienstleister (Mollie) verarbeitet — wir speichern keine vollständigen Kartendaten.</li>
+        <li><b>Technische Daten:</b> Server-Logfiles (IP-Adresse, Zeitpunkt, aufgerufene Seite) beim Hosting-Anbieter.</li>
+        <li><b>Lokale Speicherung:</b> zur Funktion (z. B. Offline-Nutzung) speichern wir Daten in deinem Browser (localStorage). Kein Tracking, keine Werbe-Cookies.</li>
+      </ul>
+
+      <h2>3. Zwecke &amp; Rechtsgrundlagen</h2>
+      <p>Wir verarbeiten Daten zur Bereitstellung der Plattform und Vermittlung (Art. 6 Abs. 1 lit. b DSGVO – Vertrag), zur Sicherheit und Missbrauchsvermeidung (lit. f – berechtigtes Interesse) und, wo erforderlich, auf Basis deiner Einwilligung (lit. a).</p>
+
+      <h2>4. Empfänger &amp; Dienstleister</h2>
+      <ul>
+        <li><b>Hosting:</b> Netlify (die Website wird über Netlify ausgeliefert; dabei können Server-Logs anfallen, ggf. Übermittlung in die USA auf Basis der EU-Standardvertragsklauseln).</li>
+        <li><b>Anmeldung:</b> „Sign in with Google" (Google Ireland Ltd.). Datenschutz: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+        <li><b>Datenbank:</b> Supabase (Speicherung von Konto-, Inserats- und Nachrichtendaten; <span class="ph">[EU-Region wählen]</span>).</li>
+        <li><b>Unkostenbeitrag:</b> Die Plattform ist kein Zahlungsdienstleister und am Fahrpreis nicht beteiligt. Etwaige Fahrtkosten teilen Fahrer und Fahrgast direkt untereinander; die Plattform erhebt lediglich einen pauschalen Unkostenbeitrag für die Vermittlung (<span class="ph">[Zahlungsdienstleister eintragen, falls genutzt]</span>).</li>
+      </ul>
+
+      <h2>5. Speicherdauer</h2>
+      <p>Wir speichern personenbezogene Daten nur so lange, wie es für die genannten Zwecke oder gesetzliche Aufbewahrungspflichten erforderlich ist. Danach werden sie gelöscht.</p>
+
+      <h2>6. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Wende dich dazu an: <span class="ph">[Datenschutz-E-Mail]</span>. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+
+      <h2>7. Kein Profiling / keine Werbung</h2>
+      <p>Wir betreiben kein Werbe-Tracking und geben deine Daten nicht zu Werbezwecken an Dritte weiter.</p>
+
+      <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
+    </div>
+  </main>
+
+  <!-- AGB -->
+  <main id="screen-agb" class="app-screen">
+    <div class="wrap legal">
+      <div class="page-head"><h1>Allgemeine Geschäftsbedingungen (AGB)</h1></div>
+      <div class="legal-disclaimer">⚠️ <b>Überarbeiteter Entwurf, Version 2 — nicht rechtsverbindlich.</b> Dieses Dokument ersetzt keine anwaltliche Prüfung. An mehreren Stellen (insbesondere § 4a und § 6) hängt die Wirksamkeit ganzer Abschnitte von einer noch offenen Rechtsfrage ab: ob die vermittelten Fahrten unter die Ausnahme des § 1 Abs. 2 PBefG fallen oder als genehmigungspflichtiger Gelegenheitsverkehr gelten. Bitte vor Livegang durch eine:n Fachanwält:in für Verkehrs-/Personenbeförderungsrecht klären lassen.</div>
+
+      <h2>§ 1 Geltungsbereich, Anbieter, Einbeziehung</h2>
+      <p>Diese AGB gelten für die Nutzung der Vermittlungsplattform CleanDriver („Plattform"), erreichbar unter cleandriver.eu, betrieben von <span class="ph">[Firmenname, Rechtsform, Anschrift]</span> („Anbieter"). Mit Abschluss der Registrierung erkennst du diese AGB in ihrer zum Zeitpunkt der Registrierung gültigen Fassung an. Änderungen werden dir vor Wirksamwerden in Textform mitgeteilt; widersprichst du nicht innerhalb von <span class="ph">[Frist, z. B. 6 Wochen]</span>, gelten sie als angenommen. Auf dieses Widerspruchsrecht wird bei jeder Änderungsmitteilung gesondert hingewiesen. Vollständige Anbieterangaben findest du im <a href="#" onclick="go('impressum');return false">Impressum</a>. Es gilt ergänzend unsere <a href="#" onclick="go('datenschutz');return false">Datenschutzerklärung</a>.</p>
+
+      <h2>§ 2 Leistungsbeschreibung — Vermittlungsplattform</h2>
+      <p>CleanDriver bringt Personen, die ihr eigenes Fahrzeug vorübergehend nicht selbst führen können oder wollen („Fahrgäste"), mit Personen zusammen, die sich zur Übernahme der Fahrt bereit erklären („Fahrer:innen"), damit das Fahrzeug des Fahrgasts sicher an den Zielort gelangt. Der Anbieter stellt hierfür die technische Infrastruktur (Registrierung, Suche, Nachrichtenaustausch, Buchungsbestätigung) bereit. Eine etwaige Vereinbarung über die konkrete Fahrt kommt unmittelbar zwischen Fahrer:in und Fahrgast zustande.</p>
+      <div class="legal-disclaimer">⚠️ Diese Beschreibung darf nicht so gelesen werden, dass der Anbieter allein durch diese Formulierung aus dem Anwendungsbereich des PBefG herausfällt. <b>§ 1 Abs. 1a PBefG</b> stellt ausdrücklich klar, dass eine Beförderung im gesetzlichen Sinne auch vorliegt, wenn Vermittlung und Durchführung <b>organisatorisch und vertraglich verantwortlich kontrolliert</b> werden. Ob Kontoführung, Buchungsbestätigung und Gebührenerhebung durch den Anbieter eine solche Kontrolle darstellen, ist rechtlich zu klären, bevor diese Formulierung final verwendet wird.</div>
+
+      <h2>§ 3 Registrierung &amp; Nutzerkonto</h2>
+      <p>Die Nutzung erfordert ein Konto (Registrierung per E-Mail oder unterstütztem Drittanbieter-Login). Du bist verpflichtet, wahrheitsgemäße Angaben zu machen und deine Zugangsdaten geheim zu halten. Pro Person ist genau ein Konto zulässig. Fahrer:innen bestätigen bei der Registrierung den Besitz einer gültigen Fahrerlaubnis der erforderlichen Klasse.</p>
+
+      <h2>§ 4 Kosten der Vermittlung &amp; Kostenteilung zwischen Nutzer:innen</h2>
+      <p>Registrierung, Suche und Nachrichtenfunktion sind kostenlos. Es gibt keine Grund- oder Mitgliedschaftsgebühr. Für die Vermittlung erhebt der Anbieter einen pauschalen <b>Unkostenbeitrag von 5 € je bestätigter Vermittlung</b>. Dieser deckt ausschließlich Betriebskosten der Plattform und ist <b>kein Fahrtentgelt und keine Provision</b> auf die Fahrt. Der Anbieter legt keine Fahrpreise fest, spricht keine Preisempfehlung aus und wickelt keine Zahlungen für die Fahrt selbst ab.</p>
+      <p>Eine etwaige Kostenbeteiligung des Fahrgasts an den tatsächlichen Kosten der konkreten Fahrt (z. B. Kraftstoff, Verschleiß) wird ausschließlich unmittelbar zwischen Fahrer:in und Fahrgast vereinbart. Sie darf pro gefahrenem Kilometer <b>30 Cent nicht übersteigen</b> (Grenzwert nach § 5 Abs. 2 Satz 1 Bundesreisekostengesetz i. V. m. § 1 Abs. 2 Nr. 1 Buchst. b PBefG, Stand: <span class="ph">[Datum der Prüfung — dieser Betrag kann sich ändern und ist vor Livegang aktuell zu verifizieren]</span>) und in jedem Fall die tatsächlichen Kosten der konkreten Fahrt nicht überschreiten. Mit dem Anbieten oder Nachfragen einer Fahrt bestätigen Nutzer:innen, dass keine Gewinnerzielungsabsicht besteht.</p>
+
+      <h2>§ 4a Rechtlicher Charakter der vermittelten Fahrten</h2>
+      <p>Die vermittelten Fahrten sind als private, nicht-gewerbliche Gefälligkeits- und Kostenteilungsfahrten angelegt: Der Fahrgast stellt sein <b>eigenes Fahrzeug</b> zur Verfügung, weil er es vorübergehend nicht selbst fahrtüchtig führen darf oder möchte, und eine andere Person übernimmt die Fahrt mit seiner <b>ausdrücklichen, vorherigen Zustimmung</b>. Der Anbieter erteilt Fahrer:innen keine Weisungen zur Fahrtdurchführung, gibt keine Routen oder Zeitpläne vor und kontrolliert die Fahrt selbst nicht.</p>
+      <div class="legal-disclaimer">⚠️ <b>Offene Rechtsfrage:</b> § 1 Abs. 2 Nr. 1 PBefG nimmt Beförderungen mit Personenkraftwagen vom Genehmigungserfordernis aus, wenn sie unentgeltlich sind oder die Kostenbeteiligung die o. g. Grenze nicht übersteigt. Der Wortlaut regelt nicht ausdrücklich den hier vorliegenden Fall, dass die fahrende Person nicht ihr eigenes, sondern das Fahrzeug des Fahrgasts führt. Ob diese Ausnahme auf das CleanDriver-Modell anwendbar ist, ist vor Livegang durch eine:n Fachanwält:in für Personenbeförderungsrecht verbindlich zu klären. Sollte dies zu verneinen sein, wäre eine Genehmigung nach § 2 PBefG erforderlich und diese AGB müssten grundlegend überarbeitet werden.</div>
+      <p>Jede:r Nutzer:in ist selbst dafür verantwortlich, dass die eigene Nutzung geltendem Recht entspricht, insbesondere im Hinblick auf das Personenbeförderungsgesetz. Der Anbieter prüft die rechtliche Zulässigkeit im Einzelfall nicht und übernimmt hierfür keine Haftung.</p>
+
+      <h2>§ 4b Versicherungsschutz &amp; Fahrberechtigung — Bestätigungspflicht</h2>
+      <p>Vor jeder Buchung bestätigen sowohl Fahrgast als auch Fahrer:in aktiv (z. B. per Checkbox im Buchungsprozess) jeweils gesondert:</p>
+      <ul>
+        <li>dass für das zu fahrende Fahrzeug eine gültige Kfz-Haftpflichtversicherung besteht, die auch das Führen durch fahrzeugfremde Personen abdeckt (kein Fahrerausschluss, der auf Halter:in/benannte Personen beschränkt ist);</li>
+        <li>dass die fahrende Person im Besitz einer gültigen, für das Fahrzeug ausreichenden Fahrerlaubnis ist;</li>
+        <li>dass beide Seiten Identität und Fahrzeugzustand vor Fahrtantritt gegenseitig geprüft haben.</li>
+      </ul>
+      <p>Diese Bestätigungen werden protokolliert. Sie befreien den Anbieter nicht von einer eigenständigen rechtlichen Prüfung des Geschäftsmodells (siehe § 4a), verringern aber das Risiko, dass Nutzer:innen ohne ausreichenden Versicherungsschutz fahren.</p>
+
+      <h2>§ 5 Vertragsschluss</h2>
+      <p>Der Nutzungsvertrag über die Plattform kommt zwischen dir und dem Anbieter mit Abschluss der Registrierung zustande. Der Vertrag über die konkrete Fahrt sowie eine etwaige Kostenbeteiligung kommt ausschließlich zwischen Fahrer:in und Fahrgast zustande; der Anbieter wird nicht Vertragspartei dieser Vereinbarung.</p>
+
+      <h2>§ 6 Widerrufsrecht</h2>
+      <div class="legal-disclaimer">⚠️ <b>Zu verifizieren:</b> Ob Verbraucher:innen hier ein Widerrufsrecht nach §§ 312g, 355 BGB zusteht, hängt u. a. davon ab, ob der Vertrag über die Plattformnutzung als Fernabsatzvertrag über eine Dienstleistung oder als (ggf. ausgenommener) Personenbeförderungsvertrag einzuordnen ist. Diese Einordnung ist vor Livegang zu klären. Bis zur Klärung bitte keine pauschale Widerrufszusage kommunizieren, die im Streitfall nicht haltbar wäre.</div>
+      <p><span class="ph">[Widerrufsbelehrung nach anwaltlicher Prüfung einfügen oder — falls eine gesetzliche Ausnahme greift — einen entsprechenden Hinweis auf deren Nichtbestehen aufnehmen.]</span></p>
+
+      <h2>§ 7 Pflichten der Nutzer:innen</h2>
+      <ul>
+        <li><b>Niemals betrunken, berauscht oder anderweitig fahruntüchtig selbst fahren.</b></li>
+        <li>Keine falschen Angaben, keine Fake-Inserate, kein Betrug, keine Belästigung anderer Nutzer:innen.</li>
+        <li>Kontaktdaten (Telefon, E-Mail, Messenger) werden erst nach Buchungsbestätigung ausgetauscht. Eine vereinbarte Kostenbeteiligung ist wahrheitsgemäß und ohne Gewinnaufschlag anzugeben; das Vortäuschen nicht stattgefundener Fahrten oder das gezielte Umgehen des Unkostenbeitrags ist untersagt und kann zur Kontosperrung führen.</li>
+        <li>Identität, Fahrzeug und die Bestätigungen nach § 4b sind vor Fahrtantritt gegenseitig zu verifizieren.</li>
+        <li>Verstöße gegen diese Pflichten können zur Sperrung des Kontos führen.</li>
+      </ul>
+
+      <h2>§ 8 Haftung des Anbieters</h2>
+      <p>Der Anbieter ist ausschließlich Vermittlungsplattform und wird zu keinem Zeitpunkt Vertragspartei einer Fahrt. Der Anbieter haftet nicht für das Zustandekommen, die Durchführung, Pünktlichkeit, Qualität oder Sicherheit einer Fahrt, für das Verhalten, die Fahrtüchtigkeit, Nüchternheit, Identität, Fahrerlaubnis oder den Versicherungsschutz der Nutzer:innen, für Schäden an Personen, Fahrzeugen oder Gegenständen, für zwischen Nutzer:innen vereinbarte Zahlungen sowie für Angaben in Inseraten, Gesuchen, Profilen oder Nachrichten, soweit diese ausschließlich von Nutzer:innen stammen.</p>
+      <p>Für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie bei Vorsatz und grober Fahrlässigkeit haftet der Anbieter unbeschränkt nach den gesetzlichen Vorschriften. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten (Kardinalpflichten), deren Erfüllung die ordnungsgemäße Durchführung des Nutzungsvertrags über die Plattform überhaupt erst ermöglicht und auf deren Einhaltung Nutzer:innen regelmäßig vertrauen dürfen, ist die Haftung des Anbieters auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
+      <div class="legal-disclaimer">⚠️ Ein vollständiger Haftungsausschluss auch für Kardinalpflichten ist nach § 307 BGB regelmäßig unwirksam. Die obenstehende Fassung nähert sich gängigen, in der Rechtsprechung eher anerkannten Formulierungen an, ersetzt aber keine anwaltliche Prüfung im Einzelfall.</div>
+      <p>Die Nutzung der Plattform und jede vermittelte Fahrt erfolgen im Übrigen auf eigenes Risiko der Nutzer:innen. Nutzer:innen sind selbst verpflichtet, Identität, Fahrzeug, Versicherungsschutz und Fahrtüchtigkeit vor Fahrtantritt zu prüfen.</p>
+
+      <h2>§ 9 Bewertungen &amp; Meldungen</h2>
+      <p>Nutzer:innen können sich gegenseitig bewerten, Fehlverhalten melden oder andere Personen blockieren. Der Anbieter darf gemeldete Inhalte prüfen und bei Verstößen gegen diese AGB Maßnahmen ergreifen, einschließlich der Sperrung von Konten.</p>
+
+      <h2>§ 10 Datenschutz</h2>
+      <p>Informationen zur Verarbeitung personenbezogener Daten findest du in unserer <a href="#" onclick="go('datenschutz');return false">Datenschutzerklärung</a>. Diese ist nicht Bestandteil dieser AGB, ergänzt sie aber.</p>
+
+      <h2>§ 11 Streitbeilegung</h2>
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit, abrufbar unter <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr/</a>. Der Anbieter ist <span class="ph">[nicht / wohl]</span> bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen — Zutreffendes einsetzen und mit dem Vermittlerstatus nach § 1 Abs. 3 PBefG abgleichen.</p>
+
+      <h2>§ 12 Schlussbestimmungen</h2>
+      <p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Zwingende Verbraucherschutzvorschriften des Staates, in dem die Nutzerin/der Nutzer ihren/seinen gewöhnlichen Aufenthalt hat, bleiben unberührt. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen hiervon unberührt.</p>
+
+      <h2>Anhang: Offene Punkte vor Livegang (Prüf-Checkliste)</h2>
+      <ul>
+        <li>Verbindliche Klärung: Fällt das Geschäftsmodell unter § 1 Abs. 2 PBefG oder ist eine Genehmigung nach § 2 PBefG erforderlich? (Fachanwält:in für Personenbeförderungsrecht)</li>
+        <li>Prüfung, ob und in welcher Form ein Widerrufsrecht besteht (§§ 312g, 355 BGB — abhängig vom Ergebnis der PBefG-Einordnung).</li>
+        <li>Aktuellen Kilometersatz nach § 5 Abs. 2 Satz 1 BRKG vor Livegang erneut verifizieren (zuletzt geprüft: 30 Cent/km).</li>
+        <li>Impressum, Datenschutzerklärung, VSBG-Hinweis final verlinken.</li>
+        <li>Klärung, ob als Vermittler im Sinne von § 1 Abs. 3 PBefG weitere Pflichten (z. B. Datenbereitstellungspflichten nach §§ 3a ff. PBefG) einschlägig sind.</li>
+        <li>Versicherungslage: mit einem Versicherungsmakler klären, ob eine eigene Betriebshaftpflicht/Vermittlerhaftpflicht für den Anbieter sinnvoll ist.</li>
+      </ul>
+
+      <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
+    </div>
+  </main>
+
+  <!-- WIDERRUF -->
+  <main id="screen-widerruf" class="app-screen">
+    <div class="wrap legal">
+      <div class="page-head"><h1>Widerrufsbelehrung</h1></div>
+      <div class="legal-disclaimer">⚠️ <b>Vorlage für Verbraucher:innen.</b> Bitte <span class="ph">[markierte]</span> Angaben ergänzen und rechtlich prüfen lassen.</div>
+
+      <h2>Widerrufsrecht</h2>
+      <p>Für Verbraucher:innen: Du hast das Recht, binnen <b>vierzehn Tagen</b> ohne Angabe von Gründen einen entgeltlichen Vertrag (hier: die kostenpflichtige Vermittlungsleistung, d. h. der pauschale 5-€-Unkostenbeitrag) zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsschlusses. Suche und Chat sind kostenlos und begründen keinen widerrufspflichtigen Vertrag.</p>
+      <p>Um dein Widerrufsrecht auszuüben, musst du uns (<span class="ph">[Firmenname, Anschrift, E-Mail]</span>) mittels einer eindeutigen Erklärung (z. B. per E-Mail) über deinen Entschluss informieren. Zur Wahrung der Frist genügt die rechtzeitige Absendung.</p>
+
+      <h2>Folgen des Widerrufs</h2>
+      <p>Wenn du diesen Vertrag widerrufst, erstatten wir dir alle erhaltenen Zahlungen unverzüglich und spätestens binnen vierzehn Tagen zurück.</p>
+
+      <h2>Vorzeitiges Erlöschen bei digitalen Diensten</h2>
+      <p>Bei sofort bereitgestellten digitalen Diensten (z. B. sofortiger Zugang zur Plattform) kann das Widerrufsrecht vorzeitig erlöschen, wenn du ausdrücklich zustimmst, dass wir vor Ablauf der Frist beginnen, und du deine Kenntnis vom Verlust des Widerrufsrechts bestätigst.</p>
+
+      <h2>Muster-Widerrufsformular</h2>
+      <p>
+        An <span class="ph">[Firmenname, Anschrift, E-Mail]</span>:<br />
+        „Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über die folgende Dienstleistung: CleanDriver-Vermittlungsleistung (5-€-Unkostenbeitrag).<br />
+        Bestellt am / erhalten am: ______<br />
+        Name: ______ · Anschrift: ______<br />
+        Datum: ______ · Unterschrift (nur bei Papier): ______"
+      </p>
+
+      <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
+    </div>
+  </main>
+
+  <!-- BOTTOM TAB BAR (mobile only, when signed in) -->
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <!-- Supabase client (used from app.js once keys are connected) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Register the service worker so the app opens & works offline on festival networks.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
