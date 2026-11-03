@@ -1075,7 +1075,7 @@
       el.innerHTML = `<div class="form-card">
           <h2 style="margin-top:0">✅ Deine Kündigung ist eingegangen</h2>
           <pre class="receipt">${esc(this._cancelReceiptText())}</pre>
-          <p>Bitte speichere diese Bestätigung. Wir bearbeiten die Kündigung und deaktivieren dein Konto zum angegebenen Zeitpunkt.</p>
+          <p>Eine Bestätigung mit diesen Angaben senden wir dir zusätzlich per E-Mail an ${esc(this.state.lastCancel.email)}. Bitte speichere sie. Wir deaktivieren dein Konto zum angegebenen Zeitpunkt.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-cyan btn-sm" onclick="CD.downloadReceipt('kuendigung')">Bestätigung speichern</button>
             <button class="btn btn-ghost btn-sm" onclick="window.print()">Drucken</button>
@@ -1123,7 +1123,7 @@
         el.innerHTML = `<div class="form-card">
             <h2 style="margin-top:0">✅ Deine Meldung ist eingegangen</h2>
             <pre class="receipt">${esc(this._noticeReceiptText())}</pre>
-            <p>Wir prüfen die Meldung zügig und sorgfältig.${d.notifier_email ? " Unsere Entscheidung teilen wir dir an die angegebene E-Mail-Adresse mit." : " Da du keine E-Mail-Adresse angegeben hast, können wir dich über unsere Entscheidung nicht informieren."}</p>
+            <p>Wir prüfen die Meldung zügig und sorgfältig.${d.notifier_email ? " Eine Eingangsbestätigung senden wir dir per E-Mail; unsere Entscheidung teilen wir dir ebenfalls an diese Adresse mit." : " Da du keine E-Mail-Adresse angegeben hast, können wir dich über unsere Entscheidung nicht informieren."}</p>
             <button class="btn btn-ghost btn-sm" onclick="CD.downloadReceipt('meldung')">Bestätigung speichern</button>
           </div>`;
         $("#md-form").reset();

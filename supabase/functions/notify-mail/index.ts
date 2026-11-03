@@ -12,7 +12,8 @@
 import nodemailer from "npm:nodemailer@6.9.16";
 import { createClient } from "npm:@supabase/supabase-js@2.58.0";
 
-const env = (k: string, d = "") => Deno.env.get(k) ?? d;
+// Leere oder nur aus Leerzeichen bestehende Secrets gelten als nicht gesetzt.
+const env = (k: string, d = "") => (Deno.env.get(k) ?? "").trim() || d;
 const sb = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 
 const fmtTs = (iso: string) =>
@@ -116,7 +117,9 @@ Deno.serve(async (req) => {
 
   const mails = table === "cancellations" ? cancellationMails(row) : noticeMails(row);
   const from = env("MAIL_FROM", env("SMTP_USER"));
-  const notifyTo = env("NOTIFY_TO", env("SMTP_USER"));
+  // NOTIFY_TO muss eine E-Mail-Adresse enthalten, sonst geht die Benachrichtigung an SMTP_USER.
+  const notifyRaw = env("NOTIFY_TO");
+  const notifyTo = /[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+/.test(notifyRaw) ? notifyRaw : env("SMTP_USER");
   const tx = transport();
   const result: Record<string, string> = {};
 

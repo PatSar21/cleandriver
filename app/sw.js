@@ -1,5 +1,5 @@
 /* CleanDriver service worker — makes the app open & work on flaky festival networks. */
-const CACHE = "cleandriver-v34";
+const CACHE = "cleandriver-v35";
 const SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/i18n.js", "/config.js", "/icon.svg", "/manifest.json"];
 
 self.addEventListener("install", (e) => {
