@@ -28,7 +28,7 @@ export const CONTENT = {
       writeEmail: "E-Mail schreiben",
       stats: [
         { value: "20+", label: "Jahre Berufserfahrung" },
-        { value: "2", label: "eigene Projekte" },
+        { value: "12", label: "Vertriebler geführt" },
         { value: "DE / EN / TR", label: "Sprachen" }
       ]
     },
@@ -117,7 +117,7 @@ export const CONTENT = {
       writeEmail: "Write an email",
       stats: [
         { value: "20+", label: "years in the field" },
-        { value: "2", label: "own projects" },
+        { value: "12", label: "salespeople led" },
         { value: "DE / EN / TR", label: "languages" }
       ]
     },
