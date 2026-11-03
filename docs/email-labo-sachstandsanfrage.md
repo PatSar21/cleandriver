@@ -1,41 +1,44 @@
 # Entwurf: E-Mail an das LABO – Sachstandsanfrage mit Fristsetzung (Feststellungsantrag § 10 PBefG)
 
-> **Status:** Entwurf, **nicht versendet**. Vor Versand mit dem Rechtsanwalt abstimmen.
+> **Status:** Als Antwortentwurf im Gmail-Konto angelegt (Thread „Antrag auf Entscheidung nach § 10 PBefG – Vermittlungsplattform „CleanDriver""), **nicht versendet**.
 >
-> **Vor Versand prüfen bzw. ausfüllen:**
-> - Alle Platzhalter in eckigen Klammern (Aktenzeichen, Eingangsdatum, Firma, Kontakt).
-> - **Absender:** Wurde der Antrag durch den Rechtsanwalt als Verfahrensbevollmächtigten gestellt, sollte diese Nachricht ebenfalls über den Anwalt laufen (die Behörde korrespondiert dann in der Regel mit dem Bevollmächtigten).
-> - **Empfängeradresse:** Die zuständige E-Mail-Adresse bzw. das Postfach der PBefG-Genehmigungsbehörde beim LABO aus dem bisherigen Schriftverkehr übernehmen oder auf der offiziellen Website des LABO nachsehen – hier bewusst nicht eingetragen.
-> - **Versandweg:** Für einen Nachweis des Zugangs zusätzlich per beA (über den Anwalt), Fax oder Einschreiben erwägen; eine einfache E-Mail ist schwer nachweisbar.
-> - **Fristlänge:** Vorschlag 4 Wochen ab Datum der E-Mail; mit dem Anwalt abstimmen.
-> - **§ 75 VwGO:** Die Untätigkeitsklage ist nach dieser Vorschrift grundsätzlich nicht vor Ablauf von drei Monaten seit Antragstellung zulässig und setzt voraus, dass die Behörde ohne zureichenden Grund nicht entschieden hat. Ob die Voraussetzungen vorliegen und ob eine Klage sinnvoll ist, beurteilt der Anwalt. Die Ankündigung im Schreiben sollte nur erfolgen, wenn die Klage im Ernstfall auch tatsächlich erhoben werden soll.
+> **Fakten aus dem Postfach (Stand 03.11.2026):**
+> - Antrag per E-Mail versendet am **20.08.2026** von patrick.sarpen21@gmail.com an betriebspruefungen@labo.berlin.de, cc poststelle@labo.berlin.de; Anlagen (AGB-v3-Entwurf, Buchungsablauf) am selben Tag nachgereicht.
+> - Im Gmail-Konto keine Antwort, keine Eingangsbestätigung, kein Aktenzeichen. Das Postfach hallo@cleandriver (IONOS) konnte nicht geprüft werden.
+> - **Drei Monate seit Antragstellung sind erst am 20.11.2026 erreicht.** Die Frist im Schreiben ist deshalb auf den 04.12.2026 gesetzt.
+>
+> **Vor Versand prüfen:**
+> - Im IONOS-Postfach nachsehen, ob dort doch eine Antwort des LABO liegt.
+> - Ob „betriebspruefungen@" die richtige Stelle für PBefG-Verfahren ist, ist nicht gesichert; die Mail bittet deshalb ausdrücklich um Weiterleitung/Mitteilung der zuständigen Stelle.
+> - Zugangsnachweis: Bisher gibt es keine Eingangsbestätigung. Zusätzlich Versand per Einschreiben oder Fax erwägen.
+> - § 75 VwGO: Klage grundsätzlich nicht vor Ablauf von drei Monaten seit Antragstellung und nur, wenn ohne zureichenden Grund nicht entschieden wurde. Ankündigung nur, wenn die Klage im Ernstfall auch erhoben werden soll; mit Anwalt abstimmen.
 
 ---
 
-**Betreff:** Antrag auf Entscheidung nach § 10 PBefG – „CleanDriver“ – Ihr Az.: [Aktenzeichen] – Sachstandsanfrage und Bitte um Entscheidung bis [Datum]
+**An:** betriebspruefungen@labo.berlin.de
+**Cc:** poststelle@labo.berlin.de
+**Betreff:** Sachstandsanfrage: Antrag auf Entscheidung nach § 10 PBefG – Vermittlungsplattform „CleanDriver" (Antrag vom 20.08.2026)
 
 Sehr geehrte Damen und Herren,
 
-mit Schreiben vom [Datum des Antrags], bei Ihnen eingegangen am [Eingangsdatum], haben wir die Entscheidung nach § 10 PBefG beantragt, dass die über die Plattform „CleanDriver“ vermittelten Fahrten im jeweils vom Fahrgast selbst gestellten Fahrzeug nicht den Vorschriften des Personenbeförderungsgesetzes unterliegen, hilfsweise nach § 1 Abs. 2 Satz 1 Nr. 1 PBefG von diesen ausgenommen sind, und dass die Antragstellerin als Plattformbetreiberin keiner Genehmigung nach § 2 PBefG bedarf.
+mit E-Mail vom 20. August 2026 habe ich Ihnen einen Antrag auf Entscheidung nach § 10 PBefG betreffend die geplante Online-Vermittlungsplattform „CleanDriver" übersandt und am selben Tag die Anlagen (Entwurf der Nutzungsbedingungen, Beschreibung des Buchungsablaufs) nachgereicht. Gegenstand ist die Feststellung, dass die über die Plattform vermittelten Fahrten im jeweils vom Fahrgast selbst gestellten Fahrzeug nicht den Vorschriften des Personenbeförderungsgesetzes unterliegen, hilfsweise nach § 1 Abs. 2 Satz 1 Nr. 1 PBefG von diesen ausgenommen sind, und dass ich als Plattformbetreiber keiner Genehmigung nach § 2 PBefG bedarf.
 
-Seit Antragstellung sind mehr als drei Monate vergangen. Eine Entscheidung oder eine Mitteilung über Gründe, die einer Entscheidung derzeit entgegenstehen, haben wir bislang nicht erhalten. [Optional, falls zutreffend: Eine Eingangsbestätigung liegt uns vom [Datum] vor.]
+Bislang habe ich weder eine Eingangsbestätigung noch ein Aktenzeichen, eine Rückfrage oder eine Entscheidung erhalten.
 
-Wie im Antrag dargelegt, werden wir den Geschäftsbetrieb erst nach Klärung der Zweifelsfrage aufnehmen. Von Ihrer Entscheidung hängen die Genehmigungsfrage, die Anforderungen an die eingesetzten Fahrer sowie die wettbewerbsrechtliche Beurteilung unseres Angebots ab. Die andauernde Ungewissheit verzögert die Betriebsaufnahme und belastet unsere Planung erheblich.
+Wie im Antrag dargelegt, werde ich den Geschäftsbetrieb erst nach Klärung der Zweifelsfrage aufnehmen. Von Ihrer Entscheidung hängen die Genehmigungsfrage, die Anforderungen an die eingesetzten Fahrer sowie die wettbewerbsrechtliche Beurteilung des Angebots ab. Die andauernde Ungewissheit verzögert die Betriebsaufnahme erheblich.
 
-Wir bitten Sie daher,
+Ich bitte Sie daher,
 
-1. uns den aktuellen Bearbeitungsstand mitzuteilen,
-2. uns mitzuteilen, ob aus Ihrer Sicht noch Unterlagen oder Angaben fehlen – diese reichen wir umgehend nach –, und
-3. über unseren Antrag **bis spätestens [Datum, z. B. vier Wochen ab heute]** schriftlich zu entscheiden.
+1. mir den Eingang des Antrags zu bestätigen und das Aktenzeichen sowie die zuständige Stelle bzw. Ansprechperson mitzuteilen; sollte eine andere Stelle innerhalb des LABO oder eine andere Behörde zuständig sein, bitte ich um Weiterleitung und kurze Mitteilung,
+2. mir mitzuteilen, ob aus Ihrer Sicht noch Unterlagen oder Angaben fehlen – diese reiche ich umgehend nach –, und
+3. über den Antrag bis spätestens 4. Dezember 2026 schriftlich zu entscheiden.
 
-Sollte bis zu diesem Zeitpunkt weder eine Entscheidung ergangen sein noch ein zureichender Grund für die weitere Verzögerung mitgeteilt werden, behalten wir uns vor, ohne weitere Ankündigung Untätigkeitsklage nach § 75 VwGO beim zuständigen Verwaltungsgericht zu erheben.
+Sollte bis zu diesem Zeitpunkt weder eine Entscheidung ergangen sein noch ein zureichender Grund für die weitere Verzögerung mitgeteilt werden, behalte ich mir vor, Untätigkeitsklage nach § 75 VwGO beim Verwaltungsgericht Berlin zu erheben.
 
-Selbstverständlich stehen wir für Rückfragen oder ein Gespräch jederzeit zur Verfügung und würden eine einvernehmliche, zügige Klärung ausdrücklich begrüßen.
+Für Rückfragen oder ein kurzes Gespräch stehe ich jederzeit gern zur Verfügung und würde eine zügige, einvernehmliche Klärung ausdrücklich begrüßen.
 
 Mit freundlichen Grüßen
 
-[Name]
-[Funktion]
-[Firma, Rechtsform]
-[Anschrift]
-[Telefon, E-Mail]
+Patrick Sarpen
+(künftiger Betreiber der Plattform „CleanDriver", Gesellschaft in Gründung)
+E-Mail: patrick.sarpen21@gmail.com
