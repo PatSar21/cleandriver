@@ -2,7 +2,7 @@
 // Entries marked confirm:true render a small "please confirm" marker in draft mode.
 
 export const PROFILE = {
-  name: "Patrick Sarpen",
+  name: "Patrick Bedri Sarpen",
   initials: "PS",
   photo: "assets/portrait.jpg",
   photoWebp: "assets/portrait.webp",

@@ -35,7 +35,7 @@ h1{font-family:"Inter Tight";font-size:86px;line-height:.98;letter-spacing:-.04e
 </style>
 <div class="txt">
   <span class="eyebrow">Digitale Visitenkarte</span>
-  <h1>Patrick Sarpen</h1>
+  <h1>Patrick Bedri Sarpen</h1>
   <div class="role">Gründer &amp; Full-Cycle-Vertriebsexperte</div>
   <div class="meta">Berlin · 20+ Jahre Vertrieb · CleanDriver, Rhythmus</div>
 </div>

@@ -39,7 +39,7 @@ function renderStatic() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
   document.getElementById("photo-credit").textContent =
     (lang === "de" ? "Foto: " : "Photo: ") + PROFILE.photoCredit;
-  document.title = `Patrick Sarpen — ${t("hero.role")}`;
+  document.title = `Patrick Bedri Sarpen — ${t("hero.role")}`;
 }
 
 function renderDraft() {

@@ -32,7 +32,7 @@ body = body.replace(
      <p class="ex-notice is-ok" style="max-width:56ch">Dieser Bereich funktioniert nur auf der echten Seite — in dieser Vorschau ist die Verbindung zur Datenbank gesperrt.<br><span style="opacity:.8">This part only works on the live site; the preview cannot reach the database.</span></p>
    </div>`);
 
-const page = `<title>Patrick Sarpen</title>
+const page = `<title>Patrick Bedri Sarpen</title>
 <script>
   // The wrapper supplies its own <head>; make sure a mobile viewport is set.
   if (!document.querySelector('meta[name="viewport"]')) {
