@@ -23,6 +23,32 @@
 5. Nachweis deiner persönlichen und fachlichen Eignung (Lebenslauf, Zeugnisse – dein Werdegang hilft hier).
 6. **Antrag vor Aufnahme der Selbständigkeit.**
 
+## Deine Frist (Stand 03.11.2026)
+
+ALG I bis Anfang Mai 2027 bedeutet nach meiner Rechnung rund 179–188 Tage Restanspruch ab heute.
+Bei mindestens 150 Tagen Restanspruch am Gründungstag ergibt das:
+
+| ALG-I-Ende | spätester Gründungstag (150 Tage Rest) |
+|---|---|
+| 01.05.2027 | 02.12.2026 |
+| 05.05.2027 | 06.12.2026 |
+| 10.05.2027 | 11.12.2026 |
+
+⚠ Grob gerechnet in Kalendertagen. Die Agentur rechnet mit ihren eigenen Regeln; lass dir das
+**genaue Datum** von deiner Vermittlungsfachkraft bestätigen. **Du hast also etwa 4 Wochen**
+für Businessplan, Tragfähigkeitsbescheinigung und Antrag.
+
+### 4-Wochen-Fahrplan bis zum Antrag
+| Woche | Aufgabe |
+|---|---|
+| 1 (ab 03.11.) | Termin Agentur für Arbeit; Frist bestätigen lassen; Termin bei fachkundiger Stelle (z. B. IHK Berlin) anfragen; Angebotspakete und Preise festlegen |
+| 2 | 8–10 Kundengespräche (ohne Verkauf) → echte Zitate und Nachfrage-Belege für den Businessplan |
+| 3 | Businessplan + Finanzplan fertig (Claude entwirft, du lieferst die Zahlen) |
+| 4 | Tragfähigkeitsbescheinigung, Antrag stellen, **danach** Gewerbe anmelden |
+
+Wenn die 4 Wochen nicht reichen, ist der Zuschuss verloren. Dann lieber mit einem schlanken,
+ehrlichen Plan rechtzeitig beantragen als mit einem perfekten zu spät.
+
 ## Die Reihenfolge, die du einhalten solltest
 
 1. **Restanspruch prüfen** (ALG-I-Bescheid). Daraus ergibt sich dein spätestes Gründungsdatum.

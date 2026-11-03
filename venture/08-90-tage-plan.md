@@ -3,6 +3,10 @@
 Vollzeit, 5.000 € Startkapital, ALG I, Ziel: profitables Geschäft. Empfehlung B → A aus `02-ideen-scan.md`.
 Bei anderer Entscheidung den Plan mit Claude neu ableiten lassen.
 
+> **Vorrang:** Bis Anfang Dezember 2026 läuft der 4-Wochen-Fahrplan für den Gründungszuschuss
+> (`10-gruendungszuschuss.md`). Monat 1 unten läuft parallel: Die Interviews liefern die Belege
+> für den Businessplan.
+
 ## Woche 0 – Fundament (diese Woche)
 - [ ] Restanspruch ALG I im Bescheid nachsehen (Tage) → `10-gruendungszuschuss.md`
 - [ ] Termin bei deiner Vermittlungsfachkraft: Gründungsabsicht ansprechen, Antragsunterlagen holen

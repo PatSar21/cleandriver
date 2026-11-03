@@ -32,6 +32,6 @@ falsch ist, bitte korrigieren – die ganze Ideenbewertung hängt daran.
 |---|---|---|
 | Arbeitgeber | keiner (hey circle bis 09/2026) | keine Nebentätigkeits- oder Wettbewerbsfragen |
 | Zeit | **Vollzeit** | 90-Tage-Plan ist realistisch, Gates früher erreichbar |
-| Einkommen | **ALG I** | Gründungszuschuss prüfen – Reihenfolge der Schritte ist entscheidend (`10-gruendungszuschuss.md`) |
+| Einkommen | **ALG I bis Anfang Mai 2027** – spätester Gründungstag für den Zuschuss ca. **Anfang Dezember 2026** | Gründungszuschuss prüfen – Reihenfolge der Schritte ist entscheidend (`10-gruendungszuschuss.md`) |
 | Kapital | **5.000 €** | nur Modelle mit kleinem Startkapital; Ware erst nach Vorbestellung |
 | Ziel | **profitables Geschäft für dich** | kein Investorenpfad nötig; Kennzahl Nr. 1 ist dein Gewinn pro Monat |

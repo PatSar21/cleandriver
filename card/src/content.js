@@ -22,7 +22,7 @@ export const CONTENT = {
       eyebrow: "Digitale Visitenkarte",
       role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
-        "Seit zwanzig Jahren im Vertrieb — und nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
+        "Zwanzig Jahre Vertrieb. Jetzt baue ich mein eigenes Unternehmen.",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
       stats: [
@@ -35,8 +35,8 @@ export const CONTENT = {
       label: "Über mich",
       title: "Verkaufen und bauen — seit zwanzig Jahren.",
       body: [
-        "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis heute ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: ich sitze jeden Tag zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
-        "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich weiter eigene Produkte — nicht als Hobby, sondern weil ich in Gesprächen ständig Probleme höre, für die es noch nichts Gutes gibt. Zwei davon sind bisher entstanden."
+        "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
+        "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem habe ich eigene Produkte gebaut — nicht als Hobby, sondern weil ich in Kundengesprächen ständig Probleme gehört habe, für die es nichts Gutes gab. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen."
       ]
     },
     career: {
@@ -109,7 +109,7 @@ export const CONTENT = {
       eyebrow: "Digital business card",
       role: "Founder & Full-Cycle Sales Expert",
       tagline:
-        "Twenty years in sales — and on the side I build the products I kept wishing existed.",
+        "Twenty years in sales. Now I am building my own company.",
       saveContact: "Save contact",
       writeEmail: "Write an email",
       stats: [
@@ -122,8 +122,8 @@ export const CONTENT = {
       label: "About",
       title: "Selling and building — for twenty years.",
       body: [
-        "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals today. First contact, pilot, contract, close: every day I sit between the business side, the decision makers and procurement, and translate between all three.",
-        "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. I have kept building my own products since — not as a hobby, but because I keep hearing problems in those conversations that nothing good solves yet. Two of them exist so far."
+        "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, translating between all three.",
+        "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. Since then I have built my own products — not as a hobby, but because I kept hearing problems in customer conversations that nothing good solved. Two of them are live. Now I am focusing fully on turning this into a company of my own."
       ]
     },
     career: {
