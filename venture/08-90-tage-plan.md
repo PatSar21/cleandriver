@@ -1,0 +1,33 @@
+# 08 – 90-Tage-Plan (13 Wochen)
+
+Annahme: 10–15 h/Woche neben dem Job, Empfehlung B → A aus `02-ideen-scan.md`.
+Bei anderer Entscheidung den Plan mit Claude neu ableiten lassen.
+
+## Woche 0 – Fundament (diese Woche)
+- [ ] Arbeitsvertrag lesen: Nebentätigkeit, Wettbewerb, Rechte an Arbeitsergebnissen
+- [ ] Die 4 offenen Randbedingungen in `01-founder-profil.md` beantworten
+- [ ] Entscheidung: welches bestehende Projekt pausiert wird → `logs/entscheidungen.md`
+- [ ] Abbruchkriterien in `03-validierung.md` auf deine Werte setzen
+
+## Monat 1 – Problem verstehen (Woche 1–4)
+- [ ] Liste mit 60 Ansprechpartnern: Vertriebsleiter/Marketing in Firmen, die regelmäßig auf Messen ausstellen
+- [ ] 15–20 Problem-Interviews (`/kundeninterview`)
+- [ ] Wettbewerbsanalyse NFC-/Digitale-Karten-Anbieter: Preise, Funktionen, Lücken (mit Quellen)
+- [ ] Für B: 3 Gespräche mit Impact-Startups über deren Vertriebsengpass
+- **Gate 1 (Ende Woche 4):** Kriterien aus `03-validierung.md`. Weiter / umsteuern / stoppen.
+
+## Monat 2 – Lösung verkaufen, bevor sie fertig ist (Woche 5–8)
+- [ ] Landingpage mit Preis und „Pilot anfragen“ (Netlify)
+- [ ] Funktionsmuster der Karte (3 Materialien, NFC-Test auf iOS und Android)
+- [ ] Bestehende Visitenkarte (`card/`) zur Team-Version erweitern – nur was Piloten wirklich brauchen
+- [ ] 2–3 bezahlte Piloten anbieten (z. B. eine konkrete Messe eines Kunden)
+- [ ] Rechtsform-Gespräch mit Steuerberater/IHK
+- **Gate 2 (Ende Woche 8):** ≥ 1 bezahlter Pilot oder Vorbestellung?
+
+## Monat 3 – Liefern und lernen (Woche 9–13)
+- [ ] Piloten durchführen, Messe-Lead-Zahlen vorher/nachher messen
+- [ ] Fallstudie aus dem ersten Piloten (mit Freigabe des Kunden)
+- [ ] Preis anhand der Pilot-Ergebnisse festlegen
+- [ ] `/launch-check-de` vor regulärem Verkauf
+- [ ] Gründung der Gesellschaft, falls Gate 2 bestanden und Haftung relevant
+- **Gate 3 (Ende Woche 13):** Wiederholbarer Verkauf erkennbar? Dann: Skalierungsplan, Kapitalfrage (`09-pitch-und-kapital.md`).
