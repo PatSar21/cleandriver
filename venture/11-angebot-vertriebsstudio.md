@@ -121,7 +121,8 @@ Preise von dir freigegeben und auf der Leistungsseite veröffentlicht (abgeleite
 | Onboarding-Programm 30-60-90 je neuem Vertriebler | 3.500 € |
 
 **CRM-System:** fertig eingerichtetes Vertriebs-CRM auf HubSpot oder Pipedrive (du hast mit beiden
-gearbeitet und dort Sequenzen und Automatisierungen angelegt). Bausteine 1, 2, 4, 5, 6 ab 4.500 €, Sequenzen als Erweiterung
+gearbeitet und dort Sequenzen und Automatisierungen angelegt). Salesforce: als Anwender im Vertrieb
+gearbeitet – auf der Seite als Erfahrung genannt, aber nicht als Einrichtungspaket angeboten. Bausteine 1, 2, 4, 5, 6 ab 4.500 €, Sequenzen als Erweiterung
 3.500 €. CRM-Lizenzen zahlt der Kunde direkt.
 
 Offene Frage: Meintest du mit „CRM-System“ eine **eigene CRM-Software**, die du Kunden
