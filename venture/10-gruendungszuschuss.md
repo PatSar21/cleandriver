@@ -1,5 +1,9 @@
 # 10 – Gründungszuschuss (Gründung aus ALG I)
 
+> **Status:** optional – du gründest auch ohne. Der Finanzplan (`finanzplan-vertriebsstudio.xlsx`)
+> zeigt, ob du die Anlaufmonate aus eigener Kraft überbrückst. Wenn der Kontostand dort im
+> Szenario unter null fällt, ist der Zuschuss genau für diese Lücke gedacht.
+
 > **Wichtig:** Das ist mein Wissensstand zu § 93 und § 94 SGB III, keine verbindliche Auskunft.
 > Regeln und Beträge können sich geändert haben. Lass dir jeden Punkt von der Agentur für Arbeit
 > bestätigen und hol dir die aktuellen Merkblätter. Alle Zahlen hier: ⚠ prüfen.

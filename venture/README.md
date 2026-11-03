@@ -23,6 +23,9 @@ nicht auf generischen Gründer-Tipps.
 | [`08-90-tage-plan.md`](08-90-tage-plan.md) | 13 Wochen mit Entscheidungs-Gates |
 | [`09-pitch-und-kapital.md`](09-pitch-und-kapital.md) | Bootstrapping vs. Kapital, One-Pager, Pitch-Struktur |
 | [`10-gruendungszuschuss.md`](10-gruendungszuschuss.md) | Gründung aus ALG I: Ablauf, Reihenfolge, Unterlagen, Businessplan-Gliederung |
+| [`11-angebot-vertriebsstudio.md`](11-angebot-vertriebsstudio.md) | Leistungen, Pakete, Preise, Rechtsfallen, Krankenversicherung |
+| [`12-eigene-akquise.md`](12-eigene-akquise.md) | Wie du die ersten 5 Kunden gewinnst: Kanäle, LinkedIn-Sequenzen, Kennzahlen |
+| [`finanzplan-vertriebsstudio.xlsx`](finanzplan-vertriebsstudio.xlsx) | Break-even und 12-Monats-Liquidität mit Formeln – gelbe Felder ausfüllen |
 | [`logs/`](logs/) | Interview-Log, Entscheidungs-Log, Wochen-Reviews (wächst mit) |
 
 ## Claude-Skills (im Repo unter `.claude/skills/`)
