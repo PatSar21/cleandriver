@@ -9,7 +9,7 @@ falsch ist, bitte korrigieren – die ganze Ideenbewertung hängt daran.
 |---|---|---|
 | **Full-Cycle-Vertrieb, 20 Jahre** | Kaltakquise → Teamleitung (12 MA) → Enterprise (WorkMotion, Eye-Able, hey circle) | Du kannst vor dem Produkt verkaufen. Das ist die seltenste Gründer-Fähigkeit. |
 | **Eigene Firma geführt** | MOODBOWL, 4,5 Jahre: Einkauf, Rezepturen, Events, Buchhaltung, Web, Social | Du kennst operatives Geschäft mit physischer Ware und echten Margen. |
-| **Kreislauf-/Mehrweg-Branchenwissen** | hey circle (Mehrwegverpackung) | Insider-Sicht auf Nachhaltigkeit, Verpackungsrecht, Einkäufer im Handel. ⚠ siehe Interessenkonflikt unten |
+| **Nachhaltigkeits-Vertrieb** | hey circle | Du weißt, wie man nachhaltige Produkte an Unternehmen verkauft und welche Einwände kommen. |
 | **Barrierefreiheit / Compliance-Verkauf** | Eye-Able | Du weißt, wie man regulatorisch getriebene Nachfrage verkauft. |
 | **Selbst gebaute Produkte mit AI** | CleanDriver (inkl. Rechtskonstruktion), Rhythmus, digitale Visitenkarte | Du kannst ohne Entwicklerteam Prototypen live bringen. |
 | **Messe- und Event-Erfahrung** | Creditsafe, DNS:NET, WorkMotion, MOODBOWL | Direkter Zugang zu Leads, Messe als Validierungskanal. |
@@ -18,7 +18,7 @@ falsch ist, bitte korrigieren – die ganze Ideenbewertung hängt daran.
 
 ## Lücken (ehrlich)
 
-- **Fokus:** Du hast bereits drei eigene Projekte plus Vollzeitjob. Die meisten Gründungen
+- **Fokus:** Du hast bereits drei eigene Projekte. Die meisten Gründungen
   scheitern nicht an der Idee, sondern an verteilter Aufmerksamkeit. → Entscheidung nötig:
   welches Projekt wird pausiert?
 - **Tiefe Technik:** Mit AI-Werkzeugen kommst du weit, aber Sicherheit, Datenschutz und
@@ -28,13 +28,11 @@ falsch ist, bitte korrigieren – die ganze Ideenbewertung hängt daran.
 
 ## Harte Randbedingungen (vor allem anderen klären)
 
-1. **Arbeitsvertrag hey circle:** Nebentätigkeitsklausel und ggf. Wettbewerbsverbot lesen.
-   Während eines Arbeitsverhältnisses gilt auch ohne Klausel ein gesetzliches Wettbewerbsverbot
-   (§ 60 HGB analog) – ⚠ prüfen lassen, ich bin kein Anwalt. **Konsequenz:** Ideen im Bereich
-   Mehrwegverpackung sind während der Anstellung riskant.
-2. **Zeitbudget:** Wie viele Stunden pro Woche realistisch? (Annahme in diesem Plan: 10–15 h)
-3. **Kapital:** Wie viel Eigenkapital kannst du verlieren, ohne dass es weh tut?
+1. **Kein Arbeitgeber** (bestätigt) → keine Nebentätigkeits- oder Wettbewerbsfragen.
+2. **Zeitbudget:** Wie viele Stunden pro Woche realistisch? (offen – Vollzeit möglich?)
+3. **Einkommen in der Anlaufphase:** Wovon lebst du die ersten Monate? Bestimmt, wie schnell Umsatz nötig ist und ob z. B. Gründungszuschuss in Frage kommt.
+4. **Kapital:** Wie viel Eigenkapital kannst du verlieren, ohne dass es weh tut?
    (Annahme: 5.000–15.000 €)
-4. **Ziel:** Lifestyle-Business (Gewinn, Freiheit) oder Venture-Scale (Investoren, Wachstum)?
+5. **Ziel:** Lifestyle-Business (Gewinn, Freiheit) oder Venture-Scale (Investoren, Wachstum)?
 
-→ Diese vier Punkte sind offen. Sie verändern die Empfehlung in `02-ideen-scan.md`.
+→ Die Punkte 2–5 sind offen. Sie verändern die Empfehlung in `02-ideen-scan.md`.

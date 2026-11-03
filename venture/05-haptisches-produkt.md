@@ -19,7 +19,7 @@ Konkrete Preise kann ich ohne Angebote nicht seriös nennen – ⚠ immer 3 Ange
   abmahnfähig. Die EU-Richtlinie gegen Greenwashing (Empowering Consumers, (EU) 2024/825)
   verschärft das; nach meinem Stand Anwendung ab September 2026. ⚠ deutsche Umsetzung prüfen.
 - **Besser als Claims:** messbare Fakten (Material, Herkunft, Recyclinganteil, Rücknahme).
-- **Kreislauf einbauen:** Rücknahme alter Karten/Verpackungen = Story **und** Kundenbindung.
+- **Kreislauf einbauen:** Rücknahme alter Produkte = Story **und** Kundenbindung.
 - **Lieferkette nah:** EU-Fertigung reduziert Transport, vereinfacht Compliance; TR-Kontakte
   (Sprache!) können Kosten senken – dann Zoll und Produktsicherheitspflichten des Importeurs beachten.
 
@@ -27,7 +27,7 @@ Konkrete Preise kann ich ohne Angebote nicht seriös nennen – ⚠ immer 3 Ange
 
 | Thema | Wann relevant | Stichwort |
 |---|---|---|
-| Verpackungsregister | Du bringst verpackte Ware an Endkunden in DE in Verkehr | LUCID-Registrierung + Systembeteiligung (VerpackG) **vor** dem ersten Verkauf |
+| Verpackungsregister | Jeder Versand an Endkunden in DE – gilt auch für Versandkartons, unabhängig vom Produkt | LUCID-Registrierung + Systembeteiligung (VerpackG) **vor** dem ersten Verkauf |
 | Produktsicherheit | Jedes Verbraucherprodukt in der EU | GPSR – Verordnung (EU) 2023/988, gilt seit 13.12.2024: Risikobewertung, Kontaktangaben am Produkt, verantwortliche Person in der EU |
 | Elektronik | Wenn Produkt Elektronik enthält (Hinweis: reine NFC-Tags ohne Batterie – ⚠ Einordnung prüfen) | ggf. CE, RED, ElektroG/WEEE |
 | Lebensmittel/Kosmetik | Idee C | Registrierung als Lebensmittelunternehmer, Kennzeichnung, Health Claims, ggf. Kosmetikverordnung |

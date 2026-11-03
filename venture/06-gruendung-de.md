@@ -5,12 +5,10 @@
 
 ## Reihenfolge, die Geld spart
 
-1. **Arbeitsvertrag prüfen** (Nebentätigkeit, Wettbewerb, Rechte an Arbeitsergebnissen).
-   Nebentätigkeit ggf. schriftlich anzeigen/genehmigen lassen.
-2. **Validieren als Einzelunternehmen / Gewerbe**, solange Haftungsrisiko gering ist
+1. **Validieren als Einzelunternehmen / Gewerbe**, solange Haftungsrisiko gering ist
    (Interviews, Landingpage, erste Piloten). Gewerbeanmeldung beim Bezirksamt, danach
    Fragebogen zur steuerlichen Erfassung über ELSTER.
-3. **Kapitalgesellschaft gründen, wenn** Haftung relevant wird (physische Produkte,
+2. **Kapitalgesellschaft gründen, wenn** Haftung relevant wird (physische Produkte,
    Verträge mit Unternehmen, Mitarbeitende) oder Investoren/Mitgründer einsteigen.
 
 ## Rechtsform-Vergleich (Kurzfassung)
@@ -34,7 +32,7 @@
 
 | Programm | Passt es? |
 |---|---|
-| Gründungszuschuss (Agentur für Arbeit) | Setzt Anspruch auf Arbeitslosengeld I voraus – bei Gründung aus Anstellung heraus i. d. R. **nein** |
+| Gründungszuschuss (Agentur für Arbeit) | Setzt u. a. einen Restanspruch auf Arbeitslosengeld I voraus und ist eine Ermessensleistung. **Falls du ALG I beziehst oder Anspruch hast: vor der Gewerbeanmeldung** mit der Agentur für Arbeit sprechen – die Reihenfolge ist entscheidend. ⚠ Voraussetzungen aktuell prüfen |
 | EXIST-Gründerstipendium | An Hochschulen gebunden – für dich vermutlich **nein** |
 | KfW-Gründerkredite (z. B. ERP-Förderkredit Gründung) | **möglich**, über die Hausbank; Konditionen ⚠ aktuell prüfen |
 | Berliner Förderung (IBB / IBB Ventures) | **möglich** – Programme wechseln häufig, aktuelle Liste bei der IBB ansehen |

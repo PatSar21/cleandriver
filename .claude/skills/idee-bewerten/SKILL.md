@@ -11,6 +11,6 @@ description: Bewertet eine neue Geschäftsidee gegen Patricks Founder-Scorecard 
    Keine erfundenen Marktzahlen; wenn du Web-Recherche nutzt, Quelle nennen.
 4. Rechne die gewichtete Summe nach (Gewichte aus der Datei) und prüfe die Rechnung zweimal.
 5. Nenne die **riskanteste Annahme** und das billigste Experiment, das sie in ≤ 2 Wochen prüft.
-6. Prüfe ausdrücklich Konfliktrisiko mit dem aktuellen Arbeitgeber (siehe Founder-Profil).
+6. Prüfe Konfliktrisiko (Regulierung, Haftung). Patrick will keine Ideen rund um nachhaltige Verpackung – solche Ideen nicht vorschlagen.
 7. Füge die Idee als neuen Abschnitt und als Spalte bzw. Zeile in die Bewertung von `02-ideen-scan.md` ein. Bestehende Bewertungen nicht ohne Rückfrage ändern.
 8. Antworte kurz: Punktzahl, Rang im Vergleich, riskanteste Annahme, nächstes Experiment.

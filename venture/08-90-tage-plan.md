@@ -1,11 +1,11 @@
 # 08 – 90-Tage-Plan (13 Wochen)
 
-Annahme: 10–15 h/Woche neben dem Job, Empfehlung B → A aus `02-ideen-scan.md`.
+Zeitbudget noch offen (bei Vollzeit geht es schneller – Plan dann mit Claude straffen), Empfehlung B → A aus `02-ideen-scan.md`.
 Bei anderer Entscheidung den Plan mit Claude neu ableiten lassen.
 
 ## Woche 0 – Fundament (diese Woche)
-- [ ] Arbeitsvertrag lesen: Nebentätigkeit, Wettbewerb, Rechte an Arbeitsergebnissen
-- [ ] Die 4 offenen Randbedingungen in `01-founder-profil.md` beantworten
+- [ ] Falls ALG-I-Anspruch: Gründungszuschuss **vor** Gewerbeanmeldung klären
+- [ ] Die offenen Randbedingungen (Punkte 2–5) in `01-founder-profil.md` beantworten
 - [ ] Entscheidung: welches bestehende Projekt pausiert wird → `logs/entscheidungen.md`
 - [ ] Abbruchkriterien in `03-validierung.md` auf deine Werte setzen
 

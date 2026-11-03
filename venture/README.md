@@ -14,11 +14,11 @@ nicht auf generischen Gründer-Tipps.
 | Datei | Wozu |
 |---|---|
 | [`01-founder-profil.md`](01-founder-profil.md) | Deine unfairen Vorteile, Lücken und harten Randbedingungen |
-| [`02-ideen-scan.md`](02-ideen-scan.md) | 5 Ideen inkl. haptisch-nachhaltiger Optionen, bewertet, mit Empfehlung |
+| [`02-ideen-scan.md`](02-ideen-scan.md) | 4 Ideen inkl. haptisch-nachhaltiger Optionen, bewertet, mit Empfehlung |
 | [`03-validierung.md`](03-validierung.md) | Wie Top-Gründer validieren: Interviews, Fake-Door, Vorverkauf, Abbruchkriterien |
 | [`04-ai-stack.md`](04-ai-stack.md) | AI-first Betrieb: welche Funktion welches Werkzeug/Agent übernimmt |
 | [`05-haptisches-produkt.md`](05-haptisches-produkt.md) | Weg vom Prototyp zur Serie, Nachhaltigkeit, Pflichten in DE/EU |
-| [`06-gruendung-de.md`](06-gruendung-de.md) | Rechtsform, Anmeldungen, Steuern, Förderung, Nebentätigkeit |
+| [`06-gruendung-de.md`](06-gruendung-de.md) | Rechtsform, Anmeldungen, Steuern, Förderung |
 | [`07-kennzahlen.md`](07-kennzahlen.md) | Unit Economics, Nordstern-Kennzahl, Wochen-Dashboard |
 | [`08-90-tage-plan.md`](08-90-tage-plan.md) | 13 Wochen mit Entscheidungs-Gates |
 | [`09-pitch-und-kapital.md`](09-pitch-und-kapital.md) | Bootstrapping vs. Kapital, One-Pager, Pitch-Struktur |

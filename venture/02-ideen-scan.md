@@ -10,7 +10,7 @@
 | Kapitalbedarf (5 = wenig) | 2 | Kommt man mit < 15 k € zum Beweis? |
 | AI-Hebel | 2 | Kann AI den Großteil von Betrieb/Erstellung tragen? |
 | Nachhaltigkeit | 1 | Echter ökologischer Nutzen, nicht nur Etikett? |
-| Konfliktrisiko (5 = keins) | 2 | Arbeitgeber, Regulierung, Haftung |
+| Konfliktrisiko (5 = keins) | 2 | Regulierung, Haftung |
 
 Max. Punktzahl: 75. Die Werte unten sind **meine Einschätzung** auf Basis deines Profils –
 keine Marktdaten. Sie sind Hypothesen, die die Validierung (`03-validierung.md`) prüfen muss.
@@ -31,20 +31,14 @@ Export ins CRM, DSGVO-konform.
 Outbound, Pipeline-Aufbau, Pilot-zu-Vertrag – ausgeführt mit AI-Agenten und deiner Erfahrung.
 Später produktisieren (Playbooks, Vorlagen, Software).
 - **Pro:** schnellster Weg zu Geld, null Produktentwicklung, maximale Nutzung deines Kerns.
-- **Contra:** skaliert anfangs über deine Zeit; Nebentätigkeit für andere Firmen
-  während der Anstellung ⚠ arbeitsvertraglich klären.
+- **Contra:** skaliert anfangs über deine Zeit (Umsatz = deine Stunden), bis es produktisiert ist.
 
-### C) „Rhythmus Box“ – App + zyklusbasiertes Pflege-/Ernährungsset in plastikfreier Mehrwegverpackung
+### C) „Rhythmus Box“ – App + zyklusbasiertes Pflege-/Ernährungsset
 Verbindet die bestehende App mit einem physischen Abo (MOODBOWL-Rezeptur- und Einkaufserfahrung).
 - **Pro:** echtes „phygitales“ Produkt, App existiert, Abo-Modell.
 - **Contra:** Lebensmittel-/Kosmetikrecht, Health-Claims-Verordnung (EU) 1924/2006 schränkt
   Werbeaussagen stark ein; überfüllter Femtech-Markt; Founder-Market-Fit: du bist nicht selbst
   Zielgruppe → Mitgründerin oder Kundinnen-Beirat wäre Pflicht.
-
-### D) Mehrweg-Software für Kleingastronomie (Pfand-Tracking, Pflicht nach § 33 VerpackG)
-- **Pro:** regulatorisch getriebene Nachfrage, Gastro-Erfahrung aus MOODBOWL.
-- **Contra:** **direkter Konflikt mit deinem Arbeitgeber**. Nur nach Ausscheiden oder mit
-  dessen ausdrücklicher Zustimmung. Zudem: ob Gastronomen dafür zahlen, ist offen.
 
 ### E) CleanDriver weiterführen
 - **Ehrliche Einschätzung:** Euer eigener Maßnahmenplan (Punkt 1.4) hält fest, dass das Modell
@@ -54,16 +48,18 @@ Verbindet die bestehende App mit einem physischen Abo (MOODBOWL-Rezeptur- und Ei
 
 ## Bewertung
 
-| Kriterium (Gewicht) | A Karte | B Vertriebsstudio | C Rhythmus Box | D Mehrweg-SW | E CleanDriver |
-|---|---|---|---|---|---|
-| Founder-Fit (3) | 5 | 5 | 2 | 4 | 3 |
-| Zahlungsbereitschaft (3) | 3 | 4 | 3 | 3 | 2 |
-| Zeit bis Umsatz (2) | 4 | 5 | 2 | 3 | 2 |
-| Kapitalbedarf (2) | 4 | 5 | 2 | 4 | 4 |
-| AI-Hebel (2) | 4 | 5 | 3 | 4 | 3 |
-| Nachhaltigkeit (1) | 3 | 2 | 4 | 5 | 3 |
-| Konfliktrisiko (2) | 5 | 3 | 3 | 1 | 1 |
-| **Summe (max. 75)** | **61** | **65** | **39** | **50** | **38** |
+| Kriterium (Gewicht) | A Karte | B Vertriebsstudio | C Rhythmus Box | E CleanDriver |
+|---|---|---|---|---|
+| Founder-Fit (3) | 5 | 5 | 2 | 3 |
+| Zahlungsbereitschaft (3) | 3 | 4 | 3 | 2 |
+| Zeit bis Umsatz (2) | 4 | 5 | 2 | 2 |
+| Kapitalbedarf (2) | 4 | 5 | 2 | 4 |
+| AI-Hebel (2) | 4 | 5 | 3 | 3 |
+| Nachhaltigkeit (1) | 3 | 2 | 3 | 3 |
+| Konfliktrisiko (2) | 5 | 5 | 3 | 1 |
+| **Summe (max. 75)** | **61** | **69** | **38** | **38** |
+
+Verworfen auf deinen Wunsch: Mehrweg-/Verpackungsideen (ehemals D).
 
 ## Empfehlung (vorläufig)
 
@@ -72,11 +68,7 @@ aber verbunden:** Die ersten Kunden des Vertriebsstudios sind Vertriebsteams, di
 gehen. Du lernst ihre Lead-Probleme aus erster Hand und validierst A mit echten Käufern,
 während B schon Geld bringt.
 
-Wenn dein Arbeitsvertrag B verbietet: **A allein** – das ist ein eigenes Produkt, keine
-Dienstleistung für Dritte, und liegt nicht im Geschäftsfeld deines Arbeitgebers.
-⚠ Auch das vor Start mit dem Vertrag abgleichen.
-
-C, D, E: parken. Nicht löschen – im Entscheidungs-Log mit Begründung festhalten.
+C, E: parken. Nicht löschen – im Entscheidungs-Log mit Begründung festhalten.
 
 **Was diese Empfehlung kippen würde:** < 5 h/Woche Zeit (dann nur A, langsam),
 Venture-Ambition mit Investoren (dann A von Anfang an als SaaS denken, B weglassen),
