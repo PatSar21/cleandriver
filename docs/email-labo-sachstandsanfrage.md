@@ -42,3 +42,32 @@ Mit freundlichen Grüßen
 Patrick Sarpen
 (künftiger Betreiber der Plattform „CleanDriver", Gesellschaft in Gründung)
 E-Mail: patrick.sarpen21@gmail.com
+
+---
+
+## Zweite Nachricht über IONOS (hallo@cleandriver) – Bezug auf den Erstantrag vom 10.07.2026
+
+> **Stand 03.11.2026:** Laut Patrick wurde der Antrag bereits am **10.07.2026** über IONOS an das LABO gesendet; dort liegt ebenfalls keine Antwort. Damit sind seit Erstantrag **mehr als drei Monate** vergangen (Ablauf am 10.10.2026). Die Frist ist deshalb kürzer gesetzt (17.11.2026).
+> Vor Versand prüfen: Ging die Mail vom 10.07. an dieselben LABO-Adressen und enthielt sie denselben Antrag? Falls nicht, Text anpassen. Versand durch Patrick selbst (kein Zugriff auf IONOS).
+
+**An:** betriebspruefungen@labo.berlin.de
+**Cc:** poststelle@labo.berlin.de
+**Betreff:** Antrag auf Entscheidung nach § 10 PBefG – „CleanDriver“ – Antrag vom 10.07.2026 – Bitte um Entscheidung bis 17.11.2026
+
+Sehr geehrte Damen und Herren,
+
+ergänzend zu meiner heutigen Sachstandsanfrage (versandt von patrick.sarpen21@gmail.com) weise ich darauf hin, dass ich den Antrag auf Entscheidung nach § 10 PBefG betreffend die Vermittlungsplattform „CleanDriver“ bereits **am 10. Juli 2026** von dieser Adresse an Sie übersandt habe. Mit E-Mail vom 20. August 2026 habe ich den Antrag erneut übermittelt und die Anlagen (Entwurf der Nutzungsbedingungen, Beschreibung des Buchungsablaufs) nachgereicht. Es handelt sich um denselben Antrag; maßgeblich für die Antragstellung ist der 10. Juli 2026.
+
+Seit Antragstellung sind damit mehr als drei Monate vergangen, ohne dass ich eine Eingangsbestätigung, ein Aktenzeichen, eine Rückfrage oder eine Entscheidung erhalten habe.
+
+Ich bitte Sie daher, mir umgehend den Eingang zu bestätigen, das Aktenzeichen und die zuständige Stelle mitzuteilen und über den Antrag **bis spätestens 17. November 2026** schriftlich zu entscheiden. Sollten noch Unterlagen fehlen, reiche ich diese sofort nach.
+
+Sollte bis dahin weder eine Entscheidung ergangen sein noch ein zureichender Grund für die Verzögerung mitgeteilt werden, werde ich Untätigkeitsklage nach § 75 VwGO beim Verwaltungsgericht Berlin erheben.
+
+Antworten erbitte ich an hallo@cleandriver.[eu/com] oder an patrick.sarpen21@gmail.com.
+
+Mit freundlichen Grüßen
+
+Patrick Sarpen
+(künftiger Betreiber der Plattform „CleanDriver“, Gesellschaft in Gründung)
+E-Mail: hallo@cleandriver.[eu/com] · patrick.sarpen21@gmail.com
