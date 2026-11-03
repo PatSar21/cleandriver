@@ -17,12 +17,13 @@ export const PROFILE = {
 
 export const CONTENT = {
   de: {
-    nav: { work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
+    nav: { services: "Leistungen", work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
     hero: {
       eyebrow: "Digitale Visitenkarte",
       role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
         "Zwanzig Jahre Vertrieb. Jetzt baue ich mein eigenes Unternehmen.",
+      services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
       stats: [
@@ -97,19 +98,20 @@ export const CONTENT = {
       errorSend: "Das hat nicht geklappt. Bitte noch einmal versuchen.",
       required: "Bitte Name und Nachricht ausfüllen."
     },
-    footer: { rights: "Alle Rechte vorbehalten.", imprint: "Impressum" },
+    footer: { rights: "Alle Rechte vorbehalten.", imprint: "Impressum", privacy: "Datenschutz" },
     draft: {
       title: "Entwurf",
       body: "Werdegang und Projekttexte sind Platzhalter, bis Patrick sie bestätigt hat."
     }
   },
   en: {
-    nav: { work: "Projects", career: "Career", contact: "Contact", write: "Write" },
+    nav: { services: "Services", work: "Projects", career: "Career", contact: "Contact", write: "Write" },
     hero: {
       eyebrow: "Digital business card",
       role: "Founder & Full-Cycle Sales Expert",
       tagline:
         "Twenty years in sales. Now I am building my own company.",
+      services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
       stats: [
@@ -184,7 +186,7 @@ export const CONTENT = {
       errorSend: "That did not work. Please try again.",
       required: "Please fill in your name and a message."
     },
-    footer: { rights: "All rights reserved.", imprint: "Imprint" },
+    footer: { rights: "All rights reserved.", imprint: "Imprint", privacy: "Privacy" },
     draft: {
       title: "Draft",
       body: "Career and project copy are placeholders until Patrick confirms them."
