@@ -85,6 +85,8 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const initials = (n) => { const w = String(n || "?").match(/[A-Za-z0-9]+/g) || ["?"]; return (w[0][0] + (w[1] ? w[1][0] : "")).toUpperCase(); };
   // Public display name: first name + last initial only. Full name + phone are revealed after booking.
+  // Volljährigkeit (>= 18 Jahre) anhand eines Geburtsdatums "YYYY-MM-DD".
+  const isAdult = (d) => { if (!d) return false; const b = new Date(d + "T00:00:00"); if (isNaN(b)) return false; const t = new Date(); t.setFullYear(t.getFullYear() - 18); return b <= t; };
   const publicName = (n) => { const p = String(n || "").trim().split(/\s+/).filter(Boolean); return p.length > 1 ? p[0] + " " + p[1][0] + "." : (p[0] || "User"); };
   const tr = (k, d) => (window.t ? window.t(k) : (d != null ? d : k)); // localize a dynamic string
   const fmtDate = (d) => { try { return new Date(d).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }); } catch { return d; } };
@@ -190,9 +192,9 @@
         if (festival && festival !== "All") rows = rows.filter(r => r.festival === festival);
         return rows.map(r => ({ ...r, driver: db.users[r.driver_id] || { name: "Driver" } }));
       },
-      async createListing({ festival, event_date, price, note, service_type }) {
+      async createListing({ festival, event_date, note, service_type }) {
         const me = await this.currentUser();
-        const row = { id: "l" + Date.now(), driver_id: me.id, festival, service_type: service_type || "festival", event_date, price: Number(price), note: note || "", created_at: Date.now() };
+        const row = { id: "l" + Date.now(), driver_id: me.id, festival, service_type: service_type || "festival", event_date, note: note || "", created_at: Date.now() };
         db.listings.unshift(row); save(); return row;
       },
       async listRequests(festival, serviceType) {
@@ -201,9 +203,9 @@
         if (festival && festival !== "All") rows = rows.filter(r => r.festival === festival);
         return rows.map(r => ({ ...r, rider: db.users[r.rider_id] || { name: "Rider" } }));
       },
-      async createRequest({ festival, event_date, note, service_type }) {
+      async createRequest({ festival, event_date, note, service_type, start_place, destination, pickup_time, passenger_name }) {
         const me = await this.currentUser();
-        const row = { id: "rq" + Date.now(), rider_id: me.id, festival, service_type: service_type || "festival", event_date, note: note || "", created_at: Date.now() };
+        const row = { id: "rq" + Date.now(), rider_id: me.id, festival, service_type: service_type || "festival", event_date, start_place: start_place || "", destination: destination || "", pickup_time: pickup_time || "", passenger_name: passenger_name || "", note: note || "", created_at: Date.now() };
         db.requests = db.requests || []; db.requests.unshift(row); save(); return row;
       },
       async startRequestConversation(req) {
@@ -226,7 +228,52 @@
       async getMeeting(cid) { const c = db.conversations.find(x => x.id === cid); return (c && c.meeting) ? c.meeting : null; },
       async setMeeting(cid, m) { const c = db.conversations.find(x => x.id === cid); if (c) { c.meeting = m; save(); } return m; },
       async getRideStatus(cid) { const c = db.conversations.find(x => x.id === cid); return (c && c.ride_status) || "chatting"; },
-      async setRideStatus(cid, s) { const c = db.conversations.find(x => x.id === cid); if (c) { c.ride_status = s; save(); } return s; },
+      async getRide(cid) {
+        const me = await this.currentUser();
+        const c = db.conversations.find(x => x.id === cid); if (!c) return null;
+        return { status: c.ride_status || "chatting", role: c.rider_id === me.id ? "rider" : "driver", fee_status: c.fee_status || "none", fee_amount: 5 };
+      },
+      // Demo: Fahrgast wählt Fahrer -> Demo-Fahrer bestätigt nach kurzer Zeit zahlungspflichtig.
+      async chooseDriver(cid, items) {
+        const me = await this.currentUser();
+        const c = db.conversations.find(x => x.id === cid);
+        if (!c || c.rider_id !== me.id) throw new Error("not_rider");
+        if ((c.ride_status || "chatting") !== "chatting") throw new Error("invalid_status");
+        c.ride_status = "chosen"; c.consents = (c.consents || []).concat([{ role: "rider", items, ts: Date.now() }]); save();
+        if (c.driver_id !== "me") setTimeout(() => {
+          c.ride_status = "booked"; c.fee_status = "due"; save();
+          if (CD.state.activeConvo === cid && CD.state.screen === "messages") CD.openThread(cid, true);
+        }, 1800);
+      },
+      async withdrawChoice(cid) { const c = db.conversations.find(x => x.id === cid); if (c && c.ride_status === "chosen") { c.ride_status = "chatting"; save(); } },
+      async confirmBooking(cid, items, waiver) {
+        const me = await this.currentUser();
+        const c = db.conversations.find(x => x.id === cid);
+        if (!c || c.driver_id !== me.id) throw new Error("not_driver");
+        if (c.ride_status !== "chosen") throw new Error("invalid_status");
+        if (!waiver) throw new Error("waiver_required");
+        const p = this._profile();
+        if (!p.adult_confirmed_at) throw new Error("profile_incomplete");
+        if (!p.license_class_b || p.license_status !== "verified") throw new Error("license_not_verified");
+        c.ride_status = "booked"; c.fee_status = "due"; c.consents = (c.consents || []).concat([{ role: "driver", items, waiver: true, ts: Date.now() }]); save();
+      },
+      async finishRide(cid, outcome) {
+        const c = db.conversations.find(x => x.id === cid); if (!c || c.ride_status !== "booked") return;
+        c.ride_status = outcome === "completed" ? "completed" : "not_completed";
+        if (outcome !== "completed" && c.fee_status === "due") c.fee_status = "review";
+        save();
+      },
+      _profile() { db.profile = db.profile || { full_name: "", phone: "", birth_date: "", adult_confirmed_at: null, license_class_b: false, license_status: "none", has_license_file: false }; return db.profile; },
+      async getProfile() { const me = await this.currentUser(); const p = this._profile(); return { ...p, full_name: p.full_name || (me && me.name) || "" }; },
+      async saveProfile({ full_name, phone, birth_date, license_class_b }) {
+        if (!String(full_name || "").trim()) throw new Error("name_required");
+        if (!isAdult(birth_date)) throw new Error("not_adult");
+        const p = this._profile();
+        Object.assign(p, { full_name: full_name.trim(), phone: (phone || "").trim(), birth_date, license_class_b: !!license_class_b, adult_confirmed_at: p.adult_confirmed_at || Date.now() });
+        save();
+      },
+      // Demo: hochgeladener Führerschein gilt sofort als geprüft, damit der Ablauf testbar ist.
+      async uploadLicense(file) { const p = this._profile(); p.has_license_file = true; p.license_status = "verified"; save(); },
       async getContact(cid) {
         const me = await this.currentUser();
         const c = db.conversations.find(x => x.id === cid); if (!c) return null;
@@ -251,7 +298,7 @@
             const msgs = db.messages.filter(m => m.conversation_id === c.id).sort((a, b) => a.created_at - b.created_at);
             const last = msgs[msgs.length - 1];
             return {
-              id: c.id, festival: c.festival, other_id: otherId,
+              id: c.id, festival: c.festival, other_id: otherId, role: c.rider_id === me.id ? "rider" : "driver",
               other_name: publicName((db.users[otherId] || {}).name || "Driver"),
               last_text: last ? last.body : "Say hi to arrange your ride",
               last_at: last ? last.created_at : c.created_at,
@@ -294,10 +341,6 @@
         return { id: u.id, name: u.user_metadata.full_name || u.user_metadata.name || u.email, email: u.email, avatar: u.user_metadata.avatar_url };
       },
       async signOut() { await sb.auth.signOut(); },
-      // 5 € Unkostenbeitrag (rider side) when confirming a connection with a driver.
-      async startBookingPayment(listingId) {
-        window.location.href = "/.netlify/functions/mollie-booking?listing=" + encodeURIComponent(listingId);
-      },
       async listListings(festival, serviceType) {
         let q = sb.from("listings").select("*, driver:profiles!listings_driver_id_fkey(id,full_name)").eq("service_type", serviceType || "festival").order("created_at", { ascending: false });
         if (festival && festival !== "All") q = q.eq("festival", festival);
@@ -305,9 +348,9 @@
         if (error) { console.error(error); return []; }
         return (data || []).map(r => ({ ...r, driver: { id: r.driver && r.driver.id, name: (r.driver && r.driver.full_name) || "Driver" } }));
       },
-      async createListing({ festival, event_date, price, note, service_type }) {
+      async createListing({ festival, event_date, note, service_type }) {
         const me = await this.currentUser();
-        const { data, error } = await sb.from("listings").insert({ driver_id: me.id, festival, service_type: service_type || "festival", event_date, price: Number(price), note: note || "" }).select().single();
+        const { data, error } = await sb.from("listings").insert({ driver_id: me.id, festival, service_type: service_type || "festival", event_date, note: note || "" }).select().single();
         if (error) throw error; return data;
       },
       async listRequests(festival, serviceType) {
@@ -317,9 +360,9 @@
         if (error) { console.error(error); return []; }
         return (data || []).map(r => ({ ...r, rider: { id: r.rider && r.rider.id, name: (r.rider && r.rider.full_name) || "Rider" } }));
       },
-      async createRequest({ festival, event_date, note, service_type }) {
+      async createRequest({ festival, event_date, note, service_type, start_place, destination, pickup_time, passenger_name }) {
         const me = await this.currentUser();
-        const { data, error } = await sb.from("requests").insert({ rider_id: me.id, festival, service_type: service_type || "festival", event_date, note: note || "" }).select().single();
+        const { data, error } = await sb.from("requests").insert({ rider_id: me.id, festival, service_type: service_type || "festival", event_date, start_place: start_place || null, destination: destination || null, pickup_time: pickup_time || null, passenger_name: passenger_name || null, note: note || "" }).select().single();
         if (error) throw error; return data;
       },
       async startRequestConversation(req) {
@@ -349,9 +392,32 @@
         const { data } = await sb.from("conversations").select("ride_status").eq("id", cid).maybeSingle();
         return (data && data.ride_status) || "chatting";
       },
-      async setRideStatus(cid, s) {
-        const { error } = await sb.from("conversations").update({ ride_status: s }).eq("id", cid);
-        if (error) throw error; return s;
+      async getRide(cid) {
+        const me = await this.currentUser();
+        const { data } = await sb.from("conversations").select("ride_status, rider_id, fee_status, fee_amount").eq("id", cid).maybeSingle();
+        if (!data) return null;
+        return { status: data.ride_status, role: data.rider_id === me.id ? "rider" : "driver", fee_status: data.fee_status, fee_amount: Number(data.fee_amount) };
+      },
+      async _rpc(fn, args) { const { error } = await sb.rpc(fn, args); if (error) throw new Error(error.message || fn); },
+      async chooseDriver(cid, items) { return this._rpc("choose_driver", { p_conversation: cid, p_items: items }); },
+      async withdrawChoice(cid) { return this._rpc("withdraw_choice", { p_conversation: cid }); },
+      async confirmBooking(cid, items, waiver) { return this._rpc("confirm_booking", { p_conversation: cid, p_items: items, p_withdrawal_waiver: !!waiver }); },
+      async finishRide(cid, outcome) { return this._rpc("finish_ride", { p_conversation: cid, p_outcome: outcome }); },
+      async getProfile() {
+        const { data, error } = await sb.rpc("get_my_profile");
+        if (error || !data || !data.length) return null;
+        return data[0];
+      },
+      async saveProfile({ full_name, phone, birth_date, license_class_b }) {
+        return this._rpc("save_profile", { p_full_name: full_name, p_phone: phone || null, p_birth_date: birth_date || null, p_license_class_b: !!license_class_b });
+      },
+      async uploadLicense(file) {
+        const me = await this.currentUser();
+        const ext = ((file.name || "").split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+        const path = me.id + "/fuehrerschein-" + Date.now() + "." + ext;
+        const { error } = await sb.storage.from("licenses").upload(path, file, { upsert: false, contentType: file.type || undefined });
+        if (error) throw new Error(error.message || "upload_failed");
+        return this._rpc("set_license_uploaded", { p_path: path });
       },
       async getContact(cid) {
         // Secure RPC returns the phone only after a paid booking (see get_contact in the SQL).
@@ -359,10 +425,6 @@
         if (error || !data || !data.length) return { name: "User", phone: "🔒 unlocks after booking" };
         return { name: data[0].name || "User", phone: data[0].phone || "🔒 unlocks after booking" };
       },
-      // €2 booking fee via Mollie — unlocks contact once paid (webhook sets ride_status='booked').
-      async startBookingPayment(cid) { window.location.href = "/.netlify/functions/mollie-booking?conversation=" + encodeURIComponent(cid); },
-      // Real refund: a server function verifies the no-show + issues the Mollie refund of the €2 booking fee.
-      async requestRefund(cid) { window.location.href = "/.netlify/functions/mollie-refund?conversation=" + encodeURIComponent(cid); },
       async isRated(cid) {
         const me = await this.currentUser(); if (!me) return false;
         const { data } = await sb.from("ratings").select("id").eq("conversation_id", cid).eq("rater_id", me.id).maybeSingle();
@@ -389,7 +451,7 @@
           const msgs = (c.messages || []).slice().sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
           const last = msgs[msgs.length - 1];
           return {
-            id: c.id, festival: c.festival, other_id: mine ? c.driver_id : c.rider_id,
+            id: c.id, festival: c.festival, other_id: mine ? c.driver_id : c.rider_id, role: mine ? "rider" : "driver",
             other_name: publicName((mine ? (c.driver && c.driver.full_name) : (c.rider && c.rider.full_name)) || "Driver"),
             last_text: last ? last.body : "Say hi to arrange your ride",
             last_at: last ? new Date(last.created_at).getTime() : new Date(c.created_at).getTime(),
@@ -421,7 +483,8 @@
   const CD = window.CD = {
     state: { user: null, sub: null, screen: "home", serviceType: "festival", activeFestival: "All", browseMode: "drivers", requests: [], activeConvo: null, convos: [], unsub: null },
 
-    // Access is FREE — the platform earns only a flat 5 € Unkostenbeitrag per confirmed connection (no membership, no gate).
+    // Zugang ist kostenlos. Einzige Plattformgebühr: 5,00 € Vermittlungsgebühr, die ausschließlich der Fahrer
+    // mit seiner zahlungspflichtigen Bestätigung schuldet (AGB v3 § 4). Der Fahrgast zahlt der Plattform nichts.
     async refreshSub() { this.state.sub = { status: "free" }; return this.state.sub; },
     isActive() { return true; },
     async guardAccess() { return !!this.state.user; },
@@ -453,6 +516,13 @@
       const rqSel = $("#rq-festival");
       if (rqSel) rqSel.innerHTML = `<option value="" disabled selected>${esc(tr("off_choose", "Choose a festival…"))}</option>` + festivalOptions();
 
+      // Google/Apple-Login nur anzeigen, wenn in Supabase eingerichtet (config.js)
+      if (LIVE) {
+        const g = $("#auth-google-btn"), a = $("#auth-apple-btn"), or = $(".auth-or");
+        if (g && !cfg.ENABLE_GOOGLE) g.style.display = "none";
+        if (a && !cfg.ENABLE_APPLE) a.style.display = "none";
+        if (or && !cfg.ENABLE_GOOGLE && !cfg.ENABLE_APPLE) or.style.display = "none";
+      }
       // restore session
       if (LIVE) {
         const { data } = await sb.auth.getSession();
@@ -502,6 +572,7 @@
           <span style="cursor:pointer" onclick="CD.toggleMenu(event)">${av}</span>
           <div class="menu" id="user-menu">
             <div class="me"><b>${esc(u.name)}</b><span>${esc(u.email || "")}</span></div>
+            <button onclick="CD.openProfile()">${esc(tt("menu_profile", "My profile"))}</button>
             <button onclick="CD.openFaq()">${esc(tt("footer_help", "Help & FAQ"))}</button>
             <button onclick="CD.signOut()">${esc(tt("menu_signout", "Sign out"))}</button>
           </div>
@@ -583,7 +654,6 @@
     },
 
     openFaq() { go("faq"); },
-    // Membership/paywall removed — access is free; the platform earns only a flat 5 € Unkostenbeitrag per confirmed connection.
 
     /* ----- browse ----- */
     async openBrowse(mode) {
@@ -685,7 +755,9 @@
             <div><div class="dc-name">${esc(publicName(r.rider.name))}${mine ? ` <span class="verif">you</span>` : ""}</div><div class="dc-sub">${esc(tr("r_looking", "Looking for a driver"))}</div></div>
           </div>
           <div class="dc-row"><span class="k">${esc(r.service_type === "city" ? tr("svc_loc_city", "City") : tr("f_festival", "Festival"))}</span><span class="v">${esc(r.festival)}</span></div>
-          <div class="dc-row"><span class="k">${esc(tr("c_night", "Night"))}</span><span class="v">${esc(fmtDate(r.event_date))}</span></div>
+          <div class="dc-row"><span class="k">${esc(tr("c_night", "Night"))}</span><span class="v">${esc(fmtDate(r.event_date))}${r.pickup_time ? " · " + esc(r.pickup_time) : ""}</span></div>
+          ${(r.start_place || r.destination) ? `<div class="dc-row"><span class="k">${esc(tr("r_route", "Route"))}</span><span class="v">${esc(r.start_place || "?")} → ${esc(r.destination || "?")}</span></div>` : ""}
+          ${r.passenger_name ? `<div class="dc-row"><span class="k">${esc(tr("r_for", "For"))}</span><span class="v">${esc(r.passenger_name)}</span></div>` : ""}
           ${r.note ? `<div class="dc-sub" style="line-height:1.45">${esc(r.note)}</div>` : ""}
           <div style="margin-top:auto;padding-top:6px">
             ${mine ? `<div class="dc-price-open">${esc(tr("r_yours", "Your request is live"))}</div>` : `<button class="btn btn-cyan btn-sm btn-block" onclick="CD.respondToRequest('${esc(String(r.id))}')">${esc(tr("r_offerbtn", "Offer to drive them"))}</button>`}
@@ -707,9 +779,12 @@
       const festival = (city ? ($("#rq-city").value || "") : $("#rq-festival").value).trim();
       const event_date = $("#rq-date").value;
       const note = $("#rq-note").value.trim();
+      const val = (id) => (($(id) && $(id).value) || "").trim();
+      const start_place = val("#rq-start"), destination = val("#rq-dest"), pickup_time = val("#rq-time"), passenger_name = val("#rq-passenger");
       if (!festival || !event_date) { window.toast("Please choose a festival/city and night."); return false; }
+      if (!(await this.requireProfile())) return false;
       try {
-        await DB.createRequest({ festival, event_date, note, service_type: this.state.serviceType });
+        await DB.createRequest({ festival, event_date, note, service_type: this.state.serviceType, start_place, destination, pickup_time, passenger_name });
         $("#request-form").reset();
         window.toast("✅ Your request is live! Drivers at " + festival + " can now reach out.");
         this.state.activeFestival = (!city && FESTIVALS().includes(festival)) ? festival : "All";
@@ -778,7 +853,7 @@
           <div class="dc-row"><span class="k">${esc(tr("c_night", "Night"))}</span><span class="v">${esc(fmtDate(r.event_date))}</span></div>
           ${r.note ? `<div class="dc-sub" style="line-height:1.45">${esc(r.note)}</div>` : ""}
           <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:6px">
-            ${(r.price || r.price === 0) ? `<div class="dc-price">€${esc(r.price)}</div>` : `<div class="dc-price dc-price-open">${esc(tr("c_price_open", "Price on request"))}</div>`}
+            <div class="dc-price dc-price-open">${esc(tr("c_price_open", "Cost-sharing max. €0.25/km"))}</div>
             <button class="btn btn-cyan btn-sm" onclick="CD.book('${esc(String(r.id))}')">${esc(tr("c_message", "Message"))}</button>
           </div>
         </div>`).join("");
@@ -828,15 +903,16 @@
         window.toast("Please enter a real festival name — that doesn't look valid. New festivals are checked before they appear for everyone.");
         return false;
       }
+      if (!(await this.requireProfile())) return false;
       const btn = $("#offer-form button[type=submit]");
       try {
         if (!city) addCustomFestival(festival); // remember any newly added festival so it shows in the dropdowns
         if (btn) { btn.disabled = true; btn.textContent = "Publishing…"; }
-        await DB.createListing({ festival, event_date, price: null, note, service_type: this.state.serviceType });
+        await DB.createListing({ festival, event_date, note, service_type: this.state.serviceType });
         $("#offer-form").reset();
         const sel = $("#of-festival"); if (sel) sel.innerHTML = offerSelectHTML();
         const cust = $("#of-festival-custom"); if (cust) { cust.style.display = "none"; cust.required = false; cust.value = ""; }
-        window.toast("✅ Your ride is live — free to post! You keep your full fare; the platform takes 7% only after a completed ride.");
+        window.toast("✅ Dein Angebot ist online. Fahrgäste wählen ihren Fahrer selbst und können dich jetzt anschreiben.");
         this.state.activeFestival = festival;
         await this.openBrowse();
       } catch (err) {
@@ -851,54 +927,113 @@
     async book(listingId) {
       const listing = (this.state.listings || []).find(x => String(x.id) === String(listingId));
       if (!listing) { window.toast("That ride isn't available anymore."); return; }
-      // Chatting is free; confirming the booking (also free) registers the ride and shares contact.
+      // Chatten ist kostenlos. Der Fahrgast wählt den Fahrer, danach bestätigt der Fahrer zahlungspflichtig.
       const { id, created } = await DB.startConversation(listing);
       await this.openMessages(id);
-      if (created) window.toast("💬 Chat started — free to arrange. Confirm the booking when you're both ready.");
+      if (created) window.toast("💬 Chat gestartet – kostenlos. Wenn ihr euch einig seid, wähle den Fahrer.");
       else window.toast("💬 Back to your conversation.");
     },
-    async confirmBooking() {
-      const cid = this.state.activeConvo;
-      if (!cid) return;
-      // Safety & liability checklist is mandatory before any booking.
-      if (!this.hasConsent(cid)) { this.openConsent(cid); return; }
-      return this._doBook(cid);
+    /* ----- Buchungsablauf (AGB v3 § 5) -----
+       1. Fahrgast wählt Fahrer (chooseDriver)  2. Fahrer bestätigt zahlungspflichtig (confirmBooking)
+       Zustimmungen werden serverseitig mit Zeitstempel gespeichert (booking_consents). */
+    _consentItems(role) {
+      return role === "rider"
+        ? ["chs_i1", "chs_i2", "chs_i3", "chs_i4", "chs_i5"]
+        : ["cnf_i1", "cnf_i2", "cnf_i3", "cnf_i4"];
     },
-    _doBook(cid) {
-      return this.once("book:" + cid, async () => {
-        await DB.setRideStatus(cid, "booked");
-        await this.openThread(cid, true);
-        window.toast(tr("book_done", "✅ Booked — name & phone number unlocked. Arrange any cost-sharing directly between you two."));
-      });
-    },
-
-    /* ----- booking consent / safety checklist (liability paper-trail) ----- */
-    hasConsent(cid) { try { return !!(JSON.parse(localStorage.getItem("cleandriver_consent") || "{}")[cid]); } catch { return false; } },
-    getConsent(cid) { try { return JSON.parse(localStorage.getItem("cleandriver_consent") || "{}")[cid] || null; } catch { return null; } },
-    openConsent(cid) {
-      this.state.pendingConsent = cid;
-      document.querySelectorAll("#consent-modal .consent-cb").forEach(cb => { cb.checked = false; });
-      const btn = $("#consent-submit"); if (btn) btn.disabled = true;
+    openConsent(role) {
+      const cid = this.state.activeConvo; if (!cid) return;
+      this.state.pendingConsent = { cid, role };
+      const rider = role === "rider";
+      $("#consent-title").textContent = tr(rider ? "chs_title" : "cnf_title");
+      $("#consent-sub").textContent = tr(rider ? "chs_sub" : "cnf_sub");
+      const items = this._consentItems(role).map(k => `<label class="consent-item"><input type="checkbox" class="consent-cb" data-key="${k}" onchange="CD.consentChanged()" /> <span>${esc(tr(k))}</span></label>`);
+      if (!rider) items.push(`<label class="consent-item consent-waiver"><input type="checkbox" class="consent-cb" data-key="cnf_waiver" onchange="CD.consentChanged()" /> <span>${esc(tr("cnf_waiver"))}</span></label>`);
+      $("#consent-items").innerHTML = items.join("");
+      const fee = $("#consent-fee");
+      if (fee) { fee.style.display = rider ? "none" : ""; fee.textContent = rider ? "" : tr("cnf_fee"); }
+      const btn = $("#consent-submit"); btn.textContent = tr(rider ? "chs_submit" : "cnf_submit"); btn.disabled = true;
       const m = $("#consent-modal"); if (m) m.classList.add("open");
     },
     closeConsent() { const m = $("#consent-modal"); if (m) m.classList.remove("open"); },
     consentChanged() {
       const cbs = Array.from(document.querySelectorAll("#consent-modal .consent-cb"));
-      const all = cbs.length > 0 && cbs.every(cb => cb.checked);
-      const btn = $("#consent-submit"); if (btn) btn.disabled = !all;
+      const btn = $("#consent-submit"); if (btn) btn.disabled = !(cbs.length && cbs.every(cb => cb.checked));
     },
-    submitConsent(e) {
+    async submitConsent(e) {
       if (e) e.preventDefault();
+      const pc = this.state.pendingConsent; if (!pc) return false;
       const cbs = Array.from(document.querySelectorAll("#consent-modal .consent-cb"));
       if (!cbs.length || !cbs.every(cb => cb.checked)) { window.toast("Bitte alle Punkte bestätigen."); return false; }
-      const cid = this.state.pendingConsent;
-      const map = (() => { try { return JSON.parse(localStorage.getItem("cleandriver_consent") || "{}"); } catch { return {}; } })();
-      const items = Array.from(document.querySelectorAll("#consent-modal .consent-item span")).map(s => s.textContent);
-      map[cid] = { ts: Date.now(), by: this.state.user ? (this.state.user.email || this.state.user.name) : null, items };
-      localStorage.setItem("cleandriver_consent", JSON.stringify(map));
-      this.closeConsent();
-      this._doBook(cid);
+      // Gespeichert wird der angezeigte Wortlaut (Nachweis), nicht nur der Schlüssel.
+      const items = Array.from(document.querySelectorAll("#consent-modal .consent-item span")).map(sp => sp.textContent);
+      await this.once("consent:" + pc.cid, async () => {
+        try {
+          if (pc.role === "rider") {
+            await DB.chooseDriver(pc.cid, items);
+            this.closeConsent();
+            window.toast(tr("t_chosen"));
+          } else {
+            await DB.confirmBooking(pc.cid, items, true);
+            this.closeConsent();
+            window.toast(tr("book_done"));
+          }
+        } catch (err) {
+          const msg = String((err && err.message) || "");
+          this.closeConsent();
+          if (msg.includes("license_not_verified") || msg.includes("profile_incomplete")) { window.toast(tr("t_license")); this.openProfile(); return; }
+          if (msg.includes("already_chosen_other")) { window.toast("Du hast für diese Fahrt schon einen anderen Fahrer gewählt. Ziehe die Auswahl dort zuerst zurück."); return; }
+          console.error(err); window.toast("Das hat nicht geklappt – bitte versuche es erneut.");
+        }
+        await this.openThread(pc.cid, true);
+      });
       return false;
+    },
+    async withdrawChoice() {
+      const cid = this.state.activeConvo; if (!cid) return;
+      await this.once("withdraw:" + cid, async () => { await DB.withdrawChoice(cid); await this.openThread(cid, true); });
+    },
+    async finishRide(outcome) {
+      const cid = this.state.activeConvo; if (!cid) return;
+      await this.once("finish:" + cid, async () => { await DB.finishRide(cid, outcome); await this.openThread(cid, true); });
+    },
+
+    /* ----- Profil (Volljährigkeit, Telefon, Führerschein) ----- */
+    async requireProfile() {
+      const p = await DB.getProfile();
+      if (p && p.adult_confirmed_at) return true;
+      window.toast(tr("t_profile_needed"));
+      await this.openProfile();
+      return false;
+    },
+    async openProfile() {
+      if (!(await this.guardAccess())) return;
+      go("profile");
+      const p = (await DB.getProfile()) || {};
+      $("#pf-name").value = p.full_name || "";
+      $("#pf-phone").value = p.phone || "";
+      $("#pf-birth").value = p.birth_date || "";
+      $("#pf-classb").checked = !!p.license_class_b;
+      const st = p.license_status || "none";
+      const el = $("#pf-license-status"); if (el) { el.textContent = tr("pf_st_" + st); el.className = "pf-status pf-" + st; }
+    },
+    async saveProfile(e) {
+      if (e) e.preventDefault();
+      const full_name = $("#pf-name").value.trim(), phone = $("#pf-phone").value.trim(), birth_date = $("#pf-birth").value, license_class_b = $("#pf-classb").checked;
+      if (!full_name) { window.toast(tr("pf_err_name")); return false; }
+      if (!isAdult(birth_date)) { window.toast(tr("pf_err_adult")); return false; }
+      try { await DB.saveProfile({ full_name, phone, birth_date, license_class_b }); window.toast(tr("pf_saved")); await this.openProfile(); }
+      catch (err) { const m = String((err && err.message) || ""); window.toast(m.includes("not_adult") ? tr("pf_err_adult") : "Konnte nicht speichern – bitte erneut versuchen."); }
+      return false;
+    },
+    async uploadLicense(input) {
+      const f = input && input.files && input.files[0]; if (!f) return;
+      if (f.size > 5 * 1024 * 1024) { window.toast("Die Datei ist zu groß (max. 5 MB)."); input.value = ""; return; }
+      const p = await DB.getProfile();
+      if (!p || !p.adult_confirmed_at) { window.toast(tr("t_profile_needed")); input.value = ""; return; }
+      try { await DB.uploadLicense(f); window.toast(tr("pf_uploaded")); await this.openProfile(); }
+      catch (err) { console.error(err); window.toast("Upload fehlgeschlagen – bitte erneut versuchen."); }
+      input.value = "";
     },
     async openMessages(cid) {
       if (!(await this.guardAccess())) return;
@@ -940,34 +1075,39 @@
              <button class="btn btn-ghost btn-sm" onclick="CD.editMeeting()">${esc(tr("meet_agree", "📍 Agree a meeting point"))}</button>
              <span class="mb-hint">Saved on your phone — find each other even with no signal.</span>
            </div>`;
-      const rideStatus = await DB.getRideStatus(cid);
-      const rated = await DB.isRated(cid);
+      const ride = (await DB.getRide(cid)) || { status: "chatting", role: convo.role || "rider", fee_status: "none" };
+      const rideStatus = ride.status, isRider = ride.role === "rider";
+      const rated = isRider && rideStatus === "completed" ? await DB.isRated(cid) : true;
+      const btn = (cls, onclick, key) => `<button class="btn ${cls} btn-sm" onclick="${onclick}">${esc(tr(key))}</button>`;
       let statusBar;
       if (rideStatus === "completed" && !rated) statusBar = `<div class="ride-status rate">
           <span class="rs-label">How was ${esc(convo.other_name)}?</span>
           <button class="btn btn-ghost btn-sm" onclick="CD.rateDriver('up')">👍 Good</button>
           <button class="btn btn-ghost btn-sm" onclick="CD.rateDriver('down')">👎 Not great</button>
         </div>`;
-      else if (rideStatus === "completed") statusBar = `<div class="ride-status done">✅ Ride completed — thanks for rating!</div>`;
+      else if (rideStatus === "completed") statusBar = `<div class="ride-status done">${esc(tr("st_completed"))}</div>`;
+      else if (rideStatus === "not_completed") statusBar = `<div class="ride-status done">${esc(tr("st_notdone_info"))}</div>`;
       else if (rideStatus === "booked") {
         const contact = await DB.getContact(cid);
         const telHref = (contact && contact.phone ? contact.phone : "").replace(/[^0-9+]/g, "");
-        const consent = this.getConsent(cid);
         statusBar = `<div class="ride-status booked-bar">
-          <div class="contact-reveal">🔓 <b>${esc(contact ? contact.name : "Contact")}</b> · <a href="tel:${esc(telHref)}">${esc(contact ? contact.phone : "")}</a></div>
-          ${consent ? `<div class="consent-ok">✔ ${esc(tr("consent_ok", "Safety checklist confirmed"))} · ${esc(fmtDate(consent.ts))}</div>` : ""}
+          <div class="contact-reveal">🔓 <b>${esc(contact ? contact.name : "Contact")}</b>${contact && contact.phone ? ` · <a href="tel:${esc(telHref)}">${esc(contact.phone)}</a>` : ""}</div>
+          <div class="consent-ok">✔ ${esc(tr("consent_ok"))}</div>
+          ${!isRider && ride.fee_status === "due" ? `<span class="rs-hint">${esc(tr("st_fee_due"))}</span>` : ""}
           <div class="rs-after">
             <span class="rs-label">${esc(tr("chat_after", "After the ride:"))}</span>
-            <button class="btn btn-ghost btn-sm" onclick="CD.markRideDone()">${esc(tr("chat_fine", "✅ It went fine"))}</button>
+            ${btn("btn-ghost", "CD.finishRide('completed')", "st_done")}
+            ${btn("btn-ghost", "CD.finishRide('not_completed')", "st_notdone")}
           </div>
-          <span class="rs-hint">${esc(tr("chat_settle", "Confirm the fare in your 📊 Dashboard — the 7% is settled there."))}</span>
+          <span class="rs-hint">${esc(tr("st_booked_hint"))}</span>
         </div>`;
       }
-      else statusBar = `<div class="ride-status">
-          <span class="rs-label">${esc(tr("chat_hidden", "🔒 Contact hidden — chat is free."))}</span>
-          <button class="btn btn-cyan btn-sm" onclick="CD.confirmBooking()">${esc(tr("chat_book", "Confirm booking · free"))}</button>
-          <span class="rs-hint">${esc(tr("chat_unlocks", "Unlocks their name & phone number — free"))}</span>
-        </div>`;
+      else if (rideStatus === "chosen") statusBar = isRider
+        ? `<div class="ride-status"><span class="rs-label">${esc(tr("st_rider_chosen"))}</span>${btn("btn-ghost", "CD.withdrawChoice()", "st_withdraw")}</div>`
+        : `<div class="ride-status"><span class="rs-label">${esc(tr("st_driver_chosen"))}</span>${btn("btn-cyan", "CD.openConsent('driver')", "st_driver_confirm")}<span class="rs-hint">${esc(tr("st_driver_chat_hint"))}</span></div>`;
+      else statusBar = isRider
+        ? `<div class="ride-status"><span class="rs-label">${esc(tr("st_rider_chat"))}</span>${btn("btn-cyan", "CD.openConsent('rider')", "st_rider_choose")}<span class="rs-hint">${esc(tr("st_rider_choose_hint"))}</span></div>`
+        : `<div class="ride-status"><span class="rs-label">${esc(tr("st_driver_chat"))}</span><span class="rs-hint">${esc(tr("st_driver_chat_hint"))}</span></div>`;
       thread.innerHTML = `
         <div class="thread-head">
           <div class="dc-ava" style="width:38px;height:38px">${esc(initials(convo.other_name))}</div>
@@ -999,9 +1139,9 @@
       const cid = this.state.activeConvo;
       // Until the (free) booking is confirmed, strip phone numbers / contacts so rides run through the platform.
       const status = await DB.getRideStatus(cid);
-      if (status !== "booked") {
+      if (!["booked", "completed", "not_completed"].includes(status)) {
         const r = redactContact(body);
-        if (r.redacted) { body = r.clean; window.toast("📵 Contact details appear once you confirm the booking — it's free, and it keeps the ride covered."); }
+        if (r.redacted) { body = r.clean; window.toast("📵 Kontaktdaten werden erst nach der bestätigten Vermittlung angezeigt."); }
       }
       if (!navigator.onLine) {
         // No signal: queue it and show it as pending; it sends automatically on reconnect.
@@ -1081,12 +1221,6 @@
       return false;
     },
 
-    /* ----- ride outcome ----- */
-    async markRideDone() {
-      await DB.setRideStatus(this.state.activeConvo, "completed");
-      await this.openThread(this.state.activeConvo, true);
-      window.toast("✅ Marked as completed — settle the fare & 7% in your Dashboard.");
-    },
   };
 
   /* login entry point used by landing buttons — opens the auth modal */

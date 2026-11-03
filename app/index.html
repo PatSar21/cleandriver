@@ -26,7 +26,7 @@
       <button class="modal-x" onclick="CD.closeAuth()" aria-label="Close">×</button>
       <div class="brand" style="justify-content:center;margin-bottom:6px"><span class="dot"></span></div>
       <h3 class="modal-title" data-i18n="auth_title">Sign in to CleanDriver</h3>
-      <p class="modal-sub" data-i18n="auth_sub">Get home safe — or start earning as a clean driver.</p>
+      <p class="modal-sub" data-i18n="auth_sub">Get home safe — or help others get home in their own car.</p>
 
       <label class="agb-check">
         <input type="checkbox" id="agb-accept" onchange="CD.agbChanged()" />
@@ -56,21 +56,18 @@
     </div>
   </div>
 
-  <!-- BOOKING CONSENT / SAFETY CHECKLIST MODAL (shown before every booking) -->
+  <!-- BUCHUNGS-BESTÄTIGUNG: Fahrgast wählt Fahrer / Fahrer bestätigt zahlungspflichtig (Inhalt per app.js) -->
   <div class="modal-overlay" id="consent-modal" onclick="if(event.target===this)CD.closeConsent()">
     <div class="modal consent-modal">
       <button class="modal-x" onclick="CD.closeConsent()" aria-label="Close">×</button>
-      <h3 class="modal-title" data-i18n="consent_title">Vor der Buchung bestätigen</h3>
-      <p class="modal-sub" data-i18n="consent_sub">Bitte bestätige jeden Punkt. Das sichert alle Beteiligten ab — CleanDriver vermittelt nur und ist nicht Vertragspartei der Fahrt.</p>
+      <h3 class="modal-title" id="consent-title"></h3>
+      <p class="modal-sub" id="consent-sub"></p>
       <form onsubmit="return CD.submitConsent(event)">
-        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i1">Der Fahrer besitzt einen gültigen Führerschein der passenden Klasse.</span></label>
-        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i2">Der Fahrer ist nüchtern (0,0 ‰) und fahrtüchtig.</span></label>
-        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i3">Der Fahrzeughalter erlaubt dem Fahrer ausdrücklich, das Fahrzeug zu führen.</span></label>
-        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i4">Die Kfz-Haftpflicht des Fahrzeugs deckt auch fahrzeugfremde Fahrer ab.</span></label>
-        <label class="consent-item"><input type="checkbox" class="consent-cb" onchange="CD.consentChanged()" /> <span data-i18n="consent_i5">Mir ist bewusst: Die Fahrt erfolgt auf eigenes Risiko; CleanDriver haftet nicht für ihren Verlauf.</span></label>
-        <button class="btn btn-cyan btn-block" id="consent-submit" type="submit" disabled style="margin-top:16px" data-i18n="consent_submit">Verbindlich bestätigen &amp; buchen</button>
+        <div id="consent-items"></div>
+        <div class="consent-fee" id="consent-fee" style="display:none"></div>
+        <button class="btn btn-cyan btn-block" id="consent-submit" type="submit" disabled style="margin-top:16px"></button>
       </form>
-      <p class="modal-fine" data-i18n="consent_fine">Mit dem Bestätigen erklärst du diese Angaben als zutreffend; die Bestätigung wird mit Zeitstempel gespeichert. Es gelten die AGB.</p>
+      <p class="modal-fine" data-i18n="consent_fine">Your confirmations are saved with a timestamp. The Terms (AGB) apply.</p>
     </div>
   </div>
 
@@ -100,7 +97,7 @@
           <span class="g1" data-i18n="hero_t1">Too tipsy to drive?</span><br />
           <span class="g2" data-i18n="hero_t2">A clean driver takes you home.</span>
         </h1>
-        <p class="lead" data-i18n="hero_lead">The party's over and your car is stuck in the blue zone. Book a sober, vetted CleanDriver to drive your car — and you — safely out. Or sign up to drive and earn.</p>
+        <p class="lead" data-i18n="hero_lead">The party's over and your car is stuck in the blue zone. Choose a sober, verified CleanDriver who drives your own car — with you in it — safely home.</p>
         <div class="hero-cta">
           <button class="btn btn-cyan" onclick="login('browse')" data-i18n="hero_find">Find a clean driver</button>
           <button class="btn btn-pink" onclick="login('offer')" data-i18n="hero_offer">Offer to drive</button>
@@ -134,7 +131,7 @@
           <div class="card cyan">
             <div class="num">1</div>
             <h3 data-i18n="how1_h">Pick your festival</h3>
-            <p data-i18n="how1_p">Browse sober drivers available at your festival tonight, with their price up front.</p>
+            <p data-i18n="how1_p">See which sober drivers are available at your festival tonight — you choose your driver yourself.</p>
           </div>
           <div class="card purple">
             <div class="num">2</div>
@@ -191,7 +188,7 @@
     <div class="wrap">
       <div class="page-head">
         <h1 data-i18n="off_h">Offer to drive</h1>
-        <p data-i18n="off_sub">List yourself as a clean driver. Tell festival-goers where you'll be and what you charge.</p>
+        <p data-i18n="off_sub">List yourself as a clean driver. Tell festival-goers where you'll be — you don't set a price.</p>
       </div>
       <form class="form-card" id="offer-form" onsubmit="return CD.submitOffer(event)">
         <div class="browse-toggle svc-toggle" id="svc-toggle-of" style="margin-bottom:16px"></div>
@@ -209,7 +206,7 @@
           <input class="input" id="of-date" type="date" required />
         </div>
         <div class="field">
-          <div class="hint" data-i18n="off_costnote">You don't set a price here. Any cost-sharing (fuel &amp; wear, max 30 ct/km) is agreed directly between you and the passenger — the platform sets no prices and handles no fares.</div>
+          <div class="hint" data-i18n="off_costnote">You don't set a price here. Any cost-sharing (max. €0.25 per km) is agreed directly between you and the passenger — no tips, no surcharges.</div>
         </div>
         <div class="field">
           <label for="of-note"><span data-i18n="off_note">Anything to add?</span> <span style="opacity:.6" data-i18n="optional">(optional)</span></label>
@@ -218,8 +215,8 @@
         <div class="fee-note">
           <span class="fee-ic">✓</span>
           <div>
-            <b data-i18n="off_feetitle">Free to publish — no fees, no membership.</b>
-            <span data-i18n="off_feebody">You keep your full fare, paid to you directly in cash or your preferred method. The platform only takes a 7% commission after a ride is completed — never before, and only on success.</span>
+            <b data-i18n="off_feetitle">Free to publish.</b>
+            <span data-i18n="off_feebody">Only when you confirm a booking with obligation to pay do you owe CleanDriver a booking fee of €5.00 (incl. VAT). Passengers pay CleanDriver nothing.</span>
           </div>
         </div>
         <button type="submit" class="btn btn-pink btn-block" data-i18n="off_publish">Publish ride</button>
@@ -248,11 +245,61 @@
           <input class="input" id="rq-date" type="date" required />
         </div>
         <div class="field">
+          <label for="rq-start" data-i18n="rq_start">Start (e.g. car park, address)</label>
+          <input class="input" id="rq-start" maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="rq-dest" data-i18n="rq_dest">Destination</label>
+          <input class="input" id="rq-dest" maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="rq-time"><span data-i18n="rq_time">Time</span> <span style="opacity:.6" data-i18n="optional">(optional)</span></label>
+          <input class="input" id="rq-time" type="time" />
+        </div>
+        <div class="field">
+          <label for="rq-passenger"><span data-i18n="rq_passenger">Booking for someone else? Passenger's name</span> <span style="opacity:.6" data-i18n="optional">(optional)</span></label>
+          <input class="input" id="rq-passenger" maxlength="80" />
+        </div>
+        <div class="field">
           <label for="rq-note"><span data-i18n="rq_note">Details</span> <span style="opacity:.6" data-i18n="optional">(optional)</span></label>
           <textarea class="textarea" id="rq-note" placeholder="e.g. Blue Zone P, automatic car, 3 passengers, heading to Cologne." data-i18n-ph="rq_noteph"></textarea>
         </div>
         <button type="submit" class="btn btn-cyan btn-block" data-i18n="rq_post">Post my request</button>
       </form>
+    </div>
+  </main>
+
+  <!-- PROFILE SCREEN -->
+  <main id="screen-profile" class="app-screen">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 data-i18n="pf_h">My profile</h1>
+        <p data-i18n="pf_sub">CleanDriver is for adults only. Drivers also need a checked driving licence.</p>
+      </div>
+      <form class="form-card" id="profile-form" onsubmit="return CD.saveProfile(event)">
+        <div class="field">
+          <label for="pf-name" data-i18n="pf_name">Full name</label>
+          <input class="input" id="pf-name" maxlength="80" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="pf-birth" data-i18n="pf_birth">Date of birth</label>
+          <input class="input" id="pf-birth" type="date" required />
+        </div>
+        <div class="field">
+          <label for="pf-phone" data-i18n="pf_phone">Phone number</label>
+          <input class="input" id="pf-phone" type="tel" maxlength="30" autocomplete="tel" />
+          <div class="hint" data-i18n="pf_phone_hint">Only shown to the other person after a confirmed booking.</div>
+        </div>
+        <label class="consent-item"><input type="checkbox" id="pf-classb" /> <span data-i18n="pf_classb">I hold a valid class B driving licence (needed to drive).</span></label>
+        <button type="submit" class="btn btn-cyan btn-block" style="margin-top:14px" data-i18n="pf_save">Save profile</button>
+      </form>
+      <div class="form-card" style="margin-top:18px">
+        <h3 data-i18n="pf_license_h">Driving licence (drivers only)</h3>
+        <p class="hint" data-i18n="pf_license_p">Upload a photo of your driving licence. We check it manually; only then can you confirm bookings. The file is visible only to you and CleanDriver.</p>
+        <p>Status: <b id="pf-license-status" class="pf-status">–</b></p>
+        <label class="btn btn-ghost btn-block" for="pf-license-file"><span data-i18n="pf_upload">Upload driving licence</span></label>
+        <input type="file" id="pf-license-file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" style="display:none" onchange="CD.uploadLicense(this)" />
+      </div>
     </div>
   </main>
 
@@ -279,13 +326,13 @@
     <div class="wrap">
       <div class="page-head">
         <h1 data-i18n="footer_help">Help &amp; FAQ</h1>
-        <p data-i18n="faq_sub">Everything you need to get home safe — and to earn as a clean driver.</p>
+        <p data-i18n="faq_sub">Everything you need to get home safe — and to help others as a clean driver.</p>
       </div>
 
       <h2 class="faq-h" data-i18n="faq_s1">When people use CleanDriver</h2>
       <div class="usecase-grid">
         <div class="card cyan"><div class="uc-ic">🍺→🚗</div><h3 data-i18n="uc1_h">Too tipsy to drive</h3><p data-i18n="uc1_p">The festival's over and your car's stuck in the blue zone. Book a sober driver to get you and your car home safe.</p></div>
-        <div class="card purple"><div class="uc-ic">💸</div><h3 data-i18n="uc2_h">You want to earn</h3><p data-i18n="uc2_p">Staying sober tonight? List yourself and earn by driving festival-goers' cars out of the parking.</p></div>
+        <div class="card purple"><div class="uc-ic">💸</div><h3 data-i18n="uc2_h">You're staying sober</h3><p data-i18n="uc2_p">Sober tonight anyway? Help festival-goers get home safely in their own car. Cost-sharing is capped at €0.25 per km.</p></div>
         <div class="card pink"><div class="uc-ic">👯</div><h3 data-i18n="uc3_h">A whole group needs a lift</h3><p data-i18n="uc3_p">You all came in one car — one clean driver takes you and your friends home in it.</p></div>
       </div>
 
@@ -296,19 +343,19 @@
       <details><summary data-i18n="q4">Which festivals are covered?</summary><p data-i18n="a4">90+ across Europe. Pick yours from the dropdown when browsing or posting. Missing one? Tap Add a festival and it appears for everyone.</p></details>
 
       <h2 class="faq-h" data-i18n="faq_s3">Finding a ride (for festival-goers)</h2>
-      <details><summary data-i18n="q5">How do I find a driver?</summary><p data-i18n="a5">Go to Browse, pick your festival, and you'll see the sober drivers available with their night and price. Tap Message on the one you like.</p></details>
-      <details><summary data-i18n="q6">How do I talk to a driver?</summary><p data-i18n="a6">Chatting is free — arrange everything inside the app first. When you both agree, one of you taps Confirm booking (free), which unlocks both sides' name and phone number. Tip: set a meeting point at the top of the chat — it's saved on your phone so you find each other even if signal drops.</p></details>
+      <details><summary data-i18n="q5">How do I find a driver?</summary><p data-i18n="a5">Go to Browse, pick your festival, and you'll see the sober drivers available that night. You always choose your driver yourself.</p></details>
+      <details><summary data-i18n="q6">How do I talk to a driver?</summary><p data-i18n="a6">Chatting is free. The passenger chooses the driver; the driver then confirms with obligation to pay — only the driver pays the €5.00 booking fee.</p></details>
       <details><summary data-i18n="q7">No driver listed for my festival?</summary><p data-i18n="a7">Check back later — new drivers list themselves throughout the night. You can also add your festival so drivers can find it.</p></details>
 
       <h2 class="faq-h" data-i18n="faq_s4">Offering rides (for drivers)</h2>
-      <details><summary data-i18n="q8">How do I become a clean driver?</summary><p data-i18n="a8">Tap Offer to drive, choose your festival and night, and set your price. Your listing goes live instantly and festival-goers can message you.</p></details>
-      <details><summary data-i18n="q9">Does it cost me anything to post a ride?</summary><p data-i18n="a9">No — posting a ride is free, and chatting is free too. You keep your full fare.</p></details>
-      <details><summary data-i18n="q10">How do I get paid?</summary><p data-i18n="a10">The rider pays your fare directly to you — in cash or your preferred payment option. CleanDriver never touches your fare.</p></details>
+      <details><summary data-i18n="q8">How do I become a clean driver?</summary><p data-i18n="a8">Complete your profile, upload your driving licence, then tap Offer to drive. You don't set a price.</p></details>
+      <details><summary data-i18n="q9">Does it cost me anything to post a ride?</summary><p data-i18n="a9">Posting and chatting are free. Only when you confirm a booking do you owe a €5.00 booking fee (incl. VAT).</p></details>
+      <details><summary data-i18n="q10">Can the passenger share the costs?</summary><p data-i18n="a10">Cost-sharing is capped at €0.25 per km and settled directly between you. No tips or surcharges.</p></details>
 
       <h2 class="faq-h" data-i18n="faq_s5">Costs &amp; payments</h2>
-      <details><summary data-i18n="q11">What does CleanDriver cost?</summary><p data-i18n="a11">Nothing to sign up, browse, chat or book — no membership, no monthly fee, no hidden costs. The platform earns only a 7% commission on the agreed fare, and only after a ride is actually completed. Example: a €150 ride means €10.50 to the platform. The fare itself is paid directly between rider and driver.</p></details>
-      <details><summary data-i18n="q12">How do I pay?</summary><p data-i18n="a12">Rider and driver settle the fare directly — cash, card, transfer, whatever suits you. CleanDriver is not a payment provider and never touches the fare; it simply invoices its 7% after a completed ride.</p></details>
-      <details><summary data-i18n="q13">Are there any monthly fees or memberships?</summary><p data-i18n="a13">No. There are no memberships, no monthly or base fees, and no hidden costs. The only charge is the 7% success commission — it exists only when a ride actually happens, so there's zero risk in signing up and looking around.</p></details>
+      <details><summary data-i18n="q11">What does CleanDriver cost?</summary><p data-i18n="a11">For passengers: nothing. Drivers pay €5.00 (incl. VAT) per confirmed booking.</p></details>
+      <details><summary data-i18n="q12">How do I pay?</summary><p data-i18n="a12">As a passenger you pay CleanDriver nothing. Any cost-sharing (max. €0.25/km) is settled directly with the driver.</p></details>
+      <details><summary data-i18n="q13">Are there any monthly fees or memberships?</summary><p data-i18n="a13">No memberships, no monthly fees. The only fee is the driver's €5.00 booking fee.</p></details>
 
       <h2 class="faq-h" data-i18n="faq_s6">Safety</h2>
       <details><summary data-i18n="q14">Is it safe?</summary><p data-i18n="a14">You stay with your car the whole time — the driver takes you and your vehicle together. Always confirm the driver's details and agree a clear meeting point before you set off.</p></details>
@@ -329,44 +376,54 @@
   <!-- IMPRESSUM -->
   <main id="screen-impressum" class="app-screen">
     <div class="wrap legal">
-      <div class="page-head"><h1>Impressum</h1></div>
-      <div class="legal-disclaimer">⚠️ <b>Vorlage.</b> Bitte die <span class="ph">[markierten]</span> Angaben durch deine echten Daten ersetzen und einmal rechtlich prüfen lassen (z. B. über einen Impressums-Generator oder Anwalt).</div>
+      <div class="legal-disclaimer">
+      <strong>Entwurf:</strong> Platzhalter <span class="ph">[…]</span> ausfüllen und
+      anwaltlich freigeben lassen, dann Banner entfernen.
+    </div>
 
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <p>
-        <span class="ph">[Firmenname / Betreibername]</span><br />
-        <span class="ph">[Straße und Hausnummer]</span><br />
-        <span class="ph">[PLZ und Ort]</span>, Deutschland
-      </p>
+    <div class="page-head"><h1>Impressum</h1></div>
+    <p class="stand">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 
-      <h2>Vertreten durch</h2>
-      <p><span class="ph">[Geschäftsführer:in / Inhaber:in]</span></p>
+    <h2>Anbieter</h2>
+    <p>
+      <span class="ph">[Firma, Rechtsform]</span><br>
+      <span class="ph">[Straße Hausnummer]</span><br>
+      <span class="ph">[PLZ Ort]</span>
+    </p>
+    <p>Vertreten durch: <span class="ph">[vertretungsberechtigte Person(en)]</span></p>
 
-      <h2>Kontakt</h2>
-      <p>
-        E-Mail: <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a><br />
-        Support: <a href="mailto:support@cleandriver.eu">support@cleandriver.eu</a><br />
-        Telefon: <span class="ph">[optional, Telefonnummer]</span>
-      </p>
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <span class="ph">[Telefonnummer]</span><br>
+      E-Mail: <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a>
+    </p>
 
-      <h2>Registereintrag</h2>
-      <p>
-        <i>(nur bei GmbH/UG/eingetragenem Gewerbe)</i><br />
-        Handelsregister: <span class="ph">[Registergericht]</span><br />
-        Registernummer: <span class="ph">[HRB …]</span>
-      </p>
+    <h2>Registereintrag</h2>
+    <p>
+      <span class="ph">[Registergericht und Registernummer – sofern eingetragen; sonst
+      Abschnitt entfernen]</span>
+    </p>
 
-      <h2>Umsatzsteuer-ID</h2>
-      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: <span class="ph">[DE… – falls vorhanden]</span></p>
+    <h2>Umsatzsteuer</h2>
+    <p>
+      <span class="ph">[USt-IdNr. gemäß § 27a UStG – sofern vorhanden; bei
+      Kleinunternehmerstatus Abschnitt entfernen]</span>
+    </p>
 
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p><span class="ph">[Name und Anschrift wie oben]</span></p>
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>
+      <span class="ph">[Erklärung nach § 36 VSBG – identisch mit § 13 der AGB übernehmen.
+      Hinweis: Kein Link zur EU-OS-Plattform aufnehmen; die Plattform wurde durch die Verordnung
+      (EU) 2024/3228 aufgehoben und am 20.07.2025 abgeschaltet.]</span>
+    </p>
 
-      <h2>EU-Streitschlichtung</h2>
-      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr/</a>. Unsere E-Mail-Adresse findest du oben.</p>
-
-      <h2>Verbraucherstreitbeilegung</h2>
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. <span class="ph">[ggf. anpassen]</span></p>
+    <h2>Meldestelle (Digital Services Act)</h2>
+    <p>
+      Zentrale Kontaktstelle für Nutzer und Behörden gemäß Art. 11, 12 DSA sowie für Meldungen
+      rechtswidriger Inhalte gemäß Art. 16 DSA:<br>
+      E-Mail: <span class="ph">[Melde-E-Mail-Adresse]</span><br>
+      Kommunikation ist auf Deutsch und Englisch möglich.
+    </p>
 
       <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
     </div>
@@ -376,16 +433,18 @@
   <main id="screen-datenschutz" class="app-screen">
     <div class="wrap legal">
       <div class="page-head"><h1>Datenschutzerklärung</h1></div>
-      <div class="legal-disclaimer">⚠️ <b>Vorlage nach DSGVO.</b> Bitte die <span class="ph">[markierten]</span> Angaben ergänzen und vor dem Live-Betrieb rechtlich prüfen lassen. Sobald echter Login &amp; Zahlung aktiv sind, sind die Abschnitte zu Google, Supabase und Mollie besonders wichtig.</div>
+      <div class="legal-disclaimer">⚠️ <b>Vorlage nach DSGVO.</b> Bitte die <span class="ph">[markierten]</span> Angaben ergänzen und vor dem Live-Betrieb rechtlich prüfen lassen. Die Anmeldung per E-Mail-Link und die Datenbank (Supabase, Frankfurt) sind aktiv; Abschnitte zu weiteren Diensten (z. B. Zahlungsdienstleister) vor deren Einbindung ergänzen.</div>
 
       <h2>1. Verantwortlicher</h2>
       <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br /><span class="ph">[Firmenname, Anschrift, E-Mail — wie im Impressum]</span></p>
 
       <h2>2. Welche Daten wir verarbeiten</h2>
       <ul>
-        <li><b>Konto-/Anmeldedaten</b> (bei Anmeldung mit Google): Name, E-Mail-Adresse, ggf. Profilbild.</li>
+        <li><b>Konto-/Anmeldedaten:</b> E-Mail-Adresse (Anmeldung per E-Mail-Link), Name, Geburtsdatum (Prüfung der Volljährigkeit), Telefonnummer (wird der Gegenseite erst nach bestätigter Vermittlung angezeigt).</li>
+        <li><b>Führerschein (nur Fahrer):</b> Foto bzw. Scan des Führerscheins zur manuellen Prüfung der Fahrerlaubnis Klasse B; gespeichert in einem nicht öffentlichen Speicher, nur für dich und CleanDriver einsehbar.</li>
+        <li><b>Buchungsnachweise:</b> deine Bestätigungen im Buchungsablauf (Wortlaut und Zeitstempel), Status der Vermittlung und der Vermittlungsgebühr.</li>
         <li><b>Nutzungsdaten:</b> von dir erstellte Fahrt-Inserate, Buchungen, Nachrichten, Treffpunkte, Bewertungen.</li>
-        <li><b>Zahlungsdaten:</b> werden ausschließlich beim Zahlungsdienstleister (Mollie) verarbeitet — wir speichern keine vollständigen Kartendaten.</li>
+        <li><b>Zahlungsdaten:</b> Die Vermittlungsgebühr (nur Fahrer) wird derzeit nicht online eingezogen. <span class="ph">[Abschnitt ergänzen, sobald ein Zahlungsdienstleister eingebunden ist]</span></li>
         <li><b>Technische Daten:</b> Server-Logfiles (IP-Adresse, Zeitpunkt, aufgerufene Seite) beim Hosting-Anbieter.</li>
         <li><b>Lokale Speicherung:</b> zur Funktion (z. B. Offline-Nutzung) speichern wir Daten in deinem Browser (localStorage). Kein Tracking, keine Werbe-Cookies.</li>
       </ul>
@@ -396,9 +455,8 @@
       <h2>4. Empfänger &amp; Dienstleister</h2>
       <ul>
         <li><b>Hosting:</b> Netlify (die Website wird über Netlify ausgeliefert; dabei können Server-Logs anfallen, ggf. Übermittlung in die USA auf Basis der EU-Standardvertragsklauseln).</li>
-        <li><b>Anmeldung:</b> „Sign in with Google" (Google Ireland Ltd.). Datenschutz: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
-        <li><b>Datenbank:</b> Supabase (Speicherung von Konto-, Inserats- und Nachrichtendaten; <span class="ph">[EU-Region wählen]</span>).</li>
-        <li><b>Unkostenbeitrag:</b> Die Plattform ist kein Zahlungsdienstleister und am Fahrpreis nicht beteiligt. Etwaige Fahrtkosten teilen Fahrer und Fahrgast direkt untereinander; die Plattform erhebt lediglich einen pauschalen Unkostenbeitrag für die Vermittlung (<span class="ph">[Zahlungsdienstleister eintragen, falls genutzt]</span>).</li>
+                <li><b>Datenbank:</b> Supabase (Speicherung von Konto-, Inserats- und Nachrichtendaten; Serverstandort Frankfurt am Main, EU).</li>
+        <li><b>Vermittlungsgebühr:</b> Die Plattform ist kein Zahlungsdienstleister und wickelt keine Kostenbeteiligung zwischen Fahrgast und Fahrer ab. Die einzige Gebühr ist die Vermittlungsgebühr von 5,00 €, die ausschließlich der Fahrer schuldet.</li>
       </ul>
 
       <h2>5. Speicherdauer</h2>
@@ -417,80 +475,210 @@
   <!-- AGB -->
   <main id="screen-agb" class="app-screen">
     <div class="wrap legal">
-      <div class="page-head"><h1>Allgemeine Geschäftsbedingungen (AGB)</h1></div>
-      <div class="legal-disclaimer">⚠️ <b>Überarbeiteter Entwurf, Version 2 — nicht rechtsverbindlich.</b> Dieses Dokument ersetzt keine anwaltliche Prüfung. An mehreren Stellen (insbesondere § 4a und § 6) hängt die Wirksamkeit ganzer Abschnitte von einer noch offenen Rechtsfrage ab: ob die vermittelten Fahrten unter die Ausnahme des § 1 Abs. 2 PBefG fallen oder als genehmigungspflichtiger Gelegenheitsverkehr gelten. Bitte vor Livegang durch eine:n Fachanwält:in für Verkehrs-/Personenbeförderungsrecht klären lassen.</div>
+      <div class="legal-disclaimer">
+      <strong>Entwurf (v3):</strong> Diese Fassung ist noch nicht anwaltlich freigegeben und darf
+      nicht veröffentlicht werden. Banner nach Freigabe entfernen, Platzhalter
+      <span class="ph">[…]</span> ausfüllen.
+    </div>
 
-      <h2>§ 1 Geltungsbereich, Anbieter, Einbeziehung</h2>
-      <p>Diese AGB gelten für die Nutzung der Vermittlungsplattform CleanDriver („Plattform"), erreichbar unter cleandriver.eu, betrieben von <span class="ph">[Firmenname, Rechtsform, Anschrift]</span> („Anbieter"). Mit Abschluss der Registrierung erkennst du diese AGB in ihrer zum Zeitpunkt der Registrierung gültigen Fassung an. Änderungen werden dir vor Wirksamwerden in Textform mitgeteilt; widersprichst du nicht innerhalb von <span class="ph">[Frist, z. B. 6 Wochen]</span>, gelten sie als angenommen. Auf dieses Widerspruchsrecht wird bei jeder Änderungsmitteilung gesondert hingewiesen. Vollständige Anbieterangaben findest du im <a href="#" onclick="go('impressum');return false">Impressum</a>. Es gilt ergänzend unsere <a href="#" onclick="go('datenschutz');return false">Datenschutzerklärung</a>.</p>
+    <div class="page-head"><h1>Allgemeine Geschäftsbedingungen (AGB)</h1></div>
+    <p class="stand">CleanDriver – Fassung v3 (Entwurf), Stand: <span class="ph">[Datum der Freigabe]</span></p>
 
-      <h2>§ 2 Leistungsbeschreibung — Vermittlungsplattform</h2>
-      <p>CleanDriver bringt Personen, die ihr eigenes Fahrzeug vorübergehend nicht selbst führen können oder wollen („Fahrgäste"), mit Personen zusammen, die sich zur Übernahme der Fahrt bereit erklären („Fahrer:innen"), damit das Fahrzeug des Fahrgasts sicher an den Zielort gelangt. Der Anbieter stellt hierfür die technische Infrastruktur (Registrierung, Suche, Nachrichtenaustausch, Buchungsbestätigung) bereit. Eine etwaige Vereinbarung über die konkrete Fahrt kommt unmittelbar zwischen Fahrer:in und Fahrgast zustande.</p>
-      <div class="legal-disclaimer">⚠️ Diese Beschreibung darf nicht so gelesen werden, dass der Anbieter allein durch diese Formulierung aus dem Anwendungsbereich des PBefG herausfällt. <b>§ 1 Abs. 1a PBefG</b> stellt ausdrücklich klar, dass eine Beförderung im gesetzlichen Sinne auch vorliegt, wenn Vermittlung und Durchführung <b>organisatorisch und vertraglich verantwortlich kontrolliert</b> werden. Ob Kontoführung, Buchungsbestätigung und Gebührenerhebung durch den Anbieter eine solche Kontrolle darstellen, ist rechtlich zu klären, bevor diese Formulierung final verwendet wird.</div>
+    <h2>§ 1 Geltungsbereich; Änderungen dieser AGB</h2>
+    <ol class="abs">
+      <li>Diese AGB gelten für die Nutzung der Vermittlungsplattform „CleanDriver" (nachfolgend
+        „Plattform") der <span class="ph">[Firma, Rechtsform]</span>,
+        <span class="ph">[Anschrift]</span> (nachfolgend „CleanDriver") durch registrierte
+        Nutzerinnen und Nutzer (nachfolgend einheitlich „Nutzer").</li>
+      <li>CleanDriver kann diese AGB mit Wirkung für die Zukunft anpassen, soweit dies zur Umsetzung
+        geänderter gesetzlicher Vorgaben, höchstrichterlicher Rechtsprechung oder behördlicher
+        Anordnungen erforderlich ist oder soweit ausschließlich neue, unentgeltliche Funktionen
+        eingeführt werden; das vertragliche Äquivalenzverhältnis und die Hauptleistungspflichten
+        bleiben unberührt. Über solche Anpassungen werden die Nutzer mindestens sechs Wochen vor
+        Wirksamwerden in Textform informiert.</li>
+      <li>Alle sonstigen Änderungen dieser AGB werden nur wirksam, wenn der Nutzer ihnen aktiv
+        zustimmt. Stimmt der Nutzer nicht zu, kann er das Nutzungsverhältnis jederzeit kostenfrei
+        beenden; CleanDriver kann das Nutzungsverhältnis in diesem Fall ordentlich nach § 11
+        kündigen.</li>
+    </ol>
 
-      <h2>§ 3 Registrierung &amp; Nutzerkonto</h2>
-      <p>Die Nutzung erfordert ein Konto (Registrierung per E-Mail oder unterstütztem Drittanbieter-Login). Du bist verpflichtet, wahrheitsgemäße Angaben zu machen und deine Zugangsdaten geheim zu halten. Pro Person ist genau ein Konto zulässig. Fahrer:innen bestätigen bei der Registrierung den Besitz einer gültigen Fahrerlaubnis der erforderlichen Klasse.</p>
+    <h2>§ 2 Leistung von CleanDriver; Vertragsverhältnisse</h2>
+    <ol class="abs">
+      <li>CleanDriver betreibt eine Plattform, über die Personen, die vorübergehend ihr eigenes
+        Fahrzeug nicht selbst führen können oder wollen (nachfolgend „Fahrgast"), mit Personen in
+        Kontakt gebracht werden, die bereit sind, den Fahrgast in dessen eigenem Fahrzeug an sein
+        Ziel zu fahren (nachfolgend „Fahrer").</li>
+      <li>CleanDriver erbringt ausschließlich die Vermittlungsleistung. Der Vertrag über die
+        Fahrleistung (Dienstvertrag über das Führen des vom Fahrgast gestellten Fahrzeugs) kommt
+        unmittelbar und ausschließlich zwischen Fahrgast und Fahrer zustande. CleanDriver wird nicht
+        Vertragspartner dieses Vertrages, erbringt keine Beförderungsleistung, stellt kein Fahrzeug
+        und schuldet keinen Beförderungserfolg.</li>
+      <li>CleanDriver setzt keine Fahrpreise fest, weist Fahrern keine Fahrten zu und wickelt keine
+        Zahlungen zwischen Fahrgast und Fahrer ab. Der Fahrgast wählt den Fahrer selbst aus den
+        verfügbaren Angeboten aus.</li>
+    </ol>
 
-      <h2>§ 4 Kosten der Vermittlung &amp; Kostenteilung zwischen Nutzer:innen</h2>
-      <p>Registrierung, Suche und Nachrichtenfunktion sind kostenlos. Es gibt keine Grund- oder Mitgliedschaftsgebühr. Für die Vermittlung erhebt der Anbieter einen pauschalen <b>Unkostenbeitrag von 5 € je bestätigter Vermittlung</b>. Dieser deckt ausschließlich Betriebskosten der Plattform und ist <b>kein Fahrtentgelt und keine Provision</b> auf die Fahrt. Der Anbieter legt keine Fahrpreise fest, spricht keine Preisempfehlung aus und wickelt keine Zahlungen für die Fahrt selbst ab.</p>
-      <p>Eine etwaige Kostenbeteiligung des Fahrgasts an den tatsächlichen Kosten der konkreten Fahrt (z. B. Kraftstoff, Verschleiß) wird ausschließlich unmittelbar zwischen Fahrer:in und Fahrgast vereinbart. Sie darf pro gefahrenem Kilometer <b>30 Cent nicht übersteigen</b> (Grenzwert nach § 5 Abs. 2 Satz 1 Bundesreisekostengesetz i. V. m. § 1 Abs. 2 Nr. 1 Buchst. b PBefG, Stand: <span class="ph">[Datum der Prüfung — dieser Betrag kann sich ändern und ist vor Livegang aktuell zu verifizieren]</span>) und in jedem Fall die tatsächlichen Kosten der konkreten Fahrt nicht überschreiten. Mit dem Anbieten oder Nachfragen einer Fahrt bestätigen Nutzer:innen, dass keine Gewinnerzielungsabsicht besteht.</p>
+    <h2>§ 3 Registrierung; Nutzerkonto</h2>
+    <ol class="abs">
+      <li>Die Registrierung ist nur unbeschränkt geschäftsfähigen, volljährigen natürlichen Personen
+        gestattet.</li>
+      <li>Fahrer müssen im Besitz einer gültigen Fahrerlaubnis mindestens der Klasse B sein und
+        diese auf Anforderung von CleanDriver nachweisen. Der Wegfall der Fahrerlaubnis ist
+        CleanDriver unverzüglich mitzuteilen; das Fahrerprofil wird bis zum erneuten Nachweis
+        deaktiviert.</li>
+      <li>Die bei der Registrierung abgefragten Daten sind wahrheitsgemäß und vollständig anzugeben
+        und aktuell zu halten. Das Nutzerkonto ist nicht übertragbar; Zugangsdaten sind geheim zu
+        halten.</li>
+    </ol>
 
-      <h2>§ 4a Rechtlicher Charakter der vermittelten Fahrten</h2>
-      <p>Die vermittelten Fahrten sind als private, nicht-gewerbliche Gefälligkeits- und Kostenteilungsfahrten angelegt: Der Fahrgast stellt sein <b>eigenes Fahrzeug</b> zur Verfügung, weil er es vorübergehend nicht selbst fahrtüchtig führen darf oder möchte, und eine andere Person übernimmt die Fahrt mit seiner <b>ausdrücklichen, vorherigen Zustimmung</b>. Der Anbieter erteilt Fahrer:innen keine Weisungen zur Fahrtdurchführung, gibt keine Routen oder Zeitpläne vor und kontrolliert die Fahrt selbst nicht.</p>
-      <div class="legal-disclaimer">⚠️ <b>Offene Rechtsfrage:</b> § 1 Abs. 2 Nr. 1 PBefG nimmt Beförderungen mit Personenkraftwagen vom Genehmigungserfordernis aus, wenn sie unentgeltlich sind oder die Kostenbeteiligung die o. g. Grenze nicht übersteigt. Der Wortlaut regelt nicht ausdrücklich den hier vorliegenden Fall, dass die fahrende Person nicht ihr eigenes, sondern das Fahrzeug des Fahrgasts führt. Ob diese Ausnahme auf das CleanDriver-Modell anwendbar ist, ist vor Livegang durch eine:n Fachanwält:in für Personenbeförderungsrecht verbindlich zu klären. Sollte dies zu verneinen sein, wäre eine Genehmigung nach § 2 PBefG erforderlich und diese AGB müssten grundlegend überarbeitet werden.</div>
-      <p>Jede:r Nutzer:in ist selbst dafür verantwortlich, dass die eigene Nutzung geltendem Recht entspricht, insbesondere im Hinblick auf das Personenbeförderungsgesetz. Der Anbieter prüft die rechtliche Zulässigkeit im Einzelfall nicht und übernimmt hierfür keine Haftung.</p>
+    <h2>§ 4 Vermittlungsgebühr</h2>
+    <ol class="abs">
+      <li>Für jede bestätigte Vermittlung (§ 5 Abs. 3) schuldet ausschließlich der <strong>Fahrer</strong>
+        CleanDriver eine Vermittlungsgebühr von <strong>5,00&nbsp;€</strong> (Endpreis inkl. der
+        gesetzlichen Umsatzsteuer). Der Fahrgast schuldet CleanDriver kein Entgelt.</li>
+      <li>Die Gebühr wird mit der Bestätigung der Vermittlung fällig und über den von CleanDriver
+        eingesetzten Zahlungsdienstleister <span class="ph">[Zahlungsdienstleister]</span>
+        eingezogen.</li>
+      <li>Kommt die vermittelte Fahrt aus Gründen nicht zustande, die der Fahrer nicht zu vertreten
+        hat (insbesondere bei Stornierung durch den Fahrgast oder Nichtantritt der Fahrt), entfällt
+        die Gebühr; eine bereits gezahlte Gebühr wird erstattet.</li>
+      <li>CleanDriver wickelt keine Fahrtentgelte oder Kostenbeteiligungen zwischen den Nutzern ab
+        (§ 6).</li>
+    </ol>
 
-      <h2>§ 4b Versicherungsschutz &amp; Fahrberechtigung — Bestätigungspflicht</h2>
-      <p>Vor jeder Buchung bestätigen sowohl Fahrgast als auch Fahrer:in aktiv (z. B. per Checkbox im Buchungsprozess) jeweils gesondert:</p>
-      <ul>
-        <li>dass für das zu fahrende Fahrzeug eine gültige Kfz-Haftpflichtversicherung besteht, die auch das Führen durch fahrzeugfremde Personen abdeckt (kein Fahrerausschluss, der auf Halter:in/benannte Personen beschränkt ist);</li>
-        <li>dass die fahrende Person im Besitz einer gültigen, für das Fahrzeug ausreichenden Fahrerlaubnis ist;</li>
-        <li>dass beide Seiten Identität und Fahrzeugzustand vor Fahrtantritt gegenseitig geprüft haben.</li>
-      </ul>
-      <p>Diese Bestätigungen werden protokolliert. Sie befreien den Anbieter nicht von einer eigenständigen rechtlichen Prüfung des Geschäftsmodells (siehe § 4a), verringern aber das Risiko, dass Nutzer:innen ohne ausreichenden Versicherungsschutz fahren.</p>
+    <h2>§ 5 Buchung; Zustandekommen der Vermittlung</h2>
+    <ol class="abs">
+      <li>Der Fahrgast stellt über die Plattform eine Fahrtanfrage mit Start, Ziel und gewünschter
+        Zeit ein. Anfragen können im Voraus (Vorabbuchung) sowie durch eine dritte Person für einen
+        namentlich benannten Fahrgast (Drittbuchung) eingestellt werden.</li>
+      <li>Der Fahrgast wählt aus den verfügbaren Fahrern selbst einen Fahrer aus. Die Auswahl stellt
+        ein Angebot auf Abschluss des Fahrdienstvertrages an diesen Fahrer dar.</li>
+      <li>Der Fahrer nimmt das Angebot an, indem er die Schaltfläche
+        <strong>„zahlungspflichtig bestätigen"</strong> betätigt. Unmittelbar vor Betätigung der
+        Schaltfläche werden dem Fahrer die wesentlichen Merkmale der Vermittlungsleistung und die
+        Vermittlungsgebühr (§ 4) übersichtlich angezeigt. Mit der Bestätigung kommen der
+        Fahrdienstvertrag zwischen Fahrgast und Fahrer sowie der gebührenpflichtige
+        Vermittlungsvertrag zwischen Fahrer und CleanDriver zustande.</li>
+      <li>Der Vertragstext wird von CleanDriver nicht gespeichert dauerhaft zugänglich gemacht; die
+        Vertragsdaten werden dem Nutzer mit der Buchungsbestätigung in Textform übermittelt.
+        Vertragssprache ist Deutsch.</li>
+    </ol>
 
-      <h2>§ 5 Vertragsschluss</h2>
-      <p>Der Nutzungsvertrag über die Plattform kommt zwischen dir und dem Anbieter mit Abschluss der Registrierung zustande. Der Vertrag über die konkrete Fahrt sowie eine etwaige Kostenbeteiligung kommt ausschließlich zwischen Fahrer:in und Fahrgast zustande; der Anbieter wird nicht Vertragspartei dieser Vereinbarung.</p>
+    <h2>§ 6 Kostenbeteiligung zwischen Fahrgast und Fahrer</h2>
+    <ol class="abs">
+      <li>Fahrgast und Fahrer können eine Beteiligung des Fahrgasts an den Kosten der Fahrt
+        vereinbaren. Die Kostenbeteiligung ist auf höchstens <strong>0,25&nbsp;€ je gefahrenem
+        Kilometer</strong> begrenzt und wird unmittelbar zwischen Fahrgast und Fahrer abgewickelt.</li>
+      <li>Darüber hinausgehende Zahlungen des Fahrgasts im Zusammenhang mit der Fahrt –
+        einschließlich Trinkgeldern, Zuschlägen und Aufpreisen – sind ausgeschlossen; die Plattform
+        sieht hierfür keine Funktionen vor. Die Vereinbarung oder Annahme höherer Beträge verstößt
+        gegen diese AGB und kann zur Sperrung nach § 12 führen.</li>
+    </ol>
 
-      <h2>§ 6 Widerrufsrecht</h2>
-      <div class="legal-disclaimer">⚠️ <b>Zu verifizieren:</b> Ob Verbraucher:innen hier ein Widerrufsrecht nach §§ 312g, 355 BGB zusteht, hängt u. a. davon ab, ob der Vertrag über die Plattformnutzung als Fernabsatzvertrag über eine Dienstleistung oder als (ggf. ausgenommener) Personenbeförderungsvertrag einzuordnen ist. Diese Einordnung ist vor Livegang zu klären. Bis zur Klärung bitte keine pauschale Widerrufszusage kommunizieren, die im Streitfall nicht haltbar wäre.</div>
-      <p><span class="ph">[Widerrufsbelehrung nach anwaltlicher Prüfung einfügen oder — falls eine gesetzliche Ausnahme greift — einen entsprechenden Hinweis auf deren Nichtbestehen aufnehmen.]</span></p>
+    <h2>§ 7 Widerrufsrecht</h2>
+    <ol class="abs">
+      <li>Verbrauchern steht bei Verträgen mit CleanDriver ein gesetzliches Widerrufsrecht zu.
+        Einzelheiten ergeben sich aus der <a href="#" onclick="go('widerruf');return false">Widerrufsbelehrung</a>, die auch
+        das Muster-Widerrufsformular enthält.</li>
+      <li>Verlangt der Nutzer, dass CleanDriver mit der Vermittlung vor Ablauf der Widerrufsfrist
+        beginnt, erlischt das Widerrufsrecht, wenn CleanDriver die Vermittlungsleistung vollständig
+        erbracht hat und der Nutzer vor Beginn der Ausführung ausdrücklich zugestimmt und seine
+        Kenntnis davon bestätigt hat, dass er sein Widerrufsrecht bei vollständiger
+        Vertragserfüllung durch CleanDriver verliert (§ 356 Abs. 4 BGB). Die Zustimmung wird im
+        Buchungsprozess gesondert abgefragt.</li>
+    </ol>
 
-      <h2>§ 7 Pflichten der Nutzer:innen</h2>
-      <ul>
-        <li><b>Niemals betrunken, berauscht oder anderweitig fahruntüchtig selbst fahren.</b></li>
-        <li>Keine falschen Angaben, keine Fake-Inserate, kein Betrug, keine Belästigung anderer Nutzer:innen.</li>
-        <li>Kontaktdaten (Telefon, E-Mail, Messenger) werden erst nach Buchungsbestätigung ausgetauscht. Eine vereinbarte Kostenbeteiligung ist wahrheitsgemäß und ohne Gewinnaufschlag anzugeben; das Vortäuschen nicht stattgefundener Fahrten oder das gezielte Umgehen des Unkostenbeitrags ist untersagt und kann zur Kontosperrung führen.</li>
-        <li>Identität, Fahrzeug und die Bestätigungen nach § 4b sind vor Fahrtantritt gegenseitig zu verifizieren.</li>
-        <li>Verstöße gegen diese Pflichten können zur Sperrung des Kontos führen.</li>
-      </ul>
+    <h2>§ 8 Pflichten der Nutzer</h2>
+    <ol class="abs">
+      <li>Der Fahrer verpflichtet sich, Fahrten nur im fahrtüchtigen Zustand anzutreten,
+        insbesondere nicht unter Einfluss von Alkohol, Betäubungsmitteln oder fahrtüchtigkeits­beeinträchtigenden
+        Medikamenten, und die geltenden Verkehrsvorschriften einzuhalten.</li>
+      <li>Der Fahrgast sichert zu, dass er zur Überlassung des Fahrzeugs berechtigt ist, dass das
+        Fahrzeug verkehrssicher, zugelassen und haftpflichtversichert ist und dass er den Fahrer vor
+        Fahrtantritt über ihm bekannte Besonderheiten des Fahrzeugs informiert.</li>
+      <li>Die Nutzung der Plattform zu anderen als den in § 2 beschriebenen Zwecken, insbesondere zu
+        gewerblichen Beförderungszwecken, ist untersagt.</li>
+    </ol>
 
-      <h2>§ 8 Haftung des Anbieters</h2>
-      <p>Der Anbieter ist ausschließlich Vermittlungsplattform und wird zu keinem Zeitpunkt Vertragspartei einer Fahrt. Der Anbieter haftet nicht für das Zustandekommen, die Durchführung, Pünktlichkeit, Qualität oder Sicherheit einer Fahrt, für das Verhalten, die Fahrtüchtigkeit, Nüchternheit, Identität, Fahrerlaubnis oder den Versicherungsschutz der Nutzer:innen, für Schäden an Personen, Fahrzeugen oder Gegenständen, für zwischen Nutzer:innen vereinbarte Zahlungen sowie für Angaben in Inseraten, Gesuchen, Profilen oder Nachrichten, soweit diese ausschließlich von Nutzer:innen stammen.</p>
-      <p>Für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie bei Vorsatz und grober Fahrlässigkeit haftet der Anbieter unbeschränkt nach den gesetzlichen Vorschriften. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten (Kardinalpflichten), deren Erfüllung die ordnungsgemäße Durchführung des Nutzungsvertrags über die Plattform überhaupt erst ermöglicht und auf deren Einhaltung Nutzer:innen regelmäßig vertrauen dürfen, ist die Haftung des Anbieters auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
-      <div class="legal-disclaimer">⚠️ Ein vollständiger Haftungsausschluss auch für Kardinalpflichten ist nach § 307 BGB regelmäßig unwirksam. Die obenstehende Fassung nähert sich gängigen, in der Rechtsprechung eher anerkannten Formulierungen an, ersetzt aber keine anwaltliche Prüfung im Einzelfall.</div>
-      <p>Die Nutzung der Plattform und jede vermittelte Fahrt erfolgen im Übrigen auf eigenes Risiko der Nutzer:innen. Nutzer:innen sind selbst verpflichtet, Identität, Fahrzeug, Versicherungsschutz und Fahrtüchtigkeit vor Fahrtantritt zu prüfen.</p>
+    <h2>§ 9 Versicherung; Haftung zwischen Fahrgast und Fahrer</h2>
+    <ol class="abs">
+      <li>Die Kfz-Haftpflichtversicherung des Fahrzeugs deckt Schäden Dritter auch bei Fahrten durch
+        einen berechtigten fahrzeugfremden Fahrer. Der Fahrgast wird darauf hingewiesen, dass eine
+        mit seinem Versicherer vereinbarte Beschränkung des Fahrerkreises eine Obliegenheit im
+        Innenverhältnis darstellt, deren Verletzung zu Beitragsnachforderungen oder Rückgriff des
+        Versicherers gegen ihn führen kann. CleanDriver empfiehlt, den versicherten Fahrerkreis vor
+        der Nutzung zu prüfen und erforderlichenfalls zu erweitern.</li>
+      <li>Schäden am geführten Fahrzeug selbst sind von der Kfz-Haftpflichtversicherung nicht
+        umfasst; eine Privathaftpflichtversicherung des Fahrers deckt solche Schäden regelmäßig
+        ebenfalls nicht. Die Inanspruchnahme einer Vollkaskoversicherung des Fahrgasts kann zu
+        Rückstufung und Rückgriff führen. Beide Nutzer werden hierauf vor jeder Buchung
+        hingewiesen.</li>
+      <li>Fahrgast und Fahrer vereinbaren mit verbindlicher Buchung, dass der Fahrer dem Fahrgast
+        für Schäden am überlassenen Fahrzeug sowie für sonstige Sachschäden nur bei Vorsatz und
+        grober Fahrlässigkeit haftet. Unberührt bleiben die Haftung für die Verletzung von Leben,
+        Körper oder Gesundheit sowie die Haftung nach dem Produkthaftungsgesetz.</li>
+    </ol>
 
-      <h2>§ 9 Bewertungen &amp; Meldungen</h2>
-      <p>Nutzer:innen können sich gegenseitig bewerten, Fehlverhalten melden oder andere Personen blockieren. Der Anbieter darf gemeldete Inhalte prüfen und bei Verstößen gegen diese AGB Maßnahmen ergreifen, einschließlich der Sperrung von Konten.</p>
+    <h2>§ 10 Haftung von CleanDriver</h2>
+    <ol class="abs">
+      <li>CleanDriver haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, für die Verletzung
+        von Leben, Körper oder Gesundheit, nach den Vorschriften des Produkthaftungsgesetzes sowie
+        im Umfang einer von CleanDriver übernommenen Garantie.</li>
+      <li>Bei leicht fahrlässiger Verletzung einer Pflicht, deren Erfüllung die ordnungsgemäße
+        Durchführung des Vertrages überhaupt erst ermöglicht und auf deren Einhaltung der Nutzer
+        regelmäßig vertrauen darf (Kardinalpflicht), ist die Haftung auf den vertragstypischen,
+        bei Vertragsschluss vorhersehbaren Schaden begrenzt.</li>
+      <li>Im Übrigen ist die Haftung von CleanDriver ausgeschlossen.</li>
+    </ol>
 
-      <h2>§ 10 Datenschutz</h2>
-      <p>Informationen zur Verarbeitung personenbezogener Daten findest du in unserer <a href="#" onclick="go('datenschutz');return false">Datenschutzerklärung</a>. Diese ist nicht Bestandteil dieser AGB, ergänzt sie aber.</p>
+    <h2>§ 11 Laufzeit; Kündigung; Kontolöschung</h2>
+    <ol class="abs">
+      <li>Der Nutzungsvertrag wird auf unbestimmte Zeit geschlossen. Der Nutzer kann ihn jederzeit
+        ohne Einhaltung einer Frist kündigen, auch über die Schaltfläche „Verträge hier kündigen"
+        auf der Website. CleanDriver kann den Nutzungsvertrag mit einer Frist von 14 Tagen
+        kündigen.</li>
+      <li>Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</li>
+      <li>Mit Wirksamwerden der Kündigung wird das Nutzerkonto deaktiviert und nach Ablauf der
+        gesetzlichen Aufbewahrungsfristen gelöscht. Einzelheiten regelt die
+        <a href="#" onclick="go('datenschutz');return false">Datenschutzerklärung</a>.</li>
+    </ol>
 
-      <h2>§ 11 Streitbeilegung</h2>
-      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit, abrufbar unter <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr/</a>. Der Anbieter ist <span class="ph">[nicht / wohl]</span> bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen — Zutreffendes einsetzen und mit dem Vermittlerstatus nach § 1 Abs. 3 PBefG abgleichen.</p>
+    <h2>§ 12 Meldeverfahren; Sperrung von Nutzerkonten</h2>
+    <ol class="abs">
+      <li>Nutzer und Dritte können CleanDriver rechtswidrige Inhalte oder Verstöße gegen diese AGB
+        über das Meldeformular unter <span class="ph">[Link: Meldeformular]</span> oder per
+        E-Mail an <span class="ph">[Melde-E-Mail-Adresse]</span> melden (Art. 16 der
+        Verordnung (EU) 2022/2065 – Digital Services Act). Meldungen sollen die Fundstelle und eine
+        Begründung enthalten. CleanDriver bestätigt den Eingang und teilt der meldenden Person die
+        getroffene Entscheidung mit.</li>
+      <li>CleanDriver kann Nutzerkonten vorübergehend sperren oder einschränken, wenn konkrete
+        Anhaltspunkte dafür bestehen, dass der Nutzer gegen diese AGB oder gesetzliche Vorschriften
+        verstößt, insbesondere bei Gefährdung anderer Nutzer. Die Entscheidung wird dem betroffenen
+        Nutzer mit einer klaren und spezifischen Begründung in Textform mitgeteilt (Art. 17 DSA);
+        sie nennt die maßgeblichen Tatsachen, die herangezogene Rechts- oder Vertragsgrundlage und
+        die Möglichkeiten, dagegen vorzugehen.</li>
+      <li>Vor einer dauerhaften Sperrung erhält der Nutzer Gelegenheit zur Stellungnahme, es sei
+        denn, ein sofortiges Einschreiten ist zum Schutz anderer Nutzer erforderlich.</li>
+    </ol>
 
-      <h2>§ 12 Schlussbestimmungen</h2>
-      <p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Zwingende Verbraucherschutzvorschriften des Staates, in dem die Nutzerin/der Nutzer ihren/seinen gewöhnlichen Aufenthalt hat, bleiben unberührt. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen hiervon unberührt.</p>
+    <h2>§ 13 Verbraucherstreitbeilegung</h2>
+    <p>
+      <span class="ph">[Variante A – bei Nichtteilnahme:]</span> CleanDriver ist nicht
+      bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+      Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG)
+      teilzunehmen.<br>
+      <span class="ph">[Variante B – bei Teilnahme: zuständige Schlichtungsstelle mit
+      Anschrift und Website benennen. Hinweis: Bei zehn oder weniger Beschäftigten besteht keine
+      Informationspflicht nach § 36 VSBG – Variante mit dem Anwalt abstimmen.]</span>
+    </p>
 
-      <h2>Anhang: Offene Punkte vor Livegang (Prüf-Checkliste)</h2>
-      <ul>
-        <li>Verbindliche Klärung: Fällt das Geschäftsmodell unter § 1 Abs. 2 PBefG oder ist eine Genehmigung nach § 2 PBefG erforderlich? (Fachanwält:in für Personenbeförderungsrecht)</li>
-        <li>Prüfung, ob und in welcher Form ein Widerrufsrecht besteht (§§ 312g, 355 BGB — abhängig vom Ergebnis der PBefG-Einordnung).</li>
-        <li>Aktuellen Kilometersatz nach § 5 Abs. 2 Satz 1 BRKG vor Livegang erneut verifizieren (zuletzt geprüft: 30 Cent/km).</li>
-        <li>Impressum, Datenschutzerklärung, VSBG-Hinweis final verlinken.</li>
-        <li>Klärung, ob als Vermittler im Sinne von § 1 Abs. 3 PBefG weitere Pflichten (z. B. Datenbereitstellungspflichten nach §§ 3a ff. PBefG) einschlägig sind.</li>
-        <li>Versicherungslage: mit einem Versicherungsmakler klären, ob eine eigene Betriebshaftpflicht/Vermittlerhaftpflicht für den Anbieter sinnvoll ist.</li>
-      </ul>
+    <h2>§ 14 Schlussbestimmungen</h2>
+    <ol class="abs">
+      <li>Es gilt das Recht der Bundesrepublik Deutschland. Ist der Nutzer Verbraucher mit
+        gewöhnlichem Aufenthalt im Ausland, bleiben zwingende verbraucherschützende Bestimmungen
+        des Aufenthaltsstaates unberührt.</li>
+      <li>Vertragssprache ist Deutsch.</li>
+    </ol>
 
       <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
     </div>
@@ -499,27 +687,69 @@
   <!-- WIDERRUF -->
   <main id="screen-widerruf" class="app-screen">
     <div class="wrap legal">
-      <div class="page-head"><h1>Widerrufsbelehrung</h1></div>
-      <div class="legal-disclaimer">⚠️ <b>Vorlage für Verbraucher:innen.</b> Bitte <span class="ph">[markierte]</span> Angaben ergänzen und rechtlich prüfen lassen.</div>
+      <div class="legal-disclaimer">
+      <strong>Entwurf:</strong> Diese Belehrung ist noch nicht anwaltlich freigegeben und darf
+      nicht veröffentlicht werden. Banner nach Freigabe entfernen, Platzhalter
+      <span class="ph">[…]</span> ausfüllen.
+    </div>
 
-      <h2>Widerrufsrecht</h2>
-      <p>Für Verbraucher:innen: Du hast das Recht, binnen <b>vierzehn Tagen</b> ohne Angabe von Gründen einen entgeltlichen Vertrag (hier: die kostenpflichtige Vermittlungsleistung, d. h. der pauschale 5-€-Unkostenbeitrag) zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsschlusses. Suche und Chat sind kostenlos und begründen keinen widerrufspflichtigen Vertrag.</p>
-      <p>Um dein Widerrufsrecht auszuüben, musst du uns (<span class="ph">[Firmenname, Anschrift, E-Mail]</span>) mittels einer eindeutigen Erklärung (z. B. per E-Mail) über deinen Entschluss informieren. Zur Wahrung der Frist genügt die rechtzeitige Absendung.</p>
+    <div class="page-head"><h1>Widerrufsbelehrung</h1></div>
+    <p class="stand">Für Verbraucher bei Verträgen mit CleanDriver (Nutzungs- und Vermittlungsvertrag)</p>
 
-      <h2>Folgen des Widerrufs</h2>
-      <p>Wenn du diesen Vertrag widerrufst, erstatten wir dir alle erhaltenen Zahlungen unverzüglich und spätestens binnen vierzehn Tagen zurück.</p>
+    <h2>Widerrufsrecht</h2>
+    <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu
+      widerrufen.</p>
+    <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+    <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns
+      (<span class="ph">[Firma, Rechtsform]</span>,
+      <span class="ph">[Anschrift]</span>,
+      E-Mail: <span class="ph">[E-Mail-Adresse]</span>,
+      Telefon: <span class="ph">[Telefonnummer]</span>)
+      mittels einer eindeutigen Erklärung (z.&nbsp;B. ein mit der Post versandter Brief oder eine
+      E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das
+      beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+    <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des
+      Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
 
-      <h2>Vorzeitiges Erlöschen bei digitalen Diensten</h2>
-      <p>Bei sofort bereitgestellten digitalen Diensten (z. B. sofortiger Zugang zur Plattform) kann das Widerrufsrecht vorzeitig erlöschen, wenn du ausdrücklich zustimmst, dass wir vor Ablauf der Frist beginnen, und du deine Kenntnis vom Verlust des Widerrufsrechts bestätigst.</p>
+    <h2>Folgen des Widerrufs</h2>
+    <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen
+      erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen,
+      an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese
+      Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion
+      eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in
+      keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+    <p>Haben Sie verlangt, dass die Dienstleistung während der Widerrufsfrist beginnen soll, so
+      haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu
+      dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten,
+      bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen
+      Dienstleistungen entspricht.</p>
 
-      <h2>Muster-Widerrufsformular</h2>
-      <p>
-        An <span class="ph">[Firmenname, Anschrift, E-Mail]</span>:<br />
-        „Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über die folgende Dienstleistung: CleanDriver-Vermittlungsleistung (5-€-Unkostenbeitrag).<br />
-        Bestellt am / erhalten am: ______<br />
-        Name: ______ · Anschrift: ______<br />
-        Datum: ______ · Unterschrift (nur bei Papier): ______"
-      </p>
+    <h2>Vorzeitiges Erlöschen des Widerrufsrechts</h2>
+    <p>Das Widerrufsrecht erlischt vor Ablauf der Widerrufsfrist, wenn wir die Dienstleistung
+      vollständig erbracht haben und mit der Ausführung der Dienstleistung erst begonnen haben,
+      nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon
+      bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung durch uns
+      verlieren. Die entsprechende Zustimmung und Bestätigung werden im Buchungsprozess gesondert
+      abgefragt.</p>
+
+    <h2>Muster-Widerrufsformular</h2>
+    <div class="formular">
+      <p><em>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und
+        senden Sie es zurück.)</em></p>
+      <p>An:<br>
+        <span class="ph">[Firma, Rechtsform]</span><br>
+        <span class="ph">[Anschrift]</span><br>
+        E-Mail: <span class="ph">[E-Mail-Adresse]</span></p>
+      <p>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf
+        der folgenden Waren (*) / die Erbringung der folgenden Dienstleistung (*):</p>
+      <p>_________________________________________</p>
+      <p>Bestellt am (*) / erhalten am (*): ____________________</p>
+      <p>Name des/der Verbraucher(s): ____________________</p>
+      <p>Anschrift des/der Verbraucher(s): ____________________</p>
+      <p>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier): ____________________</p>
+      <p>Datum: ____________________</p>
+      <p><em>(*) Unzutreffendes streichen.</em></p>
+    </div>
 
       <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
     </div>

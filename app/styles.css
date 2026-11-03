@@ -501,3 +501,13 @@ body.offline { padding-top: 40px; }
   }
   body.signed-in { padding-bottom: 74px; }
 }
+
+/* Buchungsbestätigung: Gebührenhinweis direkt über dem Button (§ 312j Abs. 3 BGB) */
+.consent-fee { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(0,229,255,0.35); background: rgba(0,229,255,0.07); font-size: 0.9rem; line-height: 1.5; color: #e7f9ff; }
+.consent-waiver { background: rgba(255,200,60,0.06); border-radius: 10px; padding-left: 8px; padding-right: 8px; }
+/* Profil */
+.pf-status.pf-verified { color: var(--lime); }
+.pf-status.pf-pending { color: #ffd88a; }
+.pf-status.pf-rejected { color: var(--pink); }
+.legal ol { padding-left: 1.3em; line-height: 1.6; }
+.legal ol li { margin-bottom: 8px; }
