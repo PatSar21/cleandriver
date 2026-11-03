@@ -107,6 +107,7 @@
     const t = $("#screen-" + screen);
     if (t) t.classList.add("active");
     CD.state.screen = screen;
+    document.body.classList.toggle("on-home", screen === "home");
     CD.renderNav();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -289,6 +290,8 @@
         c.rated = true; save();
       },
       async reportUser(otherId, reason) { db.reports = db.reports || []; db.reports.push({ otherId, reason, ts: Date.now() }); save(); },
+      async submitCancellation(d) { const row = { id: "demo-" + Date.now().toString(36), created_at: new Date().toISOString(), ...d }; db.cancellations = (db.cancellations || []).concat([row]); save(); return row; },
+      async submitContentNotice(d) { const row = { id: "demo-" + Date.now().toString(36), created_at: new Date().toISOString(), ...d }; db.notices = (db.notices || []).concat([row]); save(); return row; },
       async listConversations() {
         const me = await this.currentUser();
         return db.conversations
@@ -436,6 +439,17 @@
         if (!c) return;
         await sb.from("ratings").insert({ conversation_id: cid, rater_id: me.id, ratee_id: c.driver_id, thumbs_up: val === "up" });
       },
+      // Kündigung (§ 312k BGB) und Meldung (Art. 16 DSA): auch ohne Anmeldung, nur per RPC.
+      async submitCancellation(d) {
+        const { data, error } = await sb.rpc("submit_cancellation", { p_kind: d.kind, p_reason: d.reason || null, p_full_name: d.full_name, p_email: d.email, p_account_email: d.account_email || null, p_effective: d.effective, p_effective_date: d.effective_date || null });
+        if (error || !data || !data.length) throw new Error((error && error.message) || "submit_failed");
+        return data[0];
+      },
+      async submitContentNotice(d) {
+        const { data, error } = await sb.rpc("submit_content_notice", { p_location: d.location, p_explanation: d.explanation, p_notifier_name: d.notifier_name || null, p_notifier_email: d.notifier_email || null, p_good_faith: !!d.good_faith });
+        if (error || !data || !data.length) throw new Error((error && error.message) || "submit_failed");
+        return data[0];
+      },
       async reportUser(otherId, reason) {
         const me = await this.currentUser();
         await sb.from("reports").insert({ reporter_id: me.id, reported_id: otherId, reason: reason || "" });
@@ -500,6 +514,7 @@
     },
 
     async init() {
+      document.body.classList.toggle("on-home", this.state.screen === "home");
       // populate the festival dropdown on the offer form
       const sel = $("#of-festival");
       if (sel) {
@@ -574,6 +589,7 @@
             <div class="me"><b>${esc(u.name)}</b><span>${esc(u.email || "")}</span></div>
             <button onclick="CD.openProfile()">${esc(tt("menu_profile", "My profile"))}</button>
             <button onclick="CD.openFaq()">${esc(tt("footer_help", "Help & FAQ"))}</button>
+            <button onclick="CD.openCancel()">Verträge hier kündigen</button>
             <button onclick="CD.signOut()">${esc(tt("menu_signout", "Sign out"))}</button>
           </div>
         </div>`;
@@ -870,7 +886,7 @@
     async reportUser() {
       const convo = this.state.convos.find(c => c.id === this.state.activeConvo);
       try { await DB.reportUser(convo ? convo.other_id : null, "reported from chat"); } catch (e) {}
-      window.toast("🚩 Reported — our team will review within 24 h. Thanks for keeping CleanDriver safe.");
+      window.toast("🚩 Gemeldet – danke. Für eine ausführliche Meldung mit Begründung nutze bitte „Inhalte melden“ unten auf der Seite.");
     },
     async blockUser() {
       const convo = this.state.convos.find(c => c.id === this.state.activeConvo);
@@ -996,6 +1012,130 @@
     async finishRide(outcome) {
       const cid = this.state.activeConvo; if (!cid) return;
       await this.once("finish:" + cid, async () => { await DB.finishRide(cid, outcome); await this.openThread(cid, true); });
+    },
+
+    /* ----- Kündigungsbutton (§ 312k BGB) ----- */
+    openCancel() {
+      go("kuendigung");
+      $("#kd-form-wrap").style.display = ""; $("#kd-done").style.display = "none";
+      const u = this.state.user;
+      if (u && u.email && !$("#kd-email").value) $("#kd-email").value = u.email;
+      this.cancelFormChanged();
+    },
+    cancelFormChanged() {
+      const kind = (document.querySelector('input[name="kd-kind"]:checked') || {}).value;
+      const when = (document.querySelector('input[name="kd-when"]:checked') || {}).value;
+      const rf = $("#kd-reason-field"), r = $("#kd-reason"), d = $("#kd-date");
+      if (rf) rf.style.display = kind === "ausserordentlich" ? "" : "none";
+      if (r) r.required = kind === "ausserordentlich";
+      if (d) { d.style.display = when === "zum_datum" ? "" : "none"; d.required = when === "zum_datum"; }
+    },
+    async submitCancel(e) {
+      if (e) e.preventDefault();
+      const kind = (document.querySelector('input[name="kd-kind"]:checked') || {}).value || "ordentlich";
+      const effective = (document.querySelector('input[name="kd-when"]:checked') || {}).value || "sofort";
+      const d = {
+        kind, effective,
+        reason: kind === "ausserordentlich" ? $("#kd-reason").value.trim() : "",
+        full_name: $("#kd-name").value.trim(),
+        email: $("#kd-email").value.trim(),
+        account_email: $("#kd-account").value.trim(),
+        effective_date: effective === "zum_datum" ? $("#kd-date").value : "",
+      };
+      if (d.full_name.length < 2 || !d.email) { window.toast("Bitte Name und E-Mail-Adresse angeben."); return false; }
+      if (kind === "ausserordentlich" && !d.reason) { window.toast("Bitte gib den Grund der außerordentlichen Kündigung an."); return false; }
+      if (effective === "zum_datum" && !d.effective_date) { window.toast("Bitte ein Datum wählen."); return false; }
+      const btn = $("#kd-submit"); if (btn) btn.disabled = true;
+      try {
+        const res = await DB.submitCancellation(d);
+        this.state.lastCancel = { ...d, id: res.id, created_at: res.created_at };
+        this.renderCancelDone();
+      } catch (err) { console.error(err); window.toast("Die Kündigung konnte nicht übermittelt werden. Bitte versuche es erneut oder schreibe an hallo@cleandriver.eu."); }
+      finally { if (btn) btn.disabled = false; }
+      return false;
+    },
+    _cancelReceiptText() {
+      const c = this.state.lastCancel; if (!c) return "";
+      const ts = new Date(c.created_at).toLocaleString("de-DE", { dateStyle: "long", timeStyle: "medium" });
+      return [
+        "CleanDriver – Eingangsbestätigung Kündigung",
+        "Eingangsnummer: " + c.id,
+        "Eingegangen am: " + ts,
+        "Art: " + (c.kind === "ausserordentlich" ? "Außerordentliche Kündigung" : "Ordentliche Kündigung"),
+        c.kind === "ausserordentlich" ? "Grund: " + c.reason : null,
+        "Name: " + c.full_name,
+        "E-Mail für die Bestätigung: " + c.email,
+        c.account_email ? "E-Mail des Kontos: " + c.account_email : null,
+        "Zeitpunkt: " + (c.effective === "zum_datum" ? "zum " + new Date(c.effective_date + "T00:00:00").toLocaleDateString("de-DE") : "sofort"),
+      ].filter(Boolean).join("\n");
+    },
+    renderCancelDone() {
+      $("#kd-form-wrap").style.display = "none";
+      const el = $("#kd-done"); el.style.display = "";
+      el.innerHTML = `<div class="form-card">
+          <h2 style="margin-top:0">✅ Deine Kündigung ist eingegangen</h2>
+          <pre class="receipt">${esc(this._cancelReceiptText())}</pre>
+          <p>Bitte speichere diese Bestätigung. Wir bearbeiten die Kündigung und deaktivieren dein Konto zum angegebenen Zeitpunkt.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-cyan btn-sm" onclick="CD.downloadReceipt('kuendigung')">Bestätigung speichern</button>
+            <button class="btn btn-ghost btn-sm" onclick="window.print()">Drucken</button>
+          </div>
+        </div>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    downloadReceipt(kind) {
+      const text = kind === "kuendigung" ? this._cancelReceiptText() : this._noticeReceiptText();
+      const rec = kind === "kuendigung" ? this.state.lastCancel : this.state.lastNotice;
+      if (!text || !rec) return;
+      const blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "CleanDriver-" + (kind === "kuendigung" ? "Kuendigung" : "Meldung") + "-" + String(rec.id).slice(0, 8) + ".txt";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    },
+
+    /* ----- Meldeformular (Art. 16 DSA) ----- */
+    openReport() {
+      go("melden");
+      $("#md-form-wrap").style.display = ""; $("#md-done").style.display = "none";
+      const u = this.state.user;
+      if (u && u.email && !$("#md-email").value) $("#md-email").value = u.email;
+    },
+    async submitReport(e) {
+      if (e) e.preventDefault();
+      const d = {
+        location: $("#md-location").value.trim(),
+        explanation: $("#md-explanation").value.trim(),
+        notifier_name: $("#md-name").value.trim(),
+        notifier_email: $("#md-email").value.trim(),
+        good_faith: $("#md-goodfaith").checked,
+      };
+      if (d.location.length < 3) { window.toast("Bitte gib an, wo sich der Inhalt befindet."); return false; }
+      if (d.explanation.length < 10) { window.toast("Bitte begründe kurz, warum der Inhalt rechtswidrig ist (mind. 10 Zeichen)."); return false; }
+      if (!d.good_faith) { window.toast("Bitte bestätige die Erklärung guten Glaubens."); return false; }
+      const btn = $("#md-submit"); if (btn) btn.disabled = true;
+      try {
+        const res = await DB.submitContentNotice(d);
+        this.state.lastNotice = { ...d, id: res.id, created_at: res.created_at };
+        $("#md-form-wrap").style.display = "none";
+        const el = $("#md-done"); el.style.display = "";
+        el.innerHTML = `<div class="form-card">
+            <h2 style="margin-top:0">✅ Deine Meldung ist eingegangen</h2>
+            <pre class="receipt">${esc(this._noticeReceiptText())}</pre>
+            <p>Wir prüfen die Meldung zügig und sorgfältig.${d.notifier_email ? " Unsere Entscheidung teilen wir dir an die angegebene E-Mail-Adresse mit." : " Da du keine E-Mail-Adresse angegeben hast, können wir dich über unsere Entscheidung nicht informieren."}</p>
+            <button class="btn btn-ghost btn-sm" onclick="CD.downloadReceipt('meldung')">Bestätigung speichern</button>
+          </div>`;
+        $("#md-form").reset();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) { console.error(err); window.toast("Die Meldung konnte nicht übermittelt werden. Bitte versuche es erneut oder schreibe an hallo@cleandriver.eu."); }
+      finally { if (btn) btn.disabled = false; }
+      return false;
+    },
+    _noticeReceiptText() {
+      const n = this.state.lastNotice; if (!n) return "";
+      const ts = new Date(n.created_at).toLocaleString("de-DE", { dateStyle: "long", timeStyle: "medium" });
+      return ["CleanDriver – Eingangsbestätigung Meldung (Art. 16 DSA)", "Eingangsnummer: " + n.id, "Eingegangen am: " + ts, "Fundstelle: " + n.location].join("\n");
     },
 
     /* ----- Profil (Volljährigkeit, Telefon, Führerschein) ----- */

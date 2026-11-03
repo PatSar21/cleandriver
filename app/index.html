@@ -162,6 +162,8 @@
           <button class="footer-link" onclick="go('datenschutz')">Datenschutz</button>
           <button class="footer-link" onclick="go('agb')">AGB</button>
           <button class="footer-link" onclick="go('widerruf')">Widerruf</button>
+          <button class="footer-link" onclick="CD.openReport()">Inhalte melden</button>
+          <button class="footer-link footer-cancel" onclick="CD.openCancel()">Verträge hier kündigen</button>
         </div>
         CleanDriver · Drive clean, get home safe · © <span id="yr"></span><br />
         Never drink and drive. CleanDriver connects you with sober drivers — always confirm details before you meet.
@@ -421,7 +423,7 @@
     <p>
       Zentrale Kontaktstelle für Nutzer und Behörden gemäß Art. 11, 12 DSA sowie für Meldungen
       rechtswidriger Inhalte gemäß Art. 16 DSA:<br>
-      E-Mail: <span class="ph">[Melde-E-Mail-Adresse]</span><br>
+      E-Mail: <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a><br>
       Kommunikation ist auf Deutsch und Englisch möglich.
     </p>
 
@@ -646,8 +648,8 @@
     <h2>§ 12 Meldeverfahren; Sperrung von Nutzerkonten</h2>
     <ol class="abs">
       <li>Nutzer und Dritte können CleanDriver rechtswidrige Inhalte oder Verstöße gegen diese AGB
-        über das Meldeformular unter <span class="ph">[Link: Meldeformular]</span> oder per
-        E-Mail an <span class="ph">[Melde-E-Mail-Adresse]</span> melden (Art. 16 der
+        über das Meldeformular unter <a href="#" onclick="CD.openReport();return false">cleandriver.eu (Inhalte melden)</a> oder per
+        E-Mail an <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a> melden (Art. 16 der
         Verordnung (EU) 2022/2065 – Digital Services Act). Meldungen sollen die Fundstelle und eine
         Begründung enthalten. CleanDriver bestätigt den Eingang und teilt der meldenden Person die
         getroffene Entscheidung mit.</li>
@@ -754,6 +756,97 @@
       <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
     </div>
   </main>
+
+  <!-- KÜNDIGUNG (§ 312k BGB) — ohne Anmeldung erreichbar -->
+  <main id="screen-kuendigung" class="app-screen">
+    <div class="wrap legal">
+      <div class="page-head"><h1>Verträge hier kündigen</h1></div>
+      <div id="kd-form-wrap">
+        <p>Hier kannst du deinen Nutzungsvertrag mit CleanDriver kündigen. Eine Anmeldung ist dafür nicht nötig.
+          Du kannst jederzeit ohne Frist kündigen (§ 11 AGB).</p>
+        <form class="form-card" id="kd-form" onsubmit="return CD.submitCancel(event)">
+          <div class="field">
+            <label>Art der Kündigung</label>
+            <label class="consent-item"><input type="radio" name="kd-kind" value="ordentlich" checked onchange="CD.cancelFormChanged()" /> <span>Ordentliche Kündigung</span></label>
+            <label class="consent-item"><input type="radio" name="kd-kind" value="ausserordentlich" onchange="CD.cancelFormChanged()" /> <span>Außerordentliche Kündigung aus wichtigem Grund</span></label>
+          </div>
+          <div class="field" id="kd-reason-field" style="display:none">
+            <label for="kd-reason">Grund der außerordentlichen Kündigung</label>
+            <textarea class="textarea" id="kd-reason" maxlength="2000"></textarea>
+          </div>
+          <div class="field">
+            <label for="kd-name">Vor- und Nachname</label>
+            <input class="input" id="kd-name" maxlength="120" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="kd-email">E-Mail-Adresse für die Bestätigung</label>
+            <input class="input" id="kd-email" type="email" maxlength="200" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="kd-account">E-Mail-Adresse deines CleanDriver-Kontos <span style="opacity:.6">(falls abweichend)</span></label>
+            <input class="input" id="kd-account" type="email" maxlength="200" />
+          </div>
+          <div class="field">
+            <label>Zeitpunkt der Kündigung</label>
+            <label class="consent-item"><input type="radio" name="kd-when" value="sofort" checked onchange="CD.cancelFormChanged()" /> <span>Sofort</span></label>
+            <label class="consent-item"><input type="radio" name="kd-when" value="zum_datum" onchange="CD.cancelFormChanged()" /> <span>Zu einem bestimmten Datum</span></label>
+            <input class="input" id="kd-date" type="date" style="display:none; margin-top:8px" />
+          </div>
+          <button type="submit" class="btn btn-pink btn-block" id="kd-submit">jetzt kündigen</button>
+        </form>
+      </div>
+      <div id="kd-done" style="display:none"></div>
+      <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
+    </div>
+  </main>
+
+  <!-- MELDEFORMULAR (Art. 16 DSA) — ohne Anmeldung erreichbar -->
+  <main id="screen-melden" class="app-screen">
+    <div class="wrap legal">
+      <div class="page-head"><h1>Rechtswidrige Inhalte melden</h1></div>
+      <div id="md-form-wrap">
+        <p>Über dieses Formular kannst du uns Inhalte auf CleanDriver melden, die du für rechtswidrig hältst
+          oder die gegen unsere AGB verstoßen (Art. 16 Digital Services Act). Eine Anmeldung ist nicht nötig.
+          In dringenden Notfällen wende dich bitte an die Polizei (110).</p>
+        <form class="form-card" id="md-form" onsubmit="return CD.submitReport(event)">
+          <div class="field">
+            <label for="md-location">Wo genau ist der Inhalt? (Name des Profils, Festival/Stadt und Datum des Angebots, Link oder Chat)</label>
+            <textarea class="textarea" id="md-location" maxlength="1000" required></textarea>
+          </div>
+          <div class="field">
+            <label for="md-explanation">Warum hältst du den Inhalt für rechtswidrig?</label>
+            <textarea class="textarea" id="md-explanation" maxlength="5000" required></textarea>
+          </div>
+          <div class="field">
+            <label for="md-name">Dein Name <span style="opacity:.6">(optional)</span></label>
+            <input class="input" id="md-name" maxlength="120" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="md-email">Deine E-Mail-Adresse <span style="opacity:.6">(optional, für Eingangsbestätigung und Entscheidung)</span></label>
+            <input class="input" id="md-email" type="email" maxlength="200" autocomplete="email" />
+          </div>
+          <label class="consent-item"><input type="checkbox" id="md-goodfaith" required /> <span>Ich bin in gutem Glauben davon überzeugt, dass die Angaben und Behauptungen in dieser Meldung richtig und vollständig sind.</span></label>
+          <button type="submit" class="btn btn-cyan btn-block" style="margin-top:14px" id="md-submit">Meldung absenden</button>
+        </form>
+      </div>
+      <div id="md-done" style="display:none"></div>
+      <div class="legal-back"><button class="btn btn-ghost" onclick="go('home')">← Zurück zur Startseite</button></div>
+    </div>
+  </main>
+
+  <!-- RECHTLICHE LINKS auf allen Seiten außer der Startseite (die hat einen eigenen Footer) -->
+  <footer class="footer global-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <button class="footer-link" onclick="go('impressum')">Impressum</button>
+        <button class="footer-link" onclick="go('datenschutz')">Datenschutz</button>
+        <button class="footer-link" onclick="go('agb')">AGB</button>
+        <button class="footer-link" onclick="go('widerruf')">Widerruf</button>
+        <button class="footer-link" onclick="CD.openReport()">Inhalte melden</button>
+        <button class="footer-link footer-cancel" onclick="CD.openCancel()">Verträge hier kündigen</button>
+      </div>
+    </div>
+  </footer>
 
   <!-- BOTTOM TAB BAR (mobile only, when signed in) -->
   <nav class="bottom-nav" id="bottom-nav"></nav>

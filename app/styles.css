@@ -511,3 +511,12 @@ body.offline { padding-top: 40px; }
 .pf-status.pf-rejected { color: var(--pink); }
 .legal ol { padding-left: 1.3em; line-height: 1.6; }
 .legal ol li { margin-bottom: 8px; }
+
+/* Rechtliche Fußzeile auf allen Seiten außer der Startseite */
+body.on-home .global-footer { display: none; }
+.global-footer { margin-top: 10px; padding: 24px 0; }
+.footer-link.footer-cancel { border-color: rgba(255,46,154,0.45); color: #ffb3d6; }
+.receipt { white-space: pre-wrap; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 0.88rem; line-height: 1.6; }
+@media print {
+  .nav, .bottom-nav, .global-footer, .footer, .legal-back, .bg-glow, .bg-grid, .btn { display: none !important; }
+}
