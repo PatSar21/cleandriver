@@ -109,11 +109,10 @@ Selbständigkeit endet das; dann zahlst du die Beiträge selbst (in der Regel fr
 **Sales Academy (Schulungs- und Coachingsystem):** 7 Module (Prozess & Pipeline, Prospecting &
 Outbound, Discovery, Demo, Einwände & Verhandlung, Abschluss & Einkauf, CRM-Disziplin & Forecast)
 in 4 Formaten (Team-Training, 1:1-Coaching, Deal-Coaching, 30-60-90-Onboarding).
-Auf der Seite steht bewusst **„Angebot anfragen“** statt Preisen – die Trainingspreise sind noch
-nicht von dir freigegeben. Interner Vorschlag, abgeleitet aus 900 €/Tag (⚠ Marktpreise für
-Trainings nicht recherchiert):
+Preise von dir freigegeben und auf der Leistungsseite veröffentlicht (abgeleitet aus 900 €/Tag;
+⚠ Marktpreise für Trainings nicht gesondert recherchiert):
 
-| Format | Vorschlag |
+| Format | Preis |
 |---|---|
 | Team-Training, halber Tag | 1.200 € |
 | Team-Training, ganzer Tag (bis 12 Personen) | 2.200 € (inkl. Vorbereitung) |
@@ -121,8 +120,8 @@ Trainings nicht recherchiert):
 | Deal-Coaching, monatlich 4 × 90 Min | 1.800 €/Monat |
 | Onboarding-Programm 30-60-90 je neuem Vertriebler | 3.500 € |
 
-**CRM-System:** fertig eingerichtetes Vertriebs-CRM auf HubSpot oder Pipedrive (du hast
-Sequenzen für beide gebaut). Bausteine 1, 2, 4, 5, 6 ab 4.500 €, Sequenzen als Erweiterung
+**CRM-System:** fertig eingerichtetes Vertriebs-CRM auf HubSpot oder Pipedrive (du hast mit beiden
+gearbeitet und dort Sequenzen und Automatisierungen angelegt). Bausteine 1, 2, 4, 5, 6 ab 4.500 €, Sequenzen als Erweiterung
 3.500 €. CRM-Lizenzen zahlt der Kunde direkt.
 
 Offene Frage: Meintest du mit „CRM-System“ eine **eigene CRM-Software**, die du Kunden
