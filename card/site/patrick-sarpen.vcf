@@ -2,9 +2,10 @@ BEGIN:VCARD
 VERSION:3.0
 N:Sarpen;Patrick;;;
 FN:Patrick Sarpen
-TITLE:Gründer & Full-Cycle-Vertriebsexperte
+TITLE:Vertriebsaufbau für B2B · Gründer
 ADR;TYPE=WORK:;;;Berlin;;;Deutschland
 EMAIL;TYPE=INTERNET,PREF:patrick.sarpen21@gmail.com
+URL:https://patrick-sarpen.netlify.app/
 URL:https://www.linkedin.com/in/patrick-sarpen-4449591a2/
-NOTE:Gründer & Full-Cycle-Vertriebsexperte — CleanDriver, Rhythmus
+NOTE:Vertriebsaufbau\, Sales-Training und CRM für B2B-Firmen — Leistungen: https://patrick-sarpen.netlify.app/leistungen/
 END:VCARD

@@ -565,3 +565,10 @@ footer.site a:hover { color: var(--text-dim); }
 .ex-sent p { color: var(--text-dim); font-size: 15px; margin: 0 0 18px; }
 .ex-sent strong { color: var(--text); font-weight: 600; word-break: break-all; }
 .ex-sent .ex-signout { margin-left: 0; }
+
+/* Stat tiles: keep all three in one row on phones */
+@media (max-width: 520px) {
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 10px; padding-inline: 2px; text-align: center; }
+  .stat .v { font-size: clamp(17px, 5vw, 20px); white-space: nowrap; }
+  .stat .l { font-size: 11.5px; line-height: 1.3; }
+}
