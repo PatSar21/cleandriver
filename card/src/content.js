@@ -11,7 +11,7 @@ export const PROFILE = {
   locationEn: "Berlin, Germany",
   email: "patrick.sarpen21@gmail.com",
   phone: "",          // deliberately not published
-  linkedin: "https://www.linkedin.com/in/patrick-sarpen-4449591a2/",
+  linkedin: "https://www.linkedin.com/in/patrick-bedri-sarpen-4449591a2/",
   website: ""
 };
 

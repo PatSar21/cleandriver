@@ -167,7 +167,7 @@ function renderContact() {
 
   row(ICONS.mail, PROFILE.email, PROFILE.email ? `mailto:${PROFILE.email}` : null);
   row(ICONS.phone, PROFILE.phone, PROFILE.phone ? `tel:${PROFILE.phone.replace(/\s/g, "")}` : null);
-  row(ICONS.link, "linkedin.com/in/patrick-sarpen", PROFILE.linkedin);
+  row(ICONS.link, "linkedin.com/in/patrick-bedri-sarpen", PROFILE.linkedin);
 
   const emailBtn = document.getElementById("email-btn");
   emailBtn.href = PROFILE.email ? `mailto:${PROFILE.email}` : "#contact";
