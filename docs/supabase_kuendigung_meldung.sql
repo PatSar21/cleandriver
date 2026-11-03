@@ -74,3 +74,54 @@ revoke all on function public.submit_cancellation(text, text, text, text, text, 
 revoke all on function public.submit_content_notice(text, text, text, text, boolean) from public;
 grant execute on function public.submit_cancellation(text, text, text, text, text, text, date) to anon, authenticated;
 grant execute on function public.submit_content_notice(text, text, text, text, boolean) to anon, authenticated;
+
+-- ===========================================================
+-- Automatische E-Mails (Edge Function supabase/functions/notify-mail)
+-- ===========================================================
+create extension if not exists pg_net;
+
+alter table public.cancellations add column if not exists admin_notified_at timestamptz;
+alter table public.cancellations add column if not exists mail_error text;
+alter table public.content_notices add column if not exists admin_notified_at timestamptz;
+alter table public.content_notices add column if not exists mail_error text;
+
+create or replace function public.notify_mail_hook()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  perform net.http_post(
+    url := 'https://kzghvpermkhlcqsqpyon.supabase.co/functions/v1/notify-mail',
+    body := jsonb_build_object('table', tg_table_name, 'id', new.id),
+    headers := jsonb_build_object('Content-Type', 'application/json')
+  );
+  return new;
+end; $$;
+revoke all on function public.notify_mail_hook() from public, anon, authenticated;
+
+drop trigger if exists cancellations_notify_mail on public.cancellations;
+create trigger cancellations_notify_mail after insert on public.cancellations
+  for each row execute function public.notify_mail_hook();
+drop trigger if exists content_notices_notify_mail on public.content_notices;
+create trigger content_notices_notify_mail after insert on public.content_notices
+  for each row execute function public.notify_mail_hook();
+
+-- Wiederholung alle 15 Minuten für noch nicht verschickte E-Mails der letzten 7 Tage.
+create or replace function public.retry_notify_mail()
+returns void language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  for r in select 'cancellations' t, id from public.cancellations
+             where (confirmation_sent_at is null or admin_notified_at is null) and created_at > now() - interval '7 days'
+           union all
+           select 'content_notices', id from public.content_notices
+             where ((notifier_email is not null and receipt_sent_at is null) or admin_notified_at is null) and created_at > now() - interval '7 days'
+  loop
+    perform net.http_post(
+      url := 'https://kzghvpermkhlcqsqpyon.supabase.co/functions/v1/notify-mail',
+      body := jsonb_build_object('table', r.t, 'id', r.id),
+      headers := jsonb_build_object('Content-Type', 'application/json'));
+  end loop;
+end; $$;
+revoke all on function public.retry_notify_mail() from public, anon, authenticated;
+
+create extension if not exists pg_cron;
+select cron.schedule('retry-notify-mail', '*/15 * * * *', 'select public.retry_notify_mail()');
