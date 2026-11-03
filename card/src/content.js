@@ -20,9 +20,9 @@ export const CONTENT = {
     nav: { services: "Leistungen", work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
     hero: {
       eyebrow: "Digitale Visitenkarte",
-      role: "Gründer & Full-Cycle-Vertriebsexperte",
+      role: "Vertriebsaufbau für B2B · Gründer",
       tagline:
-        "Zwanzig Jahre Vertrieb. Jetzt baue ich mein eigenes Unternehmen.",
+        "Zwanzig Jahre Vertrieb. Jetzt baue ich ihn für andere auf – von der Go-to-Market-Strategie bis zur gefüllten Pipeline.",
       services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
@@ -37,7 +37,8 @@ export const CONTENT = {
       title: "Verkaufen und bauen — seit zwanzig Jahren.",
       body: [
         "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
-        "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem habe ich eigene Produkte gebaut — nicht als Hobby, sondern weil ich in Kundengesprächen ständig Probleme gehört habe, für die es nichts Gutes gab. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen."
+        "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Ich kenne also auch die Gründerseite.",
+        "Heute baue ich Vertrieb für B2B-Firmen auf: Go-to-Market-Strategie, Sales-Playbook, CRM auf HubSpot oder Pipedrive, Outbound-Sequenzen – und Training und Coaching, damit Ihr Team ihn selbst trägt. Nebenher entstehen eigene Produkte; zwei davon sind live."
       ]
     },
     career: {
@@ -108,9 +109,9 @@ export const CONTENT = {
     nav: { services: "Services", work: "Projects", career: "Career", contact: "Contact", write: "Write" },
     hero: {
       eyebrow: "Digital business card",
-      role: "Founder & Full-Cycle Sales Expert",
+      role: "B2B Sales Build-out · Founder",
       tagline:
-        "Twenty years in sales. Now I am building my own company.",
+        "Twenty years in sales. Now I build it for others – from go-to-market strategy to a full pipeline.",
       services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
@@ -125,7 +126,8 @@ export const CONTENT = {
       title: "Selling and building — for twenty years.",
       body: [
         "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, translating between all three.",
-        "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. Since then I have built my own products — not as a hobby, but because I kept hearing problems in customer conversations that nothing good solved. Two of them are live. Now I am focusing fully on turning this into a company of my own."
+        "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. So I know the founder side, too.",
+        "Today I build sales for B2B companies: go-to-market strategy, sales playbook, CRM on HubSpot or Pipedrive, outbound sequences – plus training and coaching so your team can carry it on its own. Alongside, I build my own products; two of them are live."
       ]
     },
     career: {
