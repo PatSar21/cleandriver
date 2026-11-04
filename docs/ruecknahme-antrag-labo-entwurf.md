@@ -26,10 +26,10 @@ Zur Klarstellung:
 - Stand des Vorhabens: Die Plattform ist nicht in Betrieb und wird bis zu einer rechtlichen Klärung auch nicht in Betrieb genommen. Über CleanDriver wurden bislang keine Fahrten vermittelt oder durchgeführt, und es wurden keine Entgelte vereinnahmt.
 - Instagram-Auftritt „cleandriverrrrr“: Dieser Account und der dort beworbene Fahrservice sind weder mir noch der geplanten Gesellschaft zuzurechnen. Ich betreibe den Account nicht, die dort genannten Telefonnummern gehören nicht zu mir, und es besteht keine Verbindung zu meinem Vorhaben.
 - Antragsdatum: Maßgeblich ist mein Antrag per E-Mail vom 20.08.2026. Soweit ich mich in meinen Nachrichten vom 03.11.2026 auf eine Antragstellung bereits am 10.07.2026 bezogen habe, bitte ich dies zu berichtigen.
-Zu den Gebühren: Ich bitte ausdrücklich darum, aus Billigkeitsgründen von der Erhebung einer Gebühr für das Verfahren und die Rücknahme vollständig abzusehen (§ 5 PBefGKostV in Verbindung mit § 15 Abs. 2 VwKostG a. F.). Nur hilfsweise bitte ich, die Gebühr auf den geringstmöglichen Betrag zu ermäßigen. Zur Begründung:
+- Einsatz von KI: Wie Sie zutreffend erkannt haben, habe ich den Antrag, die eingereichten AGB-Entwürfe und dieses Schreiben mit Unterstützung eines KI-Werkzeugs (Claude, Anthropic) erstellt. Die inhaltlichen Vorgaben beruhten auf einer anwaltlichen Beratung.
+Zu den Gebühren: Ich bitte, die Gebühr für die Rücknahme nach § 5 PBefGKostV in Verbindung mit § 15 Abs. 2 VwKostG a. F. zu ermäßigen und, soweit möglich, aus Billigkeitsgründen ganz von ihr abzusehen. Zur Begründung:
 - Ihr Schreiben vom 04.11.2026 ist die erste inhaltliche Rückmeldung. Ich nehme den Antrag unmittelbar danach zurück.
 - Das Vorhaben befindet sich in der Gründungsphase und hat bislang keinerlei Einnahmen erzielt.
-- Eine Entscheidung in der Sache ist nicht ergangen; der Verwaltungsaufwand beschränkt sich auf die vorläufige Prüfung.
 Ich bitte um eine kurze schriftliche Bestätigung der Rücknahme und um Mitteilung, ob und in welcher Höhe eine Gebühr festgesetzt wird.
 
 Mit freundlichen Grüßen
