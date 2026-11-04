@@ -19,19 +19,40 @@ Bekannt aus Netlify (Projekt `a-rhythmus`, abgefragt am 2026-11-04 über das Net
 | 2 | Startseite und `/wissen/` als statisches HTML prüfen (Rendering-Test in `referenz.md`). Jeder Wissensartikel braucht eine direkte Antwort im ersten Absatz, Autor/Fachprüfung, Datum und Quellen | Ohne HTML-Inhalt kein Ranking und keine Zitate in KI-Antworten | mittel |
 | 3 | `robots.txt`, `sitemap.xml`, `llms.txt`, Meta-Tags, `lang="de"`, OG-Bild | Fundament | klein |
 | 4 | JSON-LD `WebApplication`/`MobileApplication` + `FAQPage` + `Person`/`Organization` mit `sameAs` (LinkedIn, Visitenkarte) | Entität eindeutig machen | klein |
-| 5 | **Fragen-Cluster als Inhalte** (siehe unten), je eine Seite oder Sektion mit direkter Antwort | So werden Seiten in AI Overviews/Perplexity zitierbar | mittel, fortlaufend |
+| 5 | **Wissensartikel AEO-tauglich machen** (Abschnitt "AEO-Ergänzungen" unten), Zielfragen aus `01-themenlandkarte.md` | So werden Seiten in AI Overviews/Perplexity zitierbar | mittel, fortlaufend |
 | 6 | Erwähnungen aufbauen: Vergleichsseite "Zyklus-Apps im Vergleich" (fair, inkl. Wettbewerber), Product Hunt, ehrliche Beiträge in passenden Communities, Gastbeiträge mit Fachleuten | Antwortmaschinen empfehlen, was andere Quellen nennen | fortlaufend |
 | 7 | Search Console + Bing Webmaster Tools verbinden, AEO-Prompt-Protokoll monatlich | Messen | klein |
 
-## Fragen-Cluster (Entwurf, mit echter Nutzerrecherche validieren)
-Recherchequellen: Google "Ähnliche Fragen", Suchvorschläge, Reddit/Foren, Kundeninterviews (Skill `kundeninterview`).
-- Was ist Cycle Syncing / zyklusbasiertes Training und wie fange ich an?
-- Welche Ernährung passt zu welcher Zyklusphase?
-- Wie plane ich Sport nach meinem Zyklus?
-- Zyklus-App mit Kalender, Ernährung und Sport in einem – gibt es das?
-- Wie sicher sind meine Zyklusdaten in der App? (Datenschutz ist bei Zyklus-Apps ein großes Vertrauensthema)
-- Rhythmus vs. andere Zyklus-Apps – was ist der Unterschied?
-- Ist Rhythmus kostenlos? Auf welchen Geräten läuft es?
+## Bestehende Wissensbasis nutzen (nicht doppelt bauen)
+Im Repo `PatSar21/cleandriver` liegt auf dem Branch `claude/gifted-gauss-5dyjey` unter `docs/rhythmus-wissen/` die redaktionelle Grundlage (Stand 30.09.2026). Noch nicht in `main`:
+- `01-themenlandkarte.md` ist die Quelle für die Zielfragen. Keine neuen Fragen erfinden, sondern diese priorisieren.
+- `02-quellenhierarchie.md`, `03-redaktionsprozess.md` und `vorlage-artikel.md` legen Prozess und Aufbau jedes Artikels fest.
+- **Produktlinie: kein Cycle Syncing.** Rhythmus passt Training und Ernährung nicht an Zyklusphasen an (Evidenz schwach, siehe `05-…`). AEO-Inhalte dürfen das nicht unterlaufen. Fragen wie "Welche Ernährung passt zu welcher Phase?" werden ehrlich beantwortet ("Die Studienlage ist dünn …") und nicht mit Phasen-Plänen.
+- **Widerspruch zuerst klären:** Laut `03-redaktionsprozess.md` werden keine medizinischen Inhalte veröffentlicht, solange die Fachprüfung nicht besetzt ist. Der Netlify-Deploy vom 28.10.2026 enthält aber viele `/wissen/`-Seiten (z. B. Endometriose, Herzinfarkt-Anzeichen). Ob diese fachlich geprüft sind, ist hier nicht bekannt, bitte Patrick fragen. Ungeprüfte Gesundheitsinhalte für Reichweite zu optimieren, verstärkt das Risiko.
+
+## AEO-Ergänzungen zur Artikelvorlage
+Die Vorlage passt schon gut zu AEO. Ergänzen:
+1. **H1/Titel als Frage** in der Sprache der Nutzerinnen ("Woran erkenne ich Endometriose?").
+2. **"Kurz gesagt"** = die direkte Antwort in 40–60 Wörtern, ohne Einleitung, mit ehrlicher Unsicherheit. Diesen Abschnitt zitieren Antwortmaschinen am ehesten.
+3. Zwischenüberschriften ebenfalls als Fragen, Warnzeichen als Liste.
+4. Sichtbare Angaben (Autorin, Fachprüfung, Prüfdatum, Quellen) zusätzlich als JSON-LD:
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "headline": "TITEL",
+  "url": "https://rhythmus.app/wissen/SLUG/",
+  "inLanguage": "de",
+  "author": { "@type": "Person", "name": "AUTORIN" },
+  "reviewedBy": { "@type": "Person", "name": "FACHPERSON", "jobTitle": "QUALIFIKATION" },
+  "lastReviewed": "JJJJ-MM-TT",
+  "datePublished": "JJJJ-MM-TT",
+  "publisher": { "@type": "Organization", "name": "Rhythmus", "url": "https://rhythmus.app/" }
+}
+```
+`reviewedBy` nur setzen, wenn die Prüfung tatsächlich stattgefunden hat.
+5. Interne Links: jeder Artikel → passende App-Funktion und 2–3 verwandte Artikel. `/wissen/` als Hub-Seite.
+6. Vergleichsseiten wie `flo-premium-clue-plus-was-kostet-geld`: nur prüfbare Fakten mit Datum und Quelle, weil Preise sich ändern. Fair formulieren (UWG, vergleichende Werbung, rechtlich prüfen lassen).
 
 ## Leitplanken für Gesundheitsinhalte (YMYL) – bitte ernst nehmen
 - **Keine Heil- oder Wirkversprechen** ("lindert PMS", "steigert Fruchtbarkeit", Verhütung). In DE greifen u. a. das Heilmittelwerbegesetz (HWG) und bei Lebensmitteln die EU-Health-Claims-Verordnung 1924/2006. Ob und wie das HWG auf die konkreten Aussagen anwendbar ist, muss ein Anwalt prüfen. Ich kann das nicht verbindlich beurteilen.
