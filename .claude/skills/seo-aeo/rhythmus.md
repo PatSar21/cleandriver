@@ -61,5 +61,7 @@ Die Vorlage passt schon gut zu AEO. Ergänzen:
 - Zyklusdaten sind Gesundheitsdaten (DSGVO Art. 9). Eine klare, auffindbare Datenschutzseite ist Pflicht und zugleich ein Vertrauens- und AEO-Signal.
 
 ## AEO-Messprotokoll (monatlich)
+Die 20 festen Fragen, Messregeln und Kennzahlen stehen im Rhythmus-Repo unter `seo/aeo-messung.md` (seit 04.11.2026). Die Tabelle unten ist nur die Kurzform.
+
 | Datum | Plattform | Frage | Rhythmus erwähnt? | Zitierte URL | Genannte Wettbewerber |
 |---|---|---|---|---|---|
