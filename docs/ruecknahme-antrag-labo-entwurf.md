@@ -3,7 +3,7 @@
 > Endfassung siehe `Ruecknahme_Antrag_LABO_Entwurf.docx`. Vor Versand anwaltlich prüfen lassen.
 
 Patrick Sarpen
-Sülzhaynerstr. 4-8
+Sülzhaynerstr. 10
 12059 Berlin
 E-Mail: patrick.sarpen21@gmail.com
 
