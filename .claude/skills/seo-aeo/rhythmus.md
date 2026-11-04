@@ -4,10 +4,10 @@ Bekannt (aus `card/src/content.js`): "Rhythmus – Dein Zyklus. Dein Rhythmus." 
 
 Bekannt aus Netlify (Projekt `a-rhythmus`, abgefragt am 2026-11-04 über das Netlify-MCP):
 - Hauptdomain **https://rhythmus.app**. Netlify-Projekt-ID `9c93b40d-7e2a-4df5-9ef8-1a8e9355d910`.
-- Der Code liegt **nicht in Git**. Deploys laufen per Upload/API (CLI), der Quellcode liegt lokal bei Patrick. Netlify speichert ein Quell-ZIP zum Deploy (im Netlify-Dashboard herunterladbar, nicht über das MCP).
+- Code: privates Repo `PatSar21/rhythmus` (seit 04.11.2026; lokal `~/Desktop/Claude Cowork/rhythmus-v2`). Deploy weiterhin per Upload von `dist`, nicht aus Git. SEO-Doku im Repo: `seo/README.md`. Die Wissensartikel entstehen aus `src/content/wissen.json` über `seo/build-wissen.py`.
 - Letzter Deploy am 2026-10-28: 84 generierte Seiten, davon viele unter `/wissen/…` (z. B. `endometriose-symptome-diagnose`, `heisshunger-vor-der-periode`, `flo-premium-clue-plus-was-kostet-geld`, `fachliche-durchsicht`). Es gibt also schon einen statischen Wissensbereich und eine Seite zur fachlichen Prüfung.
 - 37 Redirect-Regeln, **keine Header-Regeln**, 2 Functions (`monats-aufraeumen` als Cron, `monats-experiment` mit Rate-Limit). Framework: von Netlify nicht erkannt.
-- Noch nicht geprüft (Live-Seite in dieser Sitzung gesperrt): robots.txt, sitemap.xml, llms.txt, JSON-LD, Meta-Tags, ob die App selbst client-seitig rendert.
+- Stand 04.11.2026 (Code geprüft): robots.txt erlaubt alles, die Sitemap hat 104 URLs, hreflang DE/EN/ES, statische Wissensartikel, Ersatztext für Crawler auf der Startseite. Neu auf Branch `claude/aeo-auffindbarkeit`: llms.txt, JSON-LD für die Startseite und Quellen (`citation`) im Artikel-JSON-LD. Offene Punkte: siehe `seo/README.md` im Rhythmus-Repo.
 
 **Unbekannt (vor dem Start klären):** Web-App oder nativ, Preis, Sprachen, Analytics/Search Console vorhanden?
 
