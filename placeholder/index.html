@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanDriver – in Vorbereitung</title>
+  <meta name="description" content="CleanDriver befindet sich in Vorbereitung. Derzeit werden keine Fahrten angeboten oder vermittelt." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#07040f" />
+  <style>
+    :root { --bg: #07040f; --text: #f3efff; --muted: #b9b0d6; --line: rgba(255,255,255,0.12); --cyan: #00e5ff; --pink: #ff2e9a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+    header { padding: 28px 0 0; }
+    .brand { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; }
+    .brand b { color: var(--cyan); }
+    .hero { padding: 64px 0 48px; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; }
+    .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 12px; }
+    .note { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: rgba(255,255,255,0.03); }
+    a { color: var(--cyan); }
+    section.legal { border-top: 1px solid var(--line); padding: 32px 0; }
+    section.legal h2 { font-size: 1.2rem; margin: 0 0 12px; }
+    section.legal h3 { font-size: 1rem; margin: 20px 0 6px; }
+    section.legal p { margin: 0 0 10px; color: var(--muted); }
+    .ph { color: var(--pink); font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
+    footer a { margin-right: 14px; }
+  </style>
+</head>
+<body>
+  <header class="wrap"><div class="brand">Clean<b>Driver</b></div></header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>CleanDriver ist in Vorbereitung.</h1>
+      <p class="lead">Wir bieten derzeit keine Fahrten an und vermitteln keine Fahrten. Eine Registrierung ist nicht möglich.</p>
+      <p class="note">CleanDriver steht in keiner Verbindung zu anderen Angeboten mit ähnlichem Namen, etwa in sozialen Netzwerken. Wer dort Fahrten anbietet, handelt nicht im Namen von CleanDriver.</p>
+      <p class="lead" style="margin-top:20px">Kontakt: <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a></p>
+    </div>
+
+    <section class="legal" id="impressum">
+      <h2>Impressum</h2>
+      <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+      <p><span class="ph">[Vor- und Nachname bzw. Firma und Rechtsform]</span><br />
+        <span class="ph">[Straße Hausnummer]</span><br />
+        <span class="ph">[PLZ Ort]</span></p>
+      <p>E-Mail: <a href="mailto:hallo@cleandriver.eu">hallo@cleandriver.eu</a></p>
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p><span class="ph">[Name, Anschrift wie oben]</span></p>
+    </section>
+
+    <section class="legal" id="datenschutz">
+      <h2>Datenschutz</h2>
+      <h3>Verantwortlicher</h3>
+      <p>Verantwortlich ist die im Impressum genannte Person bzw. Stelle.</p>
+      <h3>Aufruf dieser Seite</h3>
+      <p>Diese Seite wird über den Hosting-Anbieter Netlify ausgeliefert. Beim Aufruf verarbeitet Netlify technisch notwendige Daten wie die IP-Adresse und den Zeitpunkt des Abrufs in Server-Logfiles, um die Seite auszuliefern und die Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Dabei kann eine Übermittlung in die USA erfolgen. <span class="ph">[Rechtsgrundlage der Übermittlung prüfen, z. B. EU-Standardvertragsklauseln oder Angemessenheitsbeschluss]</span></p>
+      <p>Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt keine Inhalte von Drittanbietern nach.</p>
+      <h3>Kontakt per E-Mail</h3>
+      <p>Wenn du uns per E-Mail schreibst, verarbeiten wir deine Angaben, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, sobald sie dafür nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+      <h3>Deine Rechte</h3>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Berlin bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a>
+  </footer>
+
+  <script>
+    // Frühere Version der Seite hat einen Service Worker installiert, der alte Inhalte zwischenspeichert.
+    // Diese Seite meldet ihn ab und leert den Zwischenspeicher, damit Besucher nur noch diese Seite sehen.
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) { regs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
+  </script>
+</body>
+</html>
