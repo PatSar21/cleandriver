@@ -1,14 +1,22 @@
 # Leitfaden: Rhythmus-App organisch auffindbar machen
 
-Bekannt (aus `card/src/content.js`): "Rhythmus – Dein Zyklus. Dein Rhythmus." Eine App für Frauen: Kalender, Ernährung, Sport und Zyklus an einem Ort. Live unter `https://a-rhythmus.netlify.app`.
-**Unbekannt (vor dem Start klären):** Repo/Framework, Web-App oder nativ, Preis, Zielmarkt/Sprachen, eigene Domain geplant?, Analytics vorhanden?
+Bekannt (aus `card/src/content.js`): "Rhythmus – Dein Zyklus. Dein Rhythmus." Eine App für Frauen: Kalender, Ernährung, Sport und Zyklus an einem Ort.
+
+Bekannt aus Netlify (Projekt `a-rhythmus`, abgefragt am 2026-11-04 über das Netlify-MCP):
+- Hauptdomain **https://rhythmus.app**. Netlify-Projekt-ID `9c93b40d-7e2a-4df5-9ef8-1a8e9355d910`.
+- Der Code liegt **nicht in Git**. Deploys laufen per Upload/API (CLI), der Quellcode liegt lokal bei Patrick. Netlify speichert ein Quell-ZIP zum Deploy (im Netlify-Dashboard herunterladbar, nicht über das MCP).
+- Letzter Deploy am 2026-10-28: 84 generierte Seiten, davon viele unter `/wissen/…` (z. B. `endometriose-symptome-diagnose`, `heisshunger-vor-der-periode`, `flo-premium-clue-plus-was-kostet-geld`, `fachliche-durchsicht`). Es gibt also schon einen statischen Wissensbereich und eine Seite zur fachlichen Prüfung.
+- 37 Redirect-Regeln, **keine Header-Regeln**, 2 Functions (`monats-aufraeumen` als Cron, `monats-experiment` mit Rate-Limit). Framework: von Netlify nicht erkannt.
+- Noch nicht geprüft (Live-Seite in dieser Sitzung gesperrt): robots.txt, sitemap.xml, llms.txt, JSON-LD, Meta-Tags, ob die App selbst client-seitig rendert.
+
+**Unbekannt (vor dem Start klären):** Web-App oder nativ, Preis, Sprachen, Analytics/Search Console vorhanden?
 
 ## Priorisierte Maßnahmen
 
 | # | Maßnahme | Warum | Aufwand |
 |---|---|---|---|
-| 1 | **Eigene Domain** + 301 von `a-rhythmus.netlify.app` | Eine `*.netlify.app`-Subdomain ist als Marke schwach und schwer verlinkbar. Entitätsaufbau braucht eine stabile URL | klein (Kosten Domain) |
-| 2 | **Statische Landingpage** (prerendered) vor der App: Was, für wen, Funktionen, FAQ, Gründer, Impressum/Datenschutz | Ohne HTML-Inhalt kein Ranking und keine Zitate in KI-Antworten (siehe Rendering-Test in `referenz.md`) | mittel |
+| 1 | Domain `rhythmus.app` ist vorhanden. Prüfen, ob `a-rhythmus.netlify.app` per 301 auf `rhythmus.app` geht und ob überall `rhythmus.app` als Canonical steht. Die Visitenkarte verlinkt seit 2026-11-04 auf `rhythmus.app` | Eine URL je Entität | klein |
+| 2 | Startseite und `/wissen/` als statisches HTML prüfen (Rendering-Test in `referenz.md`). Jeder Wissensartikel braucht eine direkte Antwort im ersten Absatz, Autor/Fachprüfung, Datum und Quellen | Ohne HTML-Inhalt kein Ranking und keine Zitate in KI-Antworten | mittel |
 | 3 | `robots.txt`, `sitemap.xml`, `llms.txt`, Meta-Tags, `lang="de"`, OG-Bild | Fundament | klein |
 | 4 | JSON-LD `WebApplication`/`MobileApplication` + `FAQPage` + `Person`/`Organization` mit `sameAs` (LinkedIn, Visitenkarte) | Entität eindeutig machen | klein |
 | 5 | **Fragen-Cluster als Inhalte** (siehe unten), je eine Seite oder Sektion mit direkter Antwort | So werden Seiten in AI Overviews/Perplexity zitierbar | mittel, fortlaufend |

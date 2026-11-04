@@ -321,7 +321,7 @@ export const PROJECTS = [
   {
     name: "Rhythmus",
     status: "live",
-    url: "https://a-rhythmus.netlify.app",
+    url: "https://rhythmus.app",
     tags: ["App", "Gesundheit", "Zyklus"],
     tagline: { de: "Dein Zyklus. Dein Rhythmus.", en: "Your cycle. Your rhythm." },
     body: {
