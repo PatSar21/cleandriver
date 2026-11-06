@@ -325,8 +325,8 @@ export const PROJECTS = [
     tags: ["App", "Gesundheit", "Zyklus"],
     tagline: { de: "Dein Zyklus. Dein Rhythmus.", en: "Your cycle. Your rhythm." },
     body: {
-      de: "Eine App für die Frau. Kalender, Ernährung, Sport und Zyklus — alles an einem Ort, abgestimmt auf deinen Körper.",
-      en: "An app for women. Calendar, nutrition, training and cycle — all in one place, tuned to your body."
+      de: "Kostenlose Zyklus-App mit Periodenkalender, Ernährungs- und Trainingsplan. Zu jeder Zyklusphase steht, was die Forschung weiß, mit Quelle. Ohne Konto und ohne Werbung, die Einträge bleiben auf dem eigenen Gerät.",
+      en: "A free cycle app with a period calendar, nutrition plan and training plan. For each cycle phase it shows what research knows, with sources. No account and no ads; your entries stay on your device."
     }
   }
 ];
