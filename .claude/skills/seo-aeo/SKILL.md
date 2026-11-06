@@ -1,56 +1,100 @@
 ---
 name: seo-aeo
-description: Audit und Umsetzung für organische Auffindbarkeit – klassische Suchmaschinen (SEO) UND Antwortmaschinen/KI-Suche (AEO/GEO – ChatGPT Search, Perplexity, Google AI Overviews, Copilot, Claude). Nutzen bei "SEO", "AEO", "GEO", "auffindbar machen", "in ChatGPT/Perplexity erscheinen", "llms.txt", "Schema/strukturierte Daten", "Ranking", besonders für die Rhythmus-App, CleanDriver und die Visitenkarte.
+description: Macht eine beliebige Website organisch auffindbar – in Suchmaschinen (SEO), als direkte Antwort (AEO) und als zitierte Quelle in generativer KI-Suche (GEO – ChatGPT, Perplexity, Gemini, Google KI-Übersicht/AI Mode, Copilot, Claude). Audit, Umsetzung im Code, Präsenz außerhalb der Website, Deploy-Prüfung und monatliche Messung. Nutzen bei "SEO", "AEO", "GEO", "KI-Sichtbarkeit", "in ChatGPT/Perplexity erscheinen", "AI citations", "llms.txt", "Schema", "FAQ", "Entität", "Reddit/Wikipedia für KI", "Sichtbarkeit messen". Besonders für die Rhythmus-App (rhythmus.app), CleanDriver und die digitale Visitenkarte.
 ---
 
-# SEO + AEO
+# SEO + AEO + GEO
 
-Ziel: Eine Seite wird (1) von Suchmaschinen gefunden und gerankt und (2) von Antwortmaschinen gelesen, verstanden, **zitiert** und empfohlen.
-Projektspezifische Leitfäden: `rhythmus.md` (Rhythmus-App). Technische Referenz: `referenz.md`.
+Ziel: Eine Website wird (1) von Suchmaschinen gefunden und gerankt (SEO), (2) als genaue Antwort auf konkrete Fragen übernommen (AEO, „Präzision“) und (3) von generativen Systemen als vertrauenswürdige Quelle genannt und zitiert, auch bei offenen Empfehlungsfragen (GEO, „Präsenz“).
 
-## Grundsatz: Ehrlichkeit vor Reichweite
-- Keine erfundenen Zahlen, Studien, Bewertungen oder Testimonials in Inhalten oder Schema (`aggregateRating` nur mit echten Bewertungen).
-- Jede Aussage über Crawler, Ranking-Faktoren oder Plattformverhalten **zum Zeitpunkt der Ausführung an der Primärquelle prüfen** (Doku von Google, Bing, OpenAI, Anthropic, Perplexity). Dieses Feld ändert sich schnell. Was du nicht prüfen kannst, kennzeichnest du ausdrücklich als "nicht verifiziert".
-- Niemals garantierte Platzierungen in KI-Antworten versprechen. Es gibt kein offizielles "Ranking" in ChatGPT & Co.
+**Was Google offiziell sagt (Leitfaden vom Mai 2026, Details in `geo.md`):** AEO und GEO sind für Google „immer noch SEO“. Der stärkste Hebel sind eigenständige, hilfreiche Inhalte. Spezielles KI-Markup, `llms.txt` und Zerhacken in Häppchen sind für Googles KI-Funktionen nicht nötig. Andere Anbieter sagen dazu wenig Offizielles. Dort hilft, was nachweislich zitiert wird: belegte, eigene Inhalte und Präsenz auf den Quellen, die die jeweilige Plattform nutzt.
+
+Begleitdateien:
+- `rhythmus.md`: Stand, Maßnahmen und GEO-Plan für die Rhythmus-App (Code im privaten Repo `PatSar21/rhythmus`, dort `seo/README.md`, `seo/aeo-messung.md`, `RELEASE.md`)
+- `referenz.md`: KI-Crawler, Rendering-Test, Vorlagen für `llms.txt` und JSON-LD
+- `muster.md`: erprobte Bausteine (statische FAQ, „Kurz gesagt“, Quellen im JSON-LD, Tests)
+- `messung.md`: Vorlage für die monatliche Messung mit festen Fragen
+- `geo.md`: GEO im Detail: offizielle Aussagen, Studienlage mit Belastbarkeit, die sechs Schritte geprüft, Off-Site-Präsenz, Entitäts-Inventar, Werkzeuge, Quellen
+
+## Grundsätze
+
+- **Ehrlichkeit vor Reichweite.** Keine erfundenen Zahlen, Studien, Bewertungen oder Testimonials, weder im Text noch im Schema. `aggregateRating` nur mit echten, sichtbaren Bewertungen. `reviewedBy` nur, wenn eine Fachperson wirklich geprüft hat und genannt werden möchte.
+- **Nichts aus dem Gedächtnis behaupten, was sich ändert.** Crawler-Namen, Google-Features und Plattformverhalten bei jeder Ausführung an der Primärquelle prüfen (Doku von Google, Bing, OpenAI, Anthropic, Perplexity). Was nicht prüfbar ist, als „nicht verifiziert“ kennzeichnen.
+- **Keine Garantien.** Es gibt kein offizielles Ranking in KI-Antworten. Indexierung dauert Tage bis Wochen und ist nicht garantiert.
+- **Eine Quelle der Wahrheit.** Texte nicht kopieren. Statische Seiten, `llms.txt` und Schema werden aus denselben Daten gebaut wie die Website selbst, und ein Test fängt Abweichungen ab.
+- **Bestehendes zuerst lesen.** Viele Seiten haben schon SEO-Arbeit, Redaktionsregeln oder eine Wissensbasis. Erst lesen, dann ergänzen, nichts doppelt bauen, keine Produktlinie unterlaufen.
 
 ## Ablauf
 
+### 0. Ausgangslage messen (vor jeder Maßnahme)
+Erster Durchlauf von `messung.md`: Wird die Marke bei den Kernfragen genannt, welche Wettbewerber und welche Quellen tauchen auf? Wer heute zitiert wird, zeigt die Lücke. Dazu die vorhandenen Berichte ansehen: Search Console (Leistung, Bericht zu generativer KI, falls vorhanden) und Bing Webmaster Tools („AI Performance“).
+
 ### 1. Kontext klären (fragen, nicht raten)
-- Welche URL, welches Repo, welches Framework/Hosting (z. B. Netlify, Vite/React, statisch)?
-- Zielgruppe, Sprache(n), Land. Welche 5–10 Fragen soll die Seite beantworten, wenn jemand Google oder eine KI fragt?
-- Gibt es Search Console / Bing Webmaster Tools? Wenn nein: als Aufgabe für Patrick notieren (Login nötig, kann Claude nicht selbst).
+- Domain, Repo, Framework und Hosting. Wie wird deployt (Git-Anbindung, CLI, Upload)?
+- Zielgruppe, Sprachen, Länder. Welche 10–20 Fragen soll die Seite beantworten, wenn jemand Google oder eine KI fragt?
+- Gibt es Search Console und Bing Webmaster Tools? Gibt es Analytics oder Zugriffsprotokolle?
+- **Sensibles Thema?** Gesundheit, Finanzen, Recht (YMYL): Dann gelten zusätzlich die Leitplanken unten.
 
-### 2. Technischer Check (SEO-Fundament = AEO-Fundament)
-Für die Live-URL und/oder den Code prüfen und Ergebnis als Tabelle (OK / Problem / Fix) ausgeben:
-1. **Rendering:** Steht der Hauptinhalt im initialen HTML (`curl -s URL`)? Bei reinem Client-Side-Rendering (leerer `<div id="root">`) sehen viele KI-Crawler vermutlich keinen Inhalt (siehe `referenz.md`). Fix: Prerendering/SSG der öffentlichen Seiten.
-2. `<html lang>`, eindeutiger `<title>` (≤ ~60 Zeichen), `meta description`, eine `<h1>`, saubere Überschriften-Hierarchie.
-3. Canonical, `hreflang` bei DE/EN, Open Graph/Twitter-Tags.
-4. `robots.txt`: Suchmaschinen- und KI-Such-Crawler nicht versehentlich blockieren; bewusst entscheiden, ob Trainings-Crawler erlaubt sind (Tabelle in `referenz.md`). Sitemap-Verweis.
-5. `sitemap.xml` mit allen indexierbaren URLs und `lastmod`.
-6. Statuscodes, keine Soft-404, HTTPS, Weiterleitungen (z. B. `*.netlify.app` → eigene Domain per 301).
-7. Performance/Core Web Vitals grob (Bildgrößen, Fonts, JS-Menge) und Mobile-Tauglichkeit.
-8. Strukturierte Daten (JSON-LD) vorhanden und valide. Muss zum sichtbaren Inhalt passen.
+Ist die Live-Seite aus der Sitzung nicht erreichbar, das offen sagen und mit Code oder Hosting-Daten arbeiten. Ohne Prüfung keine Aussagen über den Live-Stand.
 
-### 3. AEO-Schicht
-1. **Antwortfähige Inhalte:** Pro Zielfrage eine eigene Sektion oder Seite. Die Überschrift ist die Frage, darunter steht in den ersten 1–2 Sätzen eine direkte Antwort (≈ 40–60 Wörter), danach Details, Listen und Tabellen. Klare Entitäten nennen (Produktname, Hersteller, Ort, Preis, Plattformen).
-2. **Entität festigen:** Gleicher Name, gleiche Beschreibung, gleiche Links überall: Website, App-Store-Einträge, LinkedIn, Visitenkarte (`card/src/content.js`), Verzeichnisse. JSON-LD `Organization`/`Person` mit `sameAs`.
-3. **Schema:** `SoftwareApplication`/`MobileApplication` bzw. `WebApplication`, `Organization`, `WebSite`, `FAQPage`, `HowTo`/`Article` je nach Inhalt (Vorlagen in `referenz.md`).
-4. **`llms.txt`** im Root anlegen (Markdown-Kurzbeschreibung + wichtigste Links). Das ist ein Community-Vorschlag. Ob große Antwortmaschinen die Datei nutzen, ist nicht belegt. Sie kostet wenig, aber den Nutzen nicht überschätzen.
-5. **E-E-A-T / Vertrauen:** Autor/Gründer sichtbar, Impressum, Datenschutz, Quellen für Fachaussagen, Aktualisierungsdatum. Bei Gesundheitsthemen (YMYL) besonders wichtig.
-6. **Erwähnungen außerhalb der eigenen Seite:** Antwortmaschinen stützen sich stark auf Drittquellen. Plan für echte Erwähnungen erstellen: Vergleichsartikel, Reddit/Foren (nur ehrlich, als Gründer erkennbar), Product Hunt, App-Verzeichnisse, Podcasts, Presse. Keine Fake-Accounts, keine gekauften Reviews.
+### 2. Technischer Check
+Für Code und Live-URL prüfen und als Tabelle ausgeben (OK / Problem / Fix):
+1. **Rendering:** Steht der Hauptinhalt im initialen HTML? Bei reinem Client-Side-Rendering sehen Crawler ohne JavaScript nichts (Test in `referenz.md`). Fix: SSG, Prerendering oder statische Seiten für öffentliche Inhalte, mindestens ein Ersatztext im `#root`.
+2. `<html lang>`, eindeutiger `<title>`, `meta description`, eine `<h1>`, saubere Überschriften.
+3. Canonical, `hreflang` bei mehreren Sprachen, Open Graph.
+4. `robots.txt` (Crawler-Tabelle in `referenz.md`) und Sitemap-Verweis.
+5. `sitemap.xml` vollständig, mit `lastmod`. Neue Seiten eintragen.
+6. Statuscodes: keine Soft-404 (SPA-Regel `/* → index.html` liefert 200 für alles), Weiterleitungen von alten Domains per 301.
+7. Service Worker/PWA: Statische Seiten dürfen nicht von der App-Hülle überdeckt werden (Ausnahmen in `navigateFallbackDenylist` und `globIgnores`).
+8. Strukturierte Daten (JSON-LD) vorhanden, gültig und passend zum sichtbaren Inhalt.
 
-### 4. Umsetzen
-- Hast du Repo-Zugriff, änderst du den Code direkt (Meta, JSON-LD, robots, sitemap, llms.txt, Prerendering). Ohne Zugriff lieferst du fertige Dateien/Snippets zum Einfügen.
-- JSON-LD vor dem Commit validieren: `node -e "JSON.parse(...)"`. Patrick soll es danach mit dem Google Rich Results Test und dem Schema.org Validator prüfen.
+### 3. AEO-Schicht: Antworten übernehmbar machen (Bausteine in `muster.md`)
+1. **„Kurz gesagt“** unter jeder Überschrift: direkte Antwort in 40–70 Wörtern. Gut für Menschen und Antwortmaschinen. Für Google laut Leitfaden kein eigener Hebel, also keine Texte nur für KI umschreiben oder zerhacken.
+2. **Statische FAQ-Seite** mit `FAQPage`, gebaut aus der Quelle, die auch die App nutzt.
+3. **JSON-LD:** `WebSite`, `Organization` (mit `sameAs` auf Store- und Profil-Links), `SoftwareApplication`/`WebApplication` für Apps, `Article` mit `citation` (Quellenliste), `abstract` (= Kurz gesagt) und `dateModified`.
+4. **`llms.txt`** aus denselben Daten, optional. Google nutzt sie laut eigener Aussage nicht (schadet und nützt dort nicht). Für andere Dienste und Agenten ist sie ein Community-Vorschlag mit unbelegtem Nutzen. Nur anlegen, wenn sie automatisch aktuell bleibt.
 
-### 5. Messen
-- **SEO:** Search Console und Bing Webmaster Tools (Impressionen, Klicks, indexierte Seiten).
-- **AEO:** Monatlich dieselben 10–20 Zielfragen in ChatGPT, Perplexity, Google (AI Overview), Copilot und Claude stellen. Protokollieren: erwähnt ja/nein, zitierte URL, Wettbewerber, Wortlaut. Referrer-Traffic von `chatgpt.com`, `perplexity.ai` usw. im Analytics prüfen (falls erfasst). Ergebnisse in `venture/07-kennzahlen.md` bzw. im Wochen-Review festhalten.
-- KI-Antworten schwanken stark. Einzelne Stichproben sind keine Trends, deshalb nur Muster über mehrere Durchläufe werten.
+### 3b. GEO-Schicht: Quelle werden, auf und außerhalb der Website (Details in `geo.md`)
+1. **Eigenständigkeit vor Form:** Was hat diese Website, das sonst niemand hat? Eigene Daten (anonym, mit Methode), eigene Prüfungen, Primärquellen. Keine Nacherzählung dessen, was überall steht. Das ist der am besten belegte Hebel (Google-Leitfaden, GEO-Paper).
+2. **Belegen:** Fachaussagen mit Quellen, Zahlen mit Herkunft, wörtliche Zitate nur echt und mit Quelle. Das GEO-Paper fand dadurch in Experimenten deutlich mehr Sichtbarkeit.
+3. **Echte Fragen statt Deko-FAQ:** Fragen aus Search Console, „Ähnliche Fragen“, Foren, Support und Interviews.
+4. **Entität überall gleich:** Inventar aller Profile (Vorlage in `geo.md`), gleicher Name, gleiche Kurzbeschreibung, gleicher Link, `Organization` mit `sameAs`.
+5. **Präsenz dort, wo die Plattformen zitieren:** Store- und Verzeichniseinträge, Vergleichs- und Presseartikel, ehrliche Beteiligung in Foren und auf Reddit, Wikipedia/Wikidata nur bei echter Relevanz. Keine Fake-Accounts, keine gekauften Bewertungen, keine verdeckte Eigenwerbung.
+6. **Bing nicht vergessen:** Webmaster Tools, Sitemap, IndexNow. Copilot nutzt Bing, und ChatGPT-Zitate überschneiden sich laut Anbieterdaten stark mit Bing-Ergebnissen.
+
+### 4. Umsetzen und testen
+- Mit Repo-Zugriff direkt im Code arbeiten, auf einem eigenen Branch. Lint, Tests und Build laufen lassen.
+- Tests ergänzen, die Abweichungen abfangen (Beispiele in `muster.md`).
+- Statische Seiten lokal ansehen (Handybreite, keine Konsolenfehler, kein seitliches Scrollen).
+- **Inhalte mit Gesundheits- oder Rechtsaussagen erst als Entwurf vorlegen** und freigeben lassen, dann einbauen.
+
+### 5. Deployen und prüfen
+- Vor dem Deploy klären, **was mit live geht**. Liegen auf dem Hauptbranch noch andere, unveröffentlichte Änderungen, die Person fragen.
+- **Den Deploy selbst prüfen, nicht nur die Erfolgsmeldung.** Typische Fallen, alle schon vorgekommen:
+  - Ein Neu-Deploy veröffentlicht den alten Stand („All files already uploaded“), weil der falsche Ordner, ein altes ZIP oder ein Dashboard-„Retry“ genutzt wurde.
+  - Nur `dist/` hochladen: Functions und `netlify.toml` (Header, Weiterleitungen) gehen verloren.
+  - Ein frischer `git clone` holt den **Standard-Branch des Repos**. Der ist nicht immer `main`.
+  - Ein anderes Programm auf dem Rechner hat zwischendurch gebaut und deployt.
+- Belastbare Prüfpunkte: Name des ausgelieferten Haupt-Bundles gegen den eigenen Build, Zahl neuer Dateien, Header- und Redirect-Regeln, Functions, Statuscodes der ersten Abrufe.
+- Danach: GitHub und Live-Stand angleichen.
+
+### 6. Bekannt machen und messen
+- Search Console: Sitemap (neu) einreichen, wichtigste neue URLs unter „URL-Prüfung“ → „Indexierung beantragen“.
+- Bing Webmaster Tools: Import aus der Search Console (Copilot nutzt den Bing-Index).
+- Monatliche Messung nach `messung.md`, ergänzt um die offiziellen Berichte (Search Console: generative KI, Bing: AI Performance). Aussagen erst über mehrere Monate.
+
+## Leitplanken für Gesundheits-, Finanz- und Rechtsthemen (YMYL)
+
+- Keine Heil-, Wirkungs- oder Renditeversprechen. In Deutschland u. a. Heilmittelwerbegesetz (HWG), EU-Health-Claims-Verordnung 1924/2006, UWG bei Vergleichen. Die Anwendbarkeit prüft ein Anwalt, nicht der Skill.
+- Fachaussagen nur mit Quelle. Vorhandene Redaktions- und Prüfprozesse einhalten.
+- Kurzantworten fassen nur zusammen, was im Artikel mit Quelle steht. Unsicherheit bleibt drin.
+- Notruf- und Krisenhinweise bleiben oben, auch im Kurztext, weil Antwortmaschinen oft nur ihn zitieren.
+- Gesundheitsdaten sind nach DSGVO Art. 9 besonders geschützt. Eine auffindbare Datenschutzseite ist Pflicht und zugleich ein Vertrauenssignal.
 
 ## Ausgabeformat
-1. Befund-Tabelle (technisch + AEO) mit Priorität (hoch/mittel/niedrig).
-2. Top-5-Maßnahmen mit Aufwand.
-3. Fertige Code-/Text-Snippets oder Commit.
-4. Liste "Braucht Patrick" (Logins, Freigaben, rechtliche Prüfung).
-5. Liste "Nicht verifiziert".
+1. Ausgangsmessung (wer wird heute genannt und zitiert) und Befund-Tabelle (technisch, AEO, GEO) mit Priorität
+2. Top-Maßnahmen mit Aufwand
+3. Umsetzung (Branch, Commits, Tests) oder fertige Snippets
+4. Deploy-Anleitung mit Prüfpunkten
+5. „Braucht die Person“ (Logins, Freigaben, rechtliche Prüfung)
+6. „Nicht verifiziert“

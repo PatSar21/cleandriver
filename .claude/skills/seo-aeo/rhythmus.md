@@ -60,6 +60,26 @@ Die Vorlage passt schon gut zu AEO. Ergänzen:
 - Fachaussagen zur Physiologie mit seriösen Quellen belegen oder von einer Fachperson (Gynäkologin, Ernährungswissenschaft) gegenlesen lassen und das sichtbar machen. Das stärkt auch E-E-A-T.
 - Zyklusdaten sind Gesundheitsdaten (DSGVO Art. 9). Eine klare, auffindbare Datenschutzseite ist Pflicht und zugleich ein Vertrauens- und AEO-Signal.
 
+## GEO-Plan für Rhythmus (Stand 06.11.2026)
+
+Grundlage: `geo.md`. Das Fundament (statische Wissensseiten, FAQ, „Kurz gesagt“, JSON-LD mit Quellen, Search Console, Bing) steht. GEO heißt jetzt: **eigenständig sein und dort präsent sein, wo die KI-Dienste ihre Quellen holen.**
+
+| # | Schritt | Stand | Nächste Maßnahme |
+|---|---|---|---|
+| 1 | Übernehmbar schreiben | erledigt (Kurz gesagt DE/EN/ES, Fragen als Überschriften, FAQPage) | nichts zerhacken oder „für KI“ umschreiben, Google rät davon ab |
+| 2 | Echte Fragen | 20 Messfragen, Themenlandkarte | Fragen aus der Search Console (Leistung → Suchanfragen) und der Ausgangsmessung nachziehen |
+| 3 | **Eigene Daten** | Mythen-Check, „Was wir geändert haben“, Studienbewertung | **Stärkster Hebel:** die anonymen Ergebnisse der **Monats-Experimente** (ja/nein/unklar, ab 30 Abgaben) als statische Seite je Experiment veröffentlichen, mit Methode und dem Hinweis „keine Studie, Teilnahme nicht zufällig, Mehrfachabgaben möglich“. Vorher den Datenschutztext (Abschnitt 4a) prüfen. |
+| 4 | Entität gleich halten | Website, JSON-LD und Visitenkarte zeigen auf rhythmus.app | Inventar ausfüllen (Vorlage `geo.md`): App Store „Rhythmus – Zyklus & Training“, Google Play, AlternativeTo, Presseseite, LinkedIn. Eine Kurzbeschreibung festlegen und überall gleich verwenden. |
+| 5 | Zitate verfolgen | Messplan `seo/aeo-messung.md`, Erinnerung 01.12. | dazu Search Console (Bericht zu generativer KI, falls freigeschaltet) und Bing „AI Performance“ |
+| 6 | Ausgangsmessung | geplant 01.12.2026 | Wettbewerber und zitierte Fremdquellen mitschreiben, daraus die Off-Site-Liste ableiten |
+
+**Off-Site, ehrlich und offen gekennzeichnet:**
+- AlternativeTo: Ein Eintrag liegt als Entwurf auf Patricks Mac (`reichweite/AlternativeTo-Eintrag.txt`, nicht im Repo). Mit der festgelegten Kurzbeschreibung abschicken.
+- Presse: Anschreiben liegen in `reichweite/`. Aufhänger mit Neuigkeitswert: Datenschutz ohne Konto, Studienbewertung, später Ergebnisse der Monats-Experimente.
+- Reddit und Foren: nur dort, wo Patrick ohnehin hilfreich antwortet, mit offengelegter Rolle als Entwickler. Keine Linkstreuung, Subreddit-Regeln lesen.
+- Wikipedia/Wikidata: derzeit **nicht**. Ohne unabhängige Berichterstattung fehlt die Relevanz, und Selbsteinträge gelten als Interessenkonflikt.
+- Fachliche Durchsicht: Jede gewonnene Fachperson (mit Zustimmung namentlich genannt) stärkt das Vertrauen von Menschen und KI-Diensten.
+
 ## AEO-Messprotokoll (monatlich)
 Die 20 festen Fragen, Messregeln und Kennzahlen stehen im Rhythmus-Repo unter `seo/aeo-messung.md` (seit 04.11.2026). Die Tabelle unten ist nur die Kurzform.
 
