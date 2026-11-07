@@ -39,7 +39,7 @@ function renderStatic() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
   document.getElementById("photo-credit").textContent =
     (lang === "de" ? "Foto: " : "Photo: ") + PROFILE.photoCredit;
-  document.title = `Patrick Bedri Sarpen — ${t("hero.role")}`;
+  document.title = `Patrick Bedri Sarpen | ${t("hero.role")}`;
 }
 
 function renderDraft() {
@@ -102,15 +102,17 @@ function renderCareer() {
 
   const buildItem = (c) => {
     const end = c.toUnknown ? t("career.unknownEnd") : c.to || (c.from ? t("career.present") : "");
-    const period = c.from || c.to
-      ? `${esc(c.from || "")}${c.from ? " — " : ""}${esc(end)}`
+    const period = c.period
+      ? esc(c.period[lang])
+      : c.from || c.to
+      ? `${esc(c.from || "")}${c.from ? (lang === "de" ? " bis " : " to ") : ""}${esc(end)}`
       : (lang === "de" ? "Zeitraum offen" : "Dates pending");
     const item = el("div",
       "tl-item" + (c.kind === "education" ? " is-edu" : "") + (c.placeholder ? " is-placeholder" : ""));
     item.innerHTML = `
       <div class="tl-period">${period}</div>
       <h3 class="tl-role">${esc(c.role[lang])}${DRAFT_MODE && c.confirm ? `<span class="todo">${lang === "de" ? "prüfen" : "confirm"}</span>` : ""}</h3>
-      <div class="tl-company">${esc(c.company)}</div>
+      <div class="tl-company">${esc(typeof c.company === "string" ? c.company : c.company[lang])}</div>
       <p class="tl-body">${esc(c.body[lang])}</p>
     `;
     return item;
@@ -167,7 +169,7 @@ function renderContact() {
 
   row(ICONS.mail, PROFILE.email, PROFILE.email ? `mailto:${PROFILE.email}` : null);
   row(ICONS.phone, PROFILE.phone, PROFILE.phone ? `tel:${PROFILE.phone.replace(/\s/g, "")}` : null);
-  row(ICONS.link, "linkedin.com/in/patrick-bedri-sarpen", PROFILE.linkedin);
+  row(ICONS.link, PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), PROFILE.linkedin);
 
   const emailBtn = document.getElementById("email-btn");
   emailBtn.href = PROFILE.email ? `mailto:${PROFILE.email}` : "#contact";
