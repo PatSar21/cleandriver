@@ -39,7 +39,7 @@ function renderStatic() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
   document.getElementById("photo-credit").textContent =
     (lang === "de" ? "Foto: " : "Photo: ") + PROFILE.photoCredit;
-  document.title = `Patrick Sarpen | ${t("hero.role")}`;
+  document.title = `Patrick Bedri Sarpen | ${t("hero.role")}`;
 }
 
 function renderDraft() {
@@ -169,7 +169,7 @@ function renderContact() {
 
   row(ICONS.mail, PROFILE.email, PROFILE.email ? `mailto:${PROFILE.email}` : null);
   row(ICONS.phone, PROFILE.phone, PROFILE.phone ? `tel:${PROFILE.phone.replace(/\s/g, "")}` : null);
-  row(ICONS.link, "linkedin.com/in/patrick-sarpen", PROFILE.linkedin);
+  row(ICONS.link, PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), PROFILE.linkedin);
 
   const emailBtn = document.getElementById("email-btn");
   emailBtn.href = PROFILE.email ? `mailto:${PROFILE.email}` : "#contact";

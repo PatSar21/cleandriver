@@ -2,16 +2,16 @@
 // Entries marked confirm:true render a small "please confirm" marker in draft mode.
 
 export const PROFILE = {
-  name: "Patrick Sarpen",
+  name: "Patrick Bedri Sarpen",
   initials: "PS",
   photo: "assets/portrait.jpg",
   photoWebp: "assets/portrait.webp",
   photoCredit: "Marco Papajewski",
   location: "Berlin, Deutschland",
   locationEn: "Berlin, Germany",
-  email: "patrick.sarpen21@gmail.com",
+  email: "p.sarpen@icloud.com",
   phone: "",          // deliberately not published
-  linkedin: "https://www.linkedin.com/in/patrick-sarpen-4449591a2/",
+  linkedin: "https://www.linkedin.com/in/patrick-bedri-sarpen-4449591a2/",
   website: ""
 };
 
