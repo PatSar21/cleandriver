@@ -20,9 +20,9 @@ export const CONTENT = {
     nav: { services: "Leistungen", work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
     hero: {
       eyebrow: "Digitale Visitenkarte",
-      role: "Sales Manager & Gründer",
+      role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
-        "Seit zwanzig Jahren im Vertrieb. Nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
+        "Zwanzig Jahre Vertrieb. Jetzt baue ich mein eigenes Unternehmen.",
       services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
@@ -36,8 +36,8 @@ export const CONTENT = {
       label: "Über mich",
       title: "Verkaufen und bauen.",
       body: [
-        "Seit 2005 bin ich im Vertrieb. Angefangen hat es am Verkaufsstand im Familienbetrieb, dann kamen Kaltakquise, die Leitung eines Teams mit zwölf Leuten und später das Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich sitze zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
-        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei sind bisher entstanden.",
+        "Seit 2005 bin ich im Vertrieb. Angefangen hat es am Verkaufsstand im Familienbetrieb, dann kamen Kaltakquise, die Leitung eines Teams mit zwölf Leuten und später das Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
+        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen.",
         "Parallel bilde ich mich eigenverantwortlich weiter. Seit Mai 2026 arbeite ich mit einem Executive Coach, dazu kommen Fortbildungen zu KI und KI-Projekte, die ich umsetze.",
         "Und mit den Händen: Ich absolviere Grundkurselemente zum Tischler. Zwei Kurse habe ich gemacht, zwei weitere folgen. Eigene Projekte bisher: ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
@@ -110,9 +110,9 @@ export const CONTENT = {
     nav: { services: "Services", work: "Projects", career: "Career", contact: "Contact", write: "Write" },
     hero: {
       eyebrow: "Digital business card",
-      role: "Sales Manager & Founder",
+      role: "Founder & Full-Cycle Sales Expert",
       tagline:
-        "Twenty years in sales. On the side, I build the products I kept wishing existed.",
+        "Twenty years in sales. Now I'm building my own company.",
       services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
@@ -126,8 +126,8 @@ export const CONTENT = {
       label: "About",
       title: "Selling and building.",
       body: [
-        "I've been in sales since 2005. It started at the family market stall, then came cold calling, leading a team of twelve and later enterprise deals. First contact, pilot, contract, close: I sit between the business side, the decision makers and procurement, and translate for all three.",
-        "In between, I ran my own company for four and a half years: MOODBOWL, from the first idea to a working business. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two exist so far.",
+        "I've been in sales since 2005. It started at the family market stall, then came cold calling, leading a team of twelve and later enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, and translated for all three.",
+        "In between, I ran my own company for four and a half years: MOODBOWL, from the first idea to a working business. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two of them are live. Now I'm focusing fully on turning this into a company of my own.",
         "I also keep learning on my own initiative. Since May 2026 I've been working with an executive coach, and I take AI courses and build AI projects.",
         "And with my hands: I'm taking foundation course modules in carpentry (Grundkurselemente zum Tischler). Two courses are done, two more are coming. My own projects so far: a stool, sanding a parquet floor and a suspended loft floor, plus lots of smaller woodworking jobs."
       ]
