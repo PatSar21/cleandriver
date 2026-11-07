@@ -206,7 +206,7 @@ export const CAREER = [
     kind: "education"
   },
   {
-    from: "06/2026", to: null, company: "hey circle — Reusable Packaging",
+    from: "06/2026", to: "09/2026", company: "hey circle — Reusable Packaging",
     role: { de: "Senior Full Cycle Sales Manager", en: "Senior Full Cycle Sales Manager" },
     body: {
       de: "Mehrwegverpackungen statt Karton: der komplette Vertriebszyklus von der ersten Ansprache bis zum Abschluss.",
