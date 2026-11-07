@@ -102,7 +102,9 @@ function renderCareer() {
 
   const buildItem = (c) => {
     const end = c.toUnknown ? t("career.unknownEnd") : c.to || (c.from ? t("career.present") : "");
-    const period = c.from || c.to
+    const period = c.period
+      ? esc(c.period[lang])
+      : c.from || c.to
       ? `${esc(c.from || "")}${c.from ? " — " : ""}${esc(end)}`
       : (lang === "de" ? "Zeitraum offen" : "Dates pending");
     const item = el("div",
@@ -110,7 +112,7 @@ function renderCareer() {
     item.innerHTML = `
       <div class="tl-period">${period}</div>
       <h3 class="tl-role">${esc(c.role[lang])}${DRAFT_MODE && c.confirm ? `<span class="todo">${lang === "de" ? "prüfen" : "confirm"}</span>` : ""}</h3>
-      <div class="tl-company">${esc(c.company)}</div>
+      <div class="tl-company">${esc(typeof c.company === "string" ? c.company : c.company[lang])}</div>
       <p class="tl-body">${esc(c.body[lang])}</p>
     `;
     return item;
