@@ -282,6 +282,16 @@ export const CAREER = [
     body: {
       de: "Vermittlung von IT-Fachkräften, Headhunting, Key Accounting und Netzwerkaufbau.",
       en: "Placing IT specialists, headhunting, key accounting and network building."
+    },
+    wins: {
+      de: [
+        "Mit einem kleinen Team viele Projekte und Kunden gewonnen",
+        "Umsatz deutlich gesteigert"
+      ],
+      en: [
+        "Won many projects and clients with a small team",
+        "Grew revenue strongly"
+      ]
     }
   },
   {
@@ -290,6 +300,16 @@ export const CAREER = [
     body: {
       de: "Eigenes Unternehmen von der Idee bis zum laufenden Betrieb: Einkauf und Rezepturen, Kundengewinnung, Events, Buchhaltung, Website und Social Media.",
       en: "My own company from idea to running operation: purchasing and recipes, winning customers, events, bookkeeping, website and social media."
+    },
+    wins: {
+      de: [
+        "Caterings für Festivals, Unternehmen und Filmproduktionen",
+        "Eigenes Gewerbe erfolgreich aufgebaut und geführt"
+      ],
+      en: [
+        "Catering for festivals, businesses and film productions",
+        "Built and ran my own business successfully"
+      ]
     }
   },
   {
@@ -304,6 +324,18 @@ export const CAREER = [
     body: {
       de: "Vertriebsinnendienst und Neukundenberatung, dazu Personalplanung, Messen, Systemadministration und Marketing.",
       en: "Inside sales and new-customer advice, plus staff planning, trade fairs, systems administration and marketing."
+    },
+    wins: {
+      de: [
+        "Projektauftrag im Vertriebsinnendienst: Vertriebsfunnel komplett neu strukturiert",
+        "Ergebnis: über 10.000 € Einsparung pro Monat",
+        "Umsatzziele und Zielerreichung danach schrittweise gesteigert"
+      ],
+      en: [
+        "Project assignment in inside sales: rebuilt the sales funnel from scratch",
+        "Result: savings of more than €10,000 per month",
+        "Revenue targets and target achievement raised step by step afterwards"
+      ]
     },
     early: true
   },
@@ -322,6 +354,20 @@ export const CAREER = [
     body: {
       de: "Start in der Kaltakquise, dann Führung eines Teams von zwölf Mitarbeitenden: Zielsetzung, Trainings, Messen und Leadgenerierung.",
       en: "Started in cold outreach, then led a team of twelve: goal setting, training, trade fairs and lead generation."
+    },
+    wins: {
+      de: [
+        "Persönliche Ziele und Top-Verkäufer-Ziele erfüllt",
+        "Früh ein eigenes Team übernommen",
+        "Viele Incentives gewonnen: Reisen nach Großbritannien und Dublin, Geld- und Sachpreise",
+        "In gut drei Jahren nur vier Monatsziele verfehlt: ein individuelles und drei Teamziele"
+      ],
+      en: [
+        "Met personal and top-seller targets",
+        "Took over my own team early on",
+        "Won many incentives: trips to the UK and Dublin, cash and prizes",
+        "Missed only four monthly targets in just over three years: one individual and three team targets"
+      ]
     },
     early: true
   },
