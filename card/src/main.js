@@ -114,6 +114,7 @@ function renderCareer() {
       <h3 class="tl-role">${esc(c.role[lang])}${DRAFT_MODE && c.confirm ? `<span class="todo">${lang === "de" ? "prüfen" : "confirm"}</span>` : ""}</h3>
       <div class="tl-company">${esc(typeof c.company === "string" ? c.company : c.company[lang])}</div>
       <p class="tl-body">${esc(c.body[lang])}</p>
+      ${c.wins ? `<ul class="tl-wins">${c.wins[lang].map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
     `;
     return item;
   };

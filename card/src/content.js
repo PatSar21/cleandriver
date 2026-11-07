@@ -234,6 +234,10 @@ export const CAREER = [
     body: {
       de: "Mehrwegverpackungen statt Karton: der komplette Vertriebszyklus von der ersten Ansprache bis zum Abschluss.",
       en: "Reusable packaging instead of cardboard: the full sales cycle from first contact to close."
+    },
+    wins: {
+      de: ["Monatsziel in den ersten beiden Monaten jeweils übertroffen", "Zwei große Neukunden gewonnen"],
+      en: ["Beat the monthly target in each of the first two months", "Won two major new clients"]
     }
   },
   {
@@ -242,6 +246,10 @@ export const CAREER = [
     body: {
       de: "Digitale Barrierefreiheit für große Organisationen: Enterprise-Kunden von der ersten Ansprache bis zum Rollout.",
       en: "Digital accessibility for large organisations: enterprise accounts from first outreach through to rollout."
+    },
+    wins: {
+      de: ["Teil des ersten Enterprise-Teams im Unternehmen"],
+      en: ["Part of the company's first enterprise team"]
     }
   },
   {
@@ -250,6 +258,22 @@ export const CAREER = [
     body: {
       de: "Neukundengeschäft von der Ansprache bis zum Abschluss, Messen, Vertriebstrainings, Projektsteuerung, QBRs und Forecasting.",
       en: "New business from first contact to close, trade fairs, sales training, project management, QBRs and forecasting."
+    },
+    wins: {
+      de: [
+        "Größter Deal: über 250.000 € Umsatz, von einem Wettbewerber übernommen und gegen fünf Anbieter gewonnen. Preis gehalten, und statt eines Tests mit ein, zwei Talents kamen alle Talents.",
+        "Mit diesem Deal das individuelle Quartalsziel von 300.000 € um über 300 % übertroffen",
+        "In einem früheren Quartal 112 % Zielerreichung",
+        "Nach dem Start im SMB-Segment ins Mid-Market- und Enterprise-Segment gewechselt",
+        "Dealgrößen von 7.000 € bis über 250.000 €, Vertriebszyklus im Schnitt rund 60 Tage"
+      ],
+      en: [
+        "Biggest deal: over €250,000 in revenue, moved over from a competitor and won against five providers. Held the price, and instead of a test with one or two talents the client moved all of them.",
+        "With that deal, beat the individual quarterly target of €300,000 by more than 300%",
+        "112% of target in an earlier quarter",
+        "Started in the SMB segment, then moved up to mid-market and enterprise",
+        "Deal sizes from €7,000 to over €250,000, average sales cycle around 60 days"
+      ]
     }
   },
   {
@@ -258,6 +282,16 @@ export const CAREER = [
     body: {
       de: "Vermittlung von IT-Fachkräften, Headhunting, Key Accounting und Netzwerkaufbau.",
       en: "Placing IT specialists, headhunting, key accounting and network building."
+    },
+    wins: {
+      de: [
+        "Mit einem kleinen Team viele Projekte und Kunden gewonnen",
+        "Umsatz deutlich gesteigert"
+      ],
+      en: [
+        "Won many projects and clients with a small team",
+        "Grew revenue strongly"
+      ]
     }
   },
   {
@@ -266,6 +300,16 @@ export const CAREER = [
     body: {
       de: "Eigenes Unternehmen von der Idee bis zum laufenden Betrieb: Einkauf und Rezepturen, Kundengewinnung, Events, Buchhaltung, Website und Social Media.",
       en: "My own company from idea to running operation: purchasing and recipes, winning customers, events, bookkeeping, website and social media."
+    },
+    wins: {
+      de: [
+        "Caterings für Festivals, Unternehmen und Filmproduktionen",
+        "Eigenes Gewerbe erfolgreich aufgebaut und geführt"
+      ],
+      en: [
+        "Catering for festivals, businesses and film productions",
+        "Built and ran my own business successfully"
+      ]
     }
   },
   {
@@ -280,6 +324,18 @@ export const CAREER = [
     body: {
       de: "Vertriebsinnendienst und Neukundenberatung, dazu Personalplanung, Messen, Systemadministration und Marketing.",
       en: "Inside sales and new-customer advice, plus staff planning, trade fairs, systems administration and marketing."
+    },
+    wins: {
+      de: [
+        "Projektauftrag im Vertriebsinnendienst: Vertriebsfunnel komplett neu strukturiert",
+        "Ergebnis: über 10.000 € Einsparung pro Monat",
+        "Umsatzziele und Zielerreichung danach schrittweise gesteigert"
+      ],
+      en: [
+        "Project assignment in inside sales: rebuilt the sales funnel from scratch",
+        "Result: savings of more than €10,000 per month",
+        "Revenue targets and target achievement raised step by step afterwards"
+      ]
     },
     early: true
   },
@@ -298,6 +354,22 @@ export const CAREER = [
     body: {
       de: "Start in der Kaltakquise, dann Führung eines Teams von zwölf Mitarbeitenden: Zielsetzung, Trainings, Messen und Leadgenerierung.",
       en: "Started in cold outreach, then led a team of twelve: goal setting, training, trade fairs and lead generation."
+    },
+    wins: {
+      de: [
+        "Persönliche Ziele erfüllt",
+        "Mehrfach als Top-Verkäufer des Monats ausgezeichnet",
+        "Früh ein eigenes Team übernommen",
+        "Viele Incentives gewonnen: Reisen nach Großbritannien und Dubai, Geld- und Sachpreise",
+        "In gut drei Jahren nur vier Monatsziele verfehlt: ein individuelles und drei Teamziele"
+      ],
+      en: [
+        "Met personal targets",
+        "Named top seller of the month several times",
+        "Took over my own team early on",
+        "Won many incentives: trips to the UK and Dubai, cash and prizes",
+        "Missed only four monthly targets in just over three years: one individual and three team targets"
+      ]
     },
     early: true
   },
