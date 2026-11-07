@@ -22,7 +22,7 @@ export const CONTENT = {
       eyebrow: "Digitale Visitenkarte",
       role: "Sales Manager & Gründer",
       tagline:
-        "Seit zwanzig Jahren im Vertrieb — und nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
+        "Seit zwanzig Jahren im Vertrieb. Nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
       stats: [
@@ -33,12 +33,12 @@ export const CONTENT = {
     },
     about: {
       label: "Über mich",
-      title: "Verkaufen und bauen — seit zwanzig Jahren.",
+      title: "Verkaufen und bauen.",
       body: [
-        "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: ich sitze dabei zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
-        "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich weiter eigene Produkte — nicht als Hobby, sondern weil ich in Gesprächen ständig Probleme höre, für die es noch nichts Gutes gibt. Zwei davon sind bisher entstanden.",
-        "Parallel bilde ich mich eigenverantwortlich weiter: seit Mai 2026 im Coaching mit einem Executive Coach, dazu mit Fortbildungen zu KI und mit der Umsetzung von KI-Projekten.",
-        "Und mit den Händen: Außerdem absolviere ich Grundkurselemente zum Tischler: zwei Kurse habe ich bisher gemacht, zwei weitere folgen. Erste eigene Projekte stehen schon — ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
+        "Seit 2005 bin ich im Vertrieb. Angefangen hat es am Verkaufsstand im Familienbetrieb, dann kamen Kaltakquise, die Leitung eines Teams mit zwölf Leuten und später das Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich sitze zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
+        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei sind bisher entstanden.",
+        "Parallel bilde ich mich eigenverantwortlich weiter. Seit Mai 2026 arbeite ich mit einem Executive Coach, dazu kommen Fortbildungen zu KI und KI-Projekte, die ich umsetze.",
+        "Und mit den Händen: Ich absolviere Grundkurselemente zum Tischler. Zwei Kurse habe ich gemacht, zwei weitere folgen. Eigene Projekte bisher: ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
     },
     career: {
@@ -68,13 +68,13 @@ export const CONTENT = {
     exchange: {
       label: "Kontakt aufnehmen",
       title: "Hinterlassen Sie mir Ihre Daten.",
-      intro: "Kurz anmelden, dann schreiben. Was Sie schreiben, sehen nur Sie und ich — niemand sonst.",
+      intro: "Kurz anmelden, dann schreiben. Was Sie schreiben, sehen nur Sie und ich.",
       emailLabel: "Ihre E-Mail-Adresse",
       emailPlaceholder: "name@firma.de",
       sendLink: "Anmeldelink schicken",
       sendingLink: "Wird geschickt …",
       linkSent: "Link ist unterwegs.",
-      linkSentBody: "Öffnen Sie die E-Mail an {email} und klicken Sie auf den Link — am besten auf diesem Gerät. Falls nichts ankommt, schauen Sie kurz im Spam-Ordner.",
+      linkSentBody: "Öffnen Sie die E-Mail an {email} und klicken Sie auf den Link, am besten auf diesem Gerät. Falls nichts ankommt, schauen Sie kurz im Spam-Ordner.",
       linkAgain: "Andere Adresse verwenden",
       errorEmail: "Bitte eine gültige E-Mail-Adresse eingeben.",
       errorLink: "Der Link konnte nicht verschickt werden. Bitte in einer Minute noch einmal versuchen.",
@@ -88,7 +88,7 @@ export const CONTENT = {
       messagePlaceholder: "Worum geht es?",
       send: "Nachricht senden",
       sending: "Wird gesendet …",
-      sent: "Danke — Ihre Nachricht ist bei mir angekommen.",
+      sent: "Danke, Ihre Nachricht ist bei mir angekommen.",
       yourMessages: "Ihre Nachrichten",
       noMessages: "Noch keine Nachricht von Ihnen.",
       inbox: "Posteingang",
@@ -111,7 +111,7 @@ export const CONTENT = {
       eyebrow: "Digital business card",
       role: "Sales Manager & Founder",
       tagline:
-        "Twenty years in sales — and on the side I build the products I kept wishing existed.",
+        "Twenty years in sales. On the side, I build the products I kept wishing existed.",
       saveContact: "Save contact",
       writeEmail: "Write an email",
       stats: [
@@ -122,12 +122,12 @@ export const CONTENT = {
     },
     about: {
       label: "About",
-      title: "Selling and building — for twenty years.",
+      title: "Selling and building.",
       body: [
-        "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals. First contact, pilot, contract, close: I sit between the business side, the decision makers and procurement, and translate between all three.",
-        "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. I have kept building my own products since — not as a hobby, but because I keep hearing problems in those conversations that nothing good solves yet. Two of them exist so far.",
-        "Alongside that, I keep developing on my own initiative: coaching with an executive coach since May 2026, plus AI training courses and hands-on AI projects.",
-        "And with my hands: I am also taking foundation course modules in carpentry (Grundkurselemente zum Tischler): two courses done so far, two more to follow. The first projects of my own are done — a stool, a parquet floor sanding and a suspended loft floor, plus many smaller woodworking jobs along the way."
+        "I've been in sales since 2005. It started at the family market stall, then came cold calling, leading a team of twelve and later enterprise deals. First contact, pilot, contract, close: I sit between the business side, the decision makers and procurement, and translate for all three.",
+        "In between, I ran my own company for four and a half years: MOODBOWL, from the first idea to a working business. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two exist so far.",
+        "I also keep learning on my own initiative. Since May 2026 I've been working with an executive coach, and I take AI courses and build AI projects.",
+        "And with my hands: I'm taking foundation course modules in carpentry (Grundkurselemente zum Tischler). Two courses are done, two more are coming. My own projects so far: a stool, sanding a parquet floor and a suspended loft floor, plus lots of smaller woodworking jobs."
       ]
     },
     career: {
@@ -157,13 +157,13 @@ export const CONTENT = {
     exchange: {
       label: "Get in touch",
       title: "Leave me your details.",
-      intro: "Sign in briefly, then write. What you write is visible to you and me only — nobody else.",
+      intro: "Sign in briefly, then write. Only you and I can see what you write.",
       emailLabel: "Your email address",
       emailPlaceholder: "name@company.com",
       sendLink: "Send me a sign-in link",
       sendingLink: "Sending …",
       linkSent: "The link is on its way.",
-      linkSentBody: "Open the email sent to {email} and click the link — ideally on this device. If nothing arrives, check your spam folder.",
+      linkSentBody: "Open the email sent to {email} and click the link, ideally on this device. If nothing arrives, check your spam folder.",
       linkAgain: "Use a different address",
       errorEmail: "Please enter a valid email address.",
       errorLink: "The link could not be sent. Please try again in a minute.",
@@ -177,7 +177,7 @@ export const CONTENT = {
       messagePlaceholder: "What is this about?",
       send: "Send message",
       sending: "Sending …",
-      sent: "Thank you — your message reached me.",
+      sent: "Thanks, your message reached me.",
       yourMessages: "Your messages",
       noMessages: "No message from you yet.",
       inbox: "Inbox",
@@ -227,7 +227,7 @@ export const CAREER = [
     kind: "education"
   },
   {
-    from: "06/2026", to: "09/2026", company: "hey circle — Reusable Packaging",
+    from: "06/2026", to: "09/2026", company: "hey circle (Reusable Packaging)",
     role: { de: "Senior Full Cycle Sales Manager", en: "Senior Full Cycle Sales Manager" },
     body: {
       de: "Mehrwegverpackungen statt Karton: der komplette Vertriebszyklus von der ersten Ansprache bis zum Abschluss.",
@@ -315,8 +315,8 @@ export const CAREER = [
     from: "12/2006", to: "12/2009", company: "Tecis Finanzdienstleistungen AG",
     role: { de: "Investmentberater und Versicherungsfachmann", en: "Investment consultant and insurance specialist" },
     body: {
-      de: "Beratung von Privatkunden — parallel zur Ausbildung.",
-      en: "Advising private clients — alongside vocational training."
+      de: "Beratung von Privatkunden, parallel zur Ausbildung.",
+      en: "Advising private clients alongside vocational training."
     },
     early: true
   },
@@ -344,8 +344,8 @@ export const PROJECTS = [
     url: "https://cleandriver.eu",
     tags: ["Mobility", "Marktplatz", "Recht"],
     body: {
-      de: "Ein Fahrer kommt zu Ihnen und fährt Sie in Ihrem eigenen Auto — buchbar wie ein Taxi, aber ohne Ihr Auto stehen zu lassen. Buchungsstrecke, Fahrer-Vermittlung und die rechtliche Konstruktion dahinter.",
-      en: "A driver comes to you and drives you in your own car — bookable like a taxi, without leaving your car behind. Booking flow, driver matching, and the legal construction behind it."
+      de: "Ein Fahrer kommt zu Ihnen und fährt Sie in Ihrem eigenen Auto. Sie buchen ihn wie ein Taxi und müssen Ihr Auto nicht stehen lassen. Dahinter stecken Buchungsstrecke, Fahrer-Vermittlung und die rechtliche Konstruktion.",
+      en: "A driver comes to you and drives you in your own car. You book it like a taxi and don't have to leave your car behind. Behind it: the booking flow, driver matching and the legal setup."
     },
     confirm: true
   },
@@ -356,8 +356,8 @@ export const PROJECTS = [
     tags: ["App", "Gesundheit", "Zyklus"],
     tagline: { de: "Dein Zyklus. Dein Rhythmus.", en: "Your cycle. Your rhythm." },
     body: {
-      de: "Eine App für die Frau. Kalender, Ernährung, Sport und Zyklus — alles an einem Ort, abgestimmt auf deinen Körper.",
-      en: "An app for women. Calendar, nutrition, training and cycle — all in one place, tuned to your body."
+      de: "Eine App für Frauen: Kalender, Ernährung, Sport und Zyklus an einem Ort, abgestimmt auf deinen Körper.",
+      en: "An app for women: calendar, nutrition, training and cycle in one place, tuned to your body."
     }
   }
 ];

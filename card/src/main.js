@@ -39,7 +39,7 @@ function renderStatic() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
   document.getElementById("photo-credit").textContent =
     (lang === "de" ? "Foto: " : "Photo: ") + PROFILE.photoCredit;
-  document.title = `Patrick Sarpen — ${t("hero.role")}`;
+  document.title = `Patrick Sarpen | ${t("hero.role")}`;
 }
 
 function renderDraft() {
@@ -105,7 +105,7 @@ function renderCareer() {
     const period = c.period
       ? esc(c.period[lang])
       : c.from || c.to
-      ? `${esc(c.from || "")}${c.from ? " — " : ""}${esc(end)}`
+      ? `${esc(c.from || "")}${c.from ? (lang === "de" ? " bis " : " to ") : ""}${esc(end)}`
       : (lang === "de" ? "Zeitraum offen" : "Dates pending");
     const item = el("div",
       "tl-item" + (c.kind === "education" ? " is-edu" : "") + (c.placeholder ? " is-placeholder" : ""));
