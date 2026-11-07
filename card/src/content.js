@@ -357,15 +357,17 @@ export const CAREER = [
     },
     wins: {
       de: [
-        "Persönliche Ziele und Top-Verkäufer-Ziele erfüllt",
+        "Persönliche Ziele erfüllt",
+        "Mehrfach als Top-Verkäufer des Monats ausgezeichnet",
         "Früh ein eigenes Team übernommen",
-        "Viele Incentives gewonnen: Reisen nach Großbritannien und Dublin, Geld- und Sachpreise",
+        "Viele Incentives gewonnen: Reisen nach Großbritannien und Dubai, Geld- und Sachpreise",
         "In gut drei Jahren nur vier Monatsziele verfehlt: ein individuelles und drei Teamziele"
       ],
       en: [
-        "Met personal and top-seller targets",
+        "Met personal targets",
+        "Named top seller of the month several times",
         "Took over my own team early on",
-        "Won many incentives: trips to the UK and Dublin, cash and prizes",
+        "Won many incentives: trips to the UK and Dubai, cash and prizes",
         "Missed only four monthly targets in just over three years: one individual and three team targets"
       ]
     },
