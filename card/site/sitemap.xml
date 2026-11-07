@@ -4,4 +4,8 @@
     <loc>https://patrick-sarpen.netlify.app/</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://patrick-sarpen.netlify.app/leistungen/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

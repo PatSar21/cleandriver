@@ -17,12 +17,13 @@ export const PROFILE = {
 
 export const CONTENT = {
   de: {
-    nav: { work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
+    nav: { services: "Leistungen", work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
     hero: {
       eyebrow: "Digitale Visitenkarte",
       role: "Sales Manager & Gründer",
       tagline:
         "Seit zwanzig Jahren im Vertrieb. Nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
+      services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
       stats: [
@@ -99,19 +100,20 @@ export const CONTENT = {
       errorSend: "Das hat nicht geklappt. Bitte noch einmal versuchen.",
       required: "Bitte Name und Nachricht ausfüllen."
     },
-    footer: { rights: "Alle Rechte vorbehalten.", imprint: "Impressum" },
+    footer: { rights: "Alle Rechte vorbehalten.", imprint: "Impressum", privacy: "Datenschutz" },
     draft: {
       title: "Entwurf",
       body: "Werdegang und Projekttexte sind Platzhalter, bis Patrick sie bestätigt hat."
     }
   },
   en: {
-    nav: { work: "Projects", career: "Career", contact: "Contact", write: "Write" },
+    nav: { services: "Services", work: "Projects", career: "Career", contact: "Contact", write: "Write" },
     hero: {
       eyebrow: "Digital business card",
       role: "Sales Manager & Founder",
       tagline:
         "Twenty years in sales. On the side, I build the products I kept wishing existed.",
+      services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
       stats: [
@@ -188,7 +190,7 @@ export const CONTENT = {
       errorSend: "That did not work. Please try again.",
       required: "Please fill in your name and a message."
     },
-    footer: { rights: "All rights reserved.", imprint: "Imprint" },
+    footer: { rights: "All rights reserved.", imprint: "Imprint", privacy: "Privacy" },
     draft: {
       title: "Draft",
       body: "Career and project copy are placeholders until Patrick confirms them."
@@ -352,12 +354,12 @@ export const PROJECTS = [
   {
     name: "Rhythmus",
     status: "live",
-    url: "https://a-rhythmus.netlify.app",
+    url: "https://rhythmus.app",
     tags: ["App", "Gesundheit", "Zyklus"],
     tagline: { de: "Dein Zyklus. Dein Rhythmus.", en: "Your cycle. Your rhythm." },
     body: {
-      de: "Eine App für Frauen: Kalender, Ernährung, Sport und Zyklus an einem Ort, abgestimmt auf deinen Körper.",
-      en: "An app for women: calendar, nutrition, training and cycle in one place, tuned to your body."
+      de: "Kostenlose Zyklus-App mit Periodenkalender, Ernährungs- und Trainingsplan. Zu jeder Zyklusphase steht, was die Forschung weiß, mit Quelle. Ohne Konto und ohne Werbung, die Einträge bleiben auf dem eigenen Gerät.",
+      en: "A free cycle app with a period calendar, nutrition plan and training plan. For each cycle phase it shows what research knows, with sources. No account and no ads; your entries stay on your device."
     }
   }
 ];
