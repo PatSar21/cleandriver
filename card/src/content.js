@@ -20,7 +20,7 @@ export const CONTENT = {
     nav: { work: "Projekte", career: "Werdegang", contact: "Kontakt", write: "Schreiben" },
     hero: {
       eyebrow: "Digitale Visitenkarte",
-      role: "Senior Full Cycle Sales Manager & Gründer",
+      role: "Sales Manager & Gründer",
       tagline:
         "Seit zwanzig Jahren im Vertrieb — und nebenbei baue ich die Produkte, die mir selbst gefehlt haben.",
       saveContact: "Kontakt speichern",
@@ -35,7 +35,7 @@ export const CONTENT = {
       label: "Über mich",
       title: "Verkaufen und bauen — seit zwanzig Jahren.",
       body: [
-        "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis heute ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: ich sitze jeden Tag zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
+        "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: ich sitze dabei zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
         "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich weiter eigene Produkte — nicht als Hobby, sondern weil ich in Gesprächen ständig Probleme höre, für die es noch nichts Gutes gibt. Zwei davon sind bisher entstanden.",
         "Und mit den Händen: Parallel zum Beruf absolviere ich Grundkurselemente zum Tischler: zwei Kurse habe ich bisher gemacht, zwei weitere folgen. Erste eigene Projekte stehen schon — ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
@@ -108,7 +108,7 @@ export const CONTENT = {
     nav: { work: "Projects", career: "Career", contact: "Contact", write: "Write" },
     hero: {
       eyebrow: "Digital business card",
-      role: "Senior Full Cycle Sales Manager & Founder",
+      role: "Sales Manager & Founder",
       tagline:
         "Twenty years in sales — and on the side I build the products I kept wishing existed.",
       saveContact: "Save contact",
@@ -123,7 +123,7 @@ export const CONTENT = {
       label: "About",
       title: "Selling and building — for twenty years.",
       body: [
-        "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals today. First contact, pilot, contract, close: every day I sit between the business side, the decision makers and procurement, and translate between all three.",
+        "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals. First contact, pilot, contract, close: I sit between the business side, the decision makers and procurement, and translate between all three.",
         "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. I have kept building my own products since — not as a hobby, but because I keep hearing problems in those conversations that nothing good solves yet. Two of them exist so far.",
         "And with my hands: alongside my job I am taking foundation course modules in carpentry (Grundkurselemente zum Tischler): two courses done so far, two more to follow. The first projects of my own are done — a stool, a parquet floor sanding and a suspended loft floor, plus many smaller woodworking jobs along the way."
       ]
