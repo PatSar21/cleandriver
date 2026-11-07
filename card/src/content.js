@@ -234,6 +234,10 @@ export const CAREER = [
     body: {
       de: "Mehrwegverpackungen statt Karton: der komplette Vertriebszyklus von der ersten Ansprache bis zum Abschluss.",
       en: "Reusable packaging instead of cardboard: the full sales cycle from first contact to close."
+    },
+    wins: {
+      de: ["Monatsziel in den ersten beiden Monaten jeweils übertroffen", "Zwei große Neukunden gewonnen"],
+      en: ["Beat the monthly target in each of the first two months", "Won two major new clients"]
     }
   },
   {
@@ -242,6 +246,10 @@ export const CAREER = [
     body: {
       de: "Digitale Barrierefreiheit für große Organisationen: Enterprise-Kunden von der ersten Ansprache bis zum Rollout.",
       en: "Digital accessibility for large organisations: enterprise accounts from first outreach through to rollout."
+    },
+    wins: {
+      de: ["Teil des ersten Enterprise-Teams im Unternehmen"],
+      en: ["Part of the company's first enterprise team"]
     }
   },
   {
@@ -250,6 +258,22 @@ export const CAREER = [
     body: {
       de: "Neukundengeschäft von der Ansprache bis zum Abschluss, Messen, Vertriebstrainings, Projektsteuerung, QBRs und Forecasting.",
       en: "New business from first contact to close, trade fairs, sales training, project management, QBRs and forecasting."
+    },
+    wins: {
+      de: [
+        "Größter Deal: über 250.000 € Umsatz, von einem Wettbewerber übernommen und gegen fünf Anbieter gewonnen. Preis gehalten, und statt eines Tests mit ein, zwei Talents kamen alle Talents.",
+        "Mit diesem Deal das individuelle Quartalsziel von 300.000 € um über 300 % übertroffen",
+        "In einem früheren Quartal 112 % Zielerreichung",
+        "Nach dem Start im SMB-Segment ins Mid-Market- und Enterprise-Segment gewechselt",
+        "Dealgrößen von 7.000 € bis über 250.000 €, Vertriebszyklus im Schnitt rund 60 Tage"
+      ],
+      en: [
+        "Biggest deal: over €250,000 in revenue, moved over from a competitor and won against five providers. Held the price, and instead of a test with one or two talents the client moved all of them.",
+        "With that deal, beat the individual quarterly target of €300,000 by more than 300%",
+        "112% of target in an earlier quarter",
+        "Started in the SMB segment, then moved up to mid-market and enterprise",
+        "Deal sizes from €7,000 to over €250,000, average sales cycle around 60 days"
+      ]
     }
   },
   {
