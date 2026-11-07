@@ -37,7 +37,7 @@ export const CONTENT = {
       body: [
         "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: ich sitze dabei zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
         "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich weiter eigene Produkte — nicht als Hobby, sondern weil ich in Gesprächen ständig Probleme höre, für die es noch nichts Gutes gibt. Zwei davon sind bisher entstanden.",
-        "Parallel bilde ich mich eigenverantwortlich weiter: im Coaching mit einem Executive Coach, mit Fortbildungen zu KI und mit der Umsetzung von KI-Projekten.",
+        "Parallel bilde ich mich eigenverantwortlich weiter: seit Mai 2026 im Coaching mit einem Executive Coach, dazu mit Fortbildungen zu KI und mit der Umsetzung von KI-Projekten.",
         "Und mit den Händen: Außerdem absolviere ich Grundkurselemente zum Tischler: zwei Kurse habe ich bisher gemacht, zwei weitere folgen. Erste eigene Projekte stehen schon — ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
     },
@@ -126,7 +126,7 @@ export const CONTENT = {
       body: [
         "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals. First contact, pilot, contract, close: I sit between the business side, the decision makers and procurement, and translate between all three.",
         "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. I have kept building my own products since — not as a hobby, but because I keep hearing problems in those conversations that nothing good solves yet. Two of them exist so far.",
-        "Alongside that, I keep developing on my own initiative: coaching with an executive coach, AI training courses and hands-on AI projects.",
+        "Alongside that, I keep developing on my own initiative: coaching with an executive coach since May 2026, plus AI training courses and hands-on AI projects.",
         "And with my hands: I am also taking foundation course modules in carpentry (Grundkurselemente zum Tischler): two courses done so far, two more to follow. The first projects of my own are done — a stool, a parquet floor sanding and a suspended loft floor, plus many smaller woodworking jobs along the way."
       ]
     },
@@ -198,12 +198,21 @@ export const CONTENT = {
 
 export const CAREER = [
   {
+    from: "05/2026", to: null, company: { de: "Weiterbildung, eigenverantwortlich", en: "Professional development, self-directed" },
+    role: { de: "Executive Coaching", en: "Executive coaching" },
+    body: {
+      de: "Coaching mit einem Executive Coach.",
+      en: "Coaching with an executive coach."
+    },
+    kind: "education"
+  },
+  {
     from: null, to: null, period: { de: "laufend, eigenverantwortlich", en: "ongoing, self-directed" },
     company: { de: "Weiterbildung", en: "Professional development" },
-    role: { de: "Executive Coaching & KI-Fortbildungen", en: "Executive coaching & AI training" },
+    role: { de: "KI-Fortbildungen & KI-Projekte", en: "AI training & AI projects" },
     body: {
-      de: "Coaching mit einem Executive Coach, Fortbildungen zu KI und Umsetzung von KI-Projekten.",
-      en: "Coaching with an executive coach, AI training courses and hands-on AI projects."
+      de: "Fortbildungen zu KI und Umsetzung von KI-Projekten.",
+      en: "AI training courses and hands-on AI projects."
     },
     kind: "education"
   },
