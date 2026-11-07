@@ -37,7 +37,7 @@ export const CONTENT = {
       body: [
         "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis heute ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: ich sitze jeden Tag zwischen Fachabteilung, Entscheidern und Einkauf und übersetze zwischen allen dreien.",
         "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich weiter eigene Produkte — nicht als Hobby, sondern weil ich in Gesprächen ständig Probleme höre, für die es noch nichts Gutes gibt. Zwei davon sind bisher entstanden.",
-        "Und mit den Händen: Parallel zum Beruf absolviere ich den Grundkurs Elemente zum Tischler. Erste eigene Projekte stehen schon — ein Hocker, ein Parkettschliff und ein Hängeboden. Weitere Kurse folgen."
+        "Und mit den Händen: Parallel zum Beruf absolviere ich Grundkurselemente zum Tischler: zwei Kurse habe ich bisher gemacht, zwei weitere folgen. Erste eigene Projekte stehen schon — ein Hocker, ein Parkettschliff und ein Hängeboden."
       ]
     },
     career: {
@@ -125,7 +125,7 @@ export const CONTENT = {
       body: [
         "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals today. First contact, pilot, contract, close: every day I sit between the business side, the decision makers and procurement, and translate between all three.",
         "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. I have kept building my own products since — not as a hobby, but because I keep hearing problems in those conversations that nothing good solves yet. Two of them exist so far.",
-        "And with my hands: alongside my job I am taking a foundation course in carpentry (Grundkurs Elemente zum Tischler). The first projects of my own are done — a stool, a parquet floor sanding and a suspended loft floor. More courses will follow."
+        "And with my hands: alongside my job I am taking foundation course modules in carpentry (Grundkurselemente zum Tischler): two courses done so far, two more to follow. The first projects of my own are done — a stool, a parquet floor sanding and a suspended loft floor."
       ]
     },
     career: {
@@ -198,10 +198,10 @@ export const CAREER = [
   {
     from: null, to: null, period: { de: "laufend, parallel zum Beruf", en: "ongoing, alongside work" },
     company: { de: "Handwerk", en: "Craft" },
-    role: { de: "Grundkurs Elemente zum Tischler", en: "Foundation course in carpentry (Grundkurs Elemente zum Tischler)" },
+    role: { de: "Grundkurselemente zum Tischler", en: "Foundation course modules in carpentry (Grundkurselemente zum Tischler)" },
     body: {
-      de: "Eigene Projekte: Hocker, Parkettschliff und Hängeboden. Weitere Kurse folgen.",
-      en: "Own projects: a stool, parquet floor sanding and a suspended loft floor. More courses to follow."
+      de: "Zwei Kurse bisher absolviert, zwei weitere folgen. Eigene Projekte: Hocker, Parkettschliff und Hängeboden.",
+      en: "Two courses completed so far, two more to follow. Own projects: a stool, parquet floor sanding and a suspended loft floor."
     },
     kind: "education"
   },
