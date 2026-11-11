@@ -38,8 +38,8 @@ export const CONTENT = {
       body: [
         "Seit 2005 bin ich im Vertrieb. Angefangen hat es am Verkaufsstand im Familienbetrieb, dann kamen Kaltakquise, die Leitung eines Teams mit zwölf Leuten und später das Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
         "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, den Foodtruck MOODBOWL, von der Idee bis zum laufenden Betrieb, mit eigener Kundenakquise für Events, Festivals und Caterings. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen.",
-        "Parallel bilde ich mich eigenverantwortlich weiter. Seit Mai 2026 arbeite ich mit einem Executive Coach, dazu kommen Fortbildungen zu KI und KI-Projekte, die ich umsetze.",
-        "Und mit den Händen: Ich absolviere Grundkurselemente zum Tischler. Zwei Kurse habe ich gemacht, zwei weitere folgen. Eigene Projekte bisher: ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
+        "Von März bis Mai 2026 habe ich ein Executive Coaching absolviert. Außerdem bilde ich mich eigenständig zu KI fort und setze eigene KI-Projekte um.",
+        "Und mit den Händen: Eigene Projekte bisher sind ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
     },
     career: {
@@ -128,8 +128,8 @@ export const CONTENT = {
       body: [
         "I've been in sales since 2005. It started at the family market stall, then came cold calling, leading a team of twelve and later enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, and translated for all three.",
         "In between, I ran my own company for four and a half years: the food truck MOODBOWL, from the first idea to a working business, winning customers for events, festivals and catering. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two of them are live. Now I'm focusing fully on turning this into a company of my own.",
-        "I also keep learning on my own initiative. Since May 2026 I've been working with an executive coach, and I take AI courses and build AI projects.",
-        "And with my hands: I'm taking foundation course modules in carpentry (Grundkurselemente zum Tischler). Two courses are done, two more are coming. My own projects so far: a stool, sanding a parquet floor and a suspended loft floor, plus lots of smaller woodworking jobs."
+        "From March to May 2026 I completed an executive coaching programme. I also keep training myself in AI on my own initiative and build my own AI projects.",
+        "And with my hands: my own projects so far are a stool, sanding a parquet floor and a suspended loft floor, plus lots of smaller woodworking jobs."
       ]
     },
     career: {
@@ -200,31 +200,20 @@ export const CONTENT = {
 
 export const CAREER = [
   {
-    from: "05/2026", to: null, company: { de: "Weiterbildung, eigenverantwortlich", en: "Professional development, self-directed" },
-    role: { de: "Executive Coaching", en: "Executive coaching" },
+    from: "10/2026", to: null, company: { de: "Aktuell in Bewerbungsprozessen", en: "Currently in application processes" },
+    role: { de: "Arbeitssuchend", en: "Looking for work" },
     body: {
-      de: "Coaching mit einem Executive Coach.",
-      en: "Coaching with an executive coach."
-    },
-    kind: "education"
-  },
-  {
-    from: null, to: null, period: { de: "laufend, eigenverantwortlich", en: "ongoing, self-directed" },
-    company: { de: "Weiterbildung", en: "Professional development" },
-    role: { de: "KI-Fortbildungen & KI-Projekte", en: "AI training & AI projects" },
-    body: {
-      de: "Fortbildungen zu KI und Umsetzung von KI-Projekten.",
-      en: "AI training courses and hands-on AI projects."
-    },
-    kind: "education"
+      de: "Aktuell in Bewerbungsprozessen und arbeitssuchend.",
+      en: "Currently in application processes and looking for my next role."
+    }
   },
   {
     from: null, to: null, period: { de: "laufend", en: "ongoing" },
-    company: { de: "Handwerk", en: "Craft" },
-    role: { de: "Grundkurselemente zum Tischler", en: "Foundation course modules in carpentry (Grundkurselemente zum Tischler)" },
+    company: { de: "Eigenständige Weiterbildung", en: "Self-directed learning" },
+    role: { de: "KI-Fortbildungen & eigene KI-Projekte", en: "AI training & own AI projects" },
     body: {
-      de: "Zwei Kurse bisher absolviert, zwei weitere folgen. Eigene Projekte: Hocker, Parkettschliff und Hängeboden, dazu laufend viele kleinere Holzarbeiten.",
-      en: "Two courses completed so far, two more to follow. Own projects: a stool, parquet floor sanding and a suspended loft floor, plus many smaller woodworking jobs along the way."
+      de: "Eigenständige Weiterbildung zu KI und Umsetzung eigener KI-Projekte.",
+      en: "Self-directed AI training and my own AI projects."
     },
     kind: "education"
   },
@@ -239,6 +228,15 @@ export const CAREER = [
       de: ["Monatsziel in den ersten beiden Monaten jeweils übertroffen", "Zwei große Neukunden gewonnen"],
       en: ["Beat the monthly target in each of the first two months", "Won two major new clients"]
     }
+  },
+  {
+    from: "03/2026", to: "05/2026", company: { de: "Weiterbildung, eigenverantwortlich", en: "Professional development, self-directed" },
+    role: { de: "Executive Coaching", en: "Executive coaching" },
+    body: {
+      de: "Executive Coaching von März bis Mai 2026 absolviert.",
+      en: "Completed an executive coaching programme from March to May 2026."
+    },
+    kind: "education"
   },
   {
     from: "11/2025", to: "06/2026", company: "Eye-Able (Web Inclusion GmbH)",
