@@ -22,12 +22,12 @@ export const CONTENT = {
       eyebrow: "Digitale Visitenkarte",
       role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
-        "Zwanzig Jahre Vertrieb. Jetzt baue ich mein eigenes Unternehmen.",
+        "Über 20 Jahre Vertrieb, davon rund 15 im B2B. Jetzt baue ich mein eigenes Unternehmen.",
       services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
       stats: [
-        { value: "20+", label: "Jahre Berufserfahrung" },
+        { value: "20+", label: "Jahre Vertrieb, davon rund 15 im B2B" },
         { value: "2", label: "eigene Projekte" },
         { value: "DE / EN / TR", label: "Sprachen" }
       ]
@@ -37,7 +37,7 @@ export const CONTENT = {
       title: "Verkaufen und bauen.",
       body: [
         "Seit 2005 bin ich im Vertrieb. Angefangen hat es am Verkaufsstand im Familienbetrieb, dann kamen Kaltakquise, die Leitung eines Teams mit zwölf Leuten und später das Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
-        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen.",
+        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, den Foodtruck MOODBOWL, von der Idee bis zum laufenden Betrieb, mit eigener Kundenakquise für Events, Festivals und Caterings. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen.",
         "Parallel bilde ich mich eigenverantwortlich weiter. Seit Mai 2026 arbeite ich mit einem Executive Coach, dazu kommen Fortbildungen zu KI und KI-Projekte, die ich umsetze.",
         "Und mit den Händen: Ich absolviere Grundkurselemente zum Tischler. Zwei Kurse habe ich gemacht, zwei weitere folgen. Eigene Projekte bisher: ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
@@ -112,12 +112,12 @@ export const CONTENT = {
       eyebrow: "Digital business card",
       role: "Founder & Full-Cycle Sales Expert",
       tagline:
-        "Twenty years in sales. Now I'm building my own company.",
+        "Over 20 years in sales, around 15 of them in B2B. Now I'm building my own company.",
       services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
       stats: [
-        { value: "20+", label: "years in the field" },
+        { value: "20+", label: "years in sales, around 15 in B2B" },
         { value: "2", label: "own projects" },
         { value: "DE / EN / TR", label: "languages" }
       ]
@@ -127,7 +127,7 @@ export const CONTENT = {
       title: "Selling and building.",
       body: [
         "I've been in sales since 2005. It started at the family market stall, then came cold calling, leading a team of twelve and later enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, and translated for all three.",
-        "In between, I ran my own company for four and a half years: MOODBOWL, from the first idea to a working business. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two of them are live. Now I'm focusing fully on turning this into a company of my own.",
+        "In between, I ran my own company for four and a half years: the food truck MOODBOWL, from the first idea to a working business, winning customers for events, festivals and catering. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two of them are live. Now I'm focusing fully on turning this into a company of my own.",
         "I also keep learning on my own initiative. Since May 2026 I've been working with an executive coach, and I take AI courses and build AI projects.",
         "And with my hands: I'm taking foundation course modules in carpentry (Grundkurselemente zum Tischler). Two courses are done, two more are coming. My own projects so far: a stool, sanding a parquet floor and a suspended loft floor, plus lots of smaller woodworking jobs."
       ]
@@ -261,18 +261,18 @@ export const CAREER = [
     },
     wins: {
       de: [
-        "Größter Deal: über 250.000 € Umsatz, von einem Wettbewerber übernommen und gegen fünf Anbieter gewonnen. Preis gehalten, und statt eines Tests mit ein, zwei Talents kamen alle Talents.",
-        "Mit diesem Deal das individuelle Quartalsziel von 300.000 € um über 300 % übertroffen",
-        "In einem früheren Quartal 112 % Zielerreichung",
+        "Größter Deal der Firmengeschichte: knapp 300.000 €, von einem Wettbewerber übernommen und gegen fünf Anbieter gewonnen. Preis gehalten, und statt eines Tests mit ein, zwei Talents kamen alle Talents.",
+        "Mit diesem Deal knapp 300 % des Quartalsziels von 100.000 € erreicht",
+        "Im selben Jahr 450.000 € bei 400.000 € Jahresziel abgeschlossen, also 112,5 %",
         "Nach dem Start im SMB-Segment ins Mid-Market- und Enterprise-Segment gewechselt",
-        "Dealgrößen von 7.000 € bis über 250.000 €, Vertriebszyklus im Schnitt rund 60 Tage"
+        "Durchschnittliche Dealgröße rund 15.000 €, Vertriebszyklus im Schnitt rund 60 Tage"
       ],
       en: [
-        "Biggest deal: over €250,000 in revenue, moved over from a competitor and won against five providers. Held the price, and instead of a test with one or two talents the client moved all of them.",
-        "With that deal, beat the individual quarterly target of €300,000 by more than 300%",
-        "112% of target in an earlier quarter",
+        "Largest deal in the company's history: almost €300,000, moved over from a competitor and won against five providers. Held the price, and instead of a test with one or two talents the client moved all of them.",
+        "With that deal, reached almost 300% of the €100,000 quarterly target",
+        "In the same year, closed €450,000 against a €400,000 annual target, which is 112.5%",
         "Started in the SMB segment, then moved up to mid-market and enterprise",
-        "Deal sizes from €7,000 to over €250,000, average sales cycle around 60 days"
+        "Average deal size around €15,000, average sales cycle around 60 days"
       ]
     }
   },
@@ -298,8 +298,8 @@ export const CAREER = [
     from: "05/2019", to: "12/2023", company: "MOODBOWL, Berlin",
     role: { de: "Gründer und Geschäftsführer", en: "Founder and CEO" },
     body: {
-      de: "Eigenes Unternehmen von der Idee bis zum laufenden Betrieb: Einkauf und Rezepturen, Kundengewinnung, Events, Buchhaltung, Website und Social Media.",
-      en: "My own company from idea to running operation: purchasing and recipes, winning customers, events, bookkeeping, website and social media."
+      de: "Eigener Foodtruck von der Idee bis zum laufenden Betrieb: Einkauf und Rezepturen, Kundenakquise für Events, Festivals und Caterings, Buchhaltung, Website und Social Media.",
+      en: "My own food truck from idea to running operation: purchasing and recipes, winning customers for events, festivals and catering, bookkeeping, website and social media."
     },
     wins: {
       de: [
