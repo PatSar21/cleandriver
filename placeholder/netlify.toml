@@ -1,0 +1,14 @@
+# Platzhalterseite für cleandriver.eu (Netlify-Projekt "cleandriver-app").
+# Alle Pfade der früheren App führen auf die Startseite.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

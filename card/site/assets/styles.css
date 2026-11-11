@@ -328,6 +328,9 @@ h1.name {
 }
 .tl-company { color: var(--accent); font-size: 14.5px; font-weight: 500; }
 .tl-body { color: var(--text-dim); font-size: 15px; margin: 9px 0 0; max-width: 58ch; }
+.tl-wins { list-style: none; margin: 10px 0 0; padding: 0; max-width: 58ch; display: grid; gap: 6px; }
+.tl-wins li { position: relative; padding-left: 18px; color: var(--text); font-size: 14.5px; line-height: 1.5; }
+.tl-wins li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .tl-toggle {
   appearance: none; cursor: pointer; font: inherit;
   display: inline-flex; align-items: center; gap: 8px;

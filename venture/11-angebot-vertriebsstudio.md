@@ -63,7 +63,8 @@ nicht Tage.
 | 4 Sequenzen-Aufbau | ca. 4 Tage | **3.500 €** |
 | 1+2+4 Paket „Vertrieb startklar“ | ca. 20 Tage | **15.000 €** (ca. 10 % Paketrabatt) |
 | 5 Pipeline-Aufbau | ca. 5 Tage/Monat | **4.500 €/Monat**, Mindestlaufzeit 3 Monate |
-| 6 Interim / Fractional | Tagessatz | **900–1.000 €/Tag**, z. B. 2 Tage/Woche ≈ 7.200–8.000 €/Monat |
+| 6 Interim / Fractional Head of Sales | Tagessatz | **ab 1.200 €/Tag**, z. B. 2 Tage/Woche ≈ 9.600 €/Monat (geändert 07.11.2026, Marktspanne Vertriebsleitung ca. 1.200–1.800 €/Tag laut Anbieterportalen) |
+| 7 Interim Account Executive | Stundensatz | **105 €/Std.**, 840 €/Tag bei 8 Stunden (neu 07.11.2026) |
 
 **Regeln, die sich bei Beratern bewährt haben:**
 - Erste 2–3 Kunden: Pilotpreis mit ca. 20–30 % Rabatt **gegen** Referenz und Fallstudie – nicht gratis.
