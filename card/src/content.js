@@ -22,7 +22,7 @@ export const CONTENT = {
       eyebrow: "Digitale Visitenkarte",
       role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
-        "Über 20 Jahre Vertrieb, davon rund 15 im B2B. Jetzt baue ich mein eigenes Unternehmen.",
+        "Über 20 Jahre Vertrieb, davon rund 15 im B2B. Aktuell suche ich meine nächste Rolle im Vertrieb.",
       services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
@@ -37,7 +37,7 @@ export const CONTENT = {
       title: "Verkaufen und bauen.",
       body: [
         "Seit 2005 bin ich im Vertrieb. Angefangen hat es am Verkaufsstand im Familienbetrieb, dann kamen Kaltakquise, die Leitung eines Teams mit zwölf Leuten und später das Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
-        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, den Foodtruck MOODBOWL, von der Idee bis zum laufenden Betrieb, mit eigener Kundenakquise für Events, Festivals und Caterings. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen.",
+        "Dazwischen hatte ich viereinhalb Jahre mein eigenes Unternehmen, den Foodtruck MOODBOWL, von der Idee bis zum laufenden Betrieb, mit eigener Kundenakquise für Events, Festivals und Caterings. Seitdem baue ich eigene Produkte. Meist für Probleme, die ich in Gesprächen immer wieder höre und für die es noch nichts Gutes gibt. Zwei davon sind live.",
         "Von März bis Mai 2026 habe ich ein Executive Coaching absolviert. Außerdem bilde ich mich eigenständig zu KI fort und setze eigene KI-Projekte um.",
         "Und mit den Händen: Eigene Projekte bisher sind ein Hocker, ein Parkettschliff und ein Hängeboden, dazu laufend viele kleinere Holzarbeiten."
       ]
@@ -112,7 +112,7 @@ export const CONTENT = {
       eyebrow: "Digital business card",
       role: "Founder & Full-Cycle Sales Expert",
       tagline:
-        "Over 20 years in sales, around 15 of them in B2B. Now I'm building my own company.",
+        "Over 20 years in sales, around 15 of them in B2B. I'm currently looking for my next sales role.",
       services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
@@ -127,7 +127,7 @@ export const CONTENT = {
       title: "Selling and building.",
       body: [
         "I've been in sales since 2005. It started at the family market stall, then came cold calling, leading a team of twelve and later enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, and translated for all three.",
-        "In between, I ran my own company for four and a half years: the food truck MOODBOWL, from the first idea to a working business, winning customers for events, festivals and catering. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two of them are live. Now I'm focusing fully on turning this into a company of my own.",
+        "In between, I ran my own company for four and a half years: the food truck MOODBOWL, from the first idea to a working business, winning customers for events, festivals and catering. Since then I've been building my own products, usually for problems I hear about again and again in sales conversations and that nothing solves well yet. Two of them are live.",
         "From March to May 2026 I completed an executive coaching programme. I also keep training myself in AI on my own initiative and build my own AI projects.",
         "And with my hands: my own projects so far are a stool, sanding a parquet floor and a suspended loft floor, plus lots of smaller woodworking jobs."
       ]
