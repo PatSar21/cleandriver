@@ -22,22 +22,22 @@ export const CONTENT = {
       eyebrow: "Digitale Visitenkarte",
       role: "Gründer & Full-Cycle-Vertriebsexperte",
       tagline:
-        "Zwanzig Jahre Vertrieb. Jetzt baue ich mein eigenes Unternehmen.",
+        "Über 20 Jahre Vertrieb, davon rund 15 im B2B. Jetzt baue ich mein eigenes Unternehmen.",
       services: "Leistungen",
       saveContact: "Kontakt speichern",
       writeEmail: "E-Mail schreiben",
       stats: [
-        { value: "20+", label: "Jahre Berufserfahrung" },
+        { value: "20+", label: "Jahre Vertrieb, davon rund 15 im B2B" },
         { value: "2", label: "eigene Projekte" },
         { value: "DE / EN / TR", label: "Sprachen" }
       ]
     },
     about: {
       label: "Über mich",
-      title: "Verkaufen und bauen — seit zwanzig Jahren.",
+      title: "Verkaufen und bauen — seit über 20 Jahren.",
       body: [
         "Seit 2005 im Vertrieb — vom Verkaufsstand des Familienbetriebs über die Kaltakquise und die Leitung eines Zwölfer-Teams bis ins Enterprise-Geschäft. Erstkontakt, Pilot, Vertrag, Abschluss: Ich habe jahrelang zwischen Fachabteilung, Entscheidern und Einkauf gesessen und zwischen allen dreien übersetzt.",
-        "Dazwischen viereinhalb Jahre eigenes Unternehmen: MOODBOWL, von der Idee bis zum laufenden Betrieb. Seitdem habe ich eigene Produkte gebaut — nicht als Hobby, sondern weil ich in Kundengesprächen ständig Probleme gehört habe, für die es nichts Gutes gab. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen."
+        "Viereinhalb Jahre eigenes Unternehmen: der Foodtruck MOODBOWL, von der Idee bis zum laufenden Betrieb, mit eigener Kundenakquise für Events, Festivals und Caterings. Seitdem habe ich eigene Produkte gebaut — nicht als Hobby, sondern weil ich in Kundengesprächen ständig Probleme gehört habe, für die es nichts Gutes gab. Zwei davon sind live. Jetzt konzentriere ich mich ganz darauf, daraus ein eigenes Unternehmen aufzubauen."
       ]
     },
     career: {
@@ -110,22 +110,22 @@ export const CONTENT = {
       eyebrow: "Digital business card",
       role: "Founder & Full-Cycle Sales Expert",
       tagline:
-        "Twenty years in sales. Now I am building my own company.",
+        "Over 20 years in sales, around 15 of them in B2B. Now I am building my own company.",
       services: "Services (German)",
       saveContact: "Save contact",
       writeEmail: "Write an email",
       stats: [
-        { value: "20+", label: "years in the field" },
+        { value: "20+", label: "years in sales, around 15 in B2B" },
         { value: "2", label: "own projects" },
         { value: "DE / EN / TR", label: "languages" }
       ]
     },
     about: {
       label: "About",
-      title: "Selling and building — for twenty years.",
+      title: "Selling and building — for over 20 years.",
       body: [
         "In sales since 2005 — from the family market stall through cold calling and leading a team of twelve, to enterprise deals. First contact, pilot, contract, close: for years I sat between the business side, the decision makers and procurement, translating between all three.",
-        "In between, four and a half years running my own company: MOODBOWL, from idea to a working business. Since then I have built my own products — not as a hobby, but because I kept hearing problems in customer conversations that nothing good solved. Two of them are live. Now I am focusing fully on turning this into a company of my own."
+        "Four and a half years running my own company: the food truck MOODBOWL, from idea to a working business, winning customers for events, festivals and catering. Since then I have built my own products — not as a hobby, but because I kept hearing problems in customer conversations that nothing good solved. Two of them are live. Now I am focusing fully on turning this into a company of my own."
       ]
     },
     career: {
@@ -215,8 +215,8 @@ export const CAREER = [
     from: "06/2022", to: "10/2025", company: "WorkMotion Software GmbH, Berlin",
     role: { de: "Senior Account Executive", en: "Senior Account Executive" },
     body: {
-      de: "Neukundengeschäft von der Ansprache bis zum Abschluss, Messen, Vertriebstrainings, Projektsteuerung, QBRs und Forecasting.",
-      en: "New business from first contact to close, trade fairs, sales training, project management, QBRs and forecasting."
+      de: "Neukundengeschäft von der Ansprache bis zum Abschluss, Messen, Vertriebstrainings, Projektsteuerung, QBRs und Forecasting. Größter Deal der Firmengeschichte: knapp 300 % des Quartalsziels, im selben Jahr 112,5 % des Jahresziels von 400.000 €.",
+      en: "New business from first contact to close, trade fairs, sales training, project management, QBRs and forecasting. Largest deal in the company's history: almost 300 % of quarterly quota, and 112.5 % of the €400k annual quota that year."
     }
   },
   {
@@ -231,8 +231,8 @@ export const CAREER = [
     from: "05/2019", to: "12/2023", company: "MOODBOWL, Berlin",
     role: { de: "Gründer und Geschäftsführer", en: "Founder and CEO" },
     body: {
-      de: "Eigenes Unternehmen von der Idee bis zum laufenden Betrieb: Einkauf und Rezepturen, Kundengewinnung, Events, Buchhaltung, Website und Social Media.",
-      en: "My own company from idea to running operation: purchasing and recipes, winning customers, events, bookkeeping, website and social media."
+      de: "Eigener Foodtruck von der Idee bis zum laufenden Betrieb: Einkauf und Rezepturen, Kundenakquise für Events, Festivals und Caterings, Buchhaltung, Website und Social Media.",
+      en: "My own food truck from idea to running operation: purchasing and recipes, winning customers for events, festivals and catering, bookkeeping, website and social media."
     }
   },
   {
