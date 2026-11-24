@@ -182,11 +182,11 @@ main > section:not(.hero):not(.svc-hero) .sec-label::before {
 .hero { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
 .hero-grid {
   display: grid; gap: clamp(28px, 5vw, 64px);
-  grid-template-columns: 1fr minmax(220px, 340px); align-items: end;
+  grid-template-columns: 1fr auto; align-items: end;
 }
 @media (max-width: 820px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-photo { order: -1; max-width: 220px; }
+  .hero-photo { order: -1; }
 }
 
 .eyebrow {
@@ -222,10 +222,14 @@ h1.name {
 .tagline { margin: 14px 0 0; max-width: 52ch; color: var(--text-dim); font-size: clamp(16px, 1.6vw, 18px); }
 .loc { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; color: var(--text-faint); font-size: 14px; }
 
-.hero-photo { position: relative; flex: none; width: 100%; }
+/* Original display size (as before the redesign): the source photo is only
+   480x480 px, so it stays square and at most 216 px wide to remain sharp
+   on high-density screens. */
+.hero-photo { position: relative; flex: none; width: clamp(150px, 26vw, 216px); align-self: start; margin-top: 44px; }
+@media (max-width: 820px) { .hero-photo { margin-top: 0; } }
 .hero-photo picture { display: block; }
 .hero-photo img, .hero-photo .ph {
-  width: 100%; height: auto; aspect-ratio: 4 / 5;
+  width: 100%; height: auto; aspect-ratio: 1;
   border-radius: var(--r-lg); object-fit: cover; display: block;
   background: #e4dfd4;
 }
