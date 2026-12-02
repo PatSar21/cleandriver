@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powernaut Session Prep</title>
+<style>
+  :root {
+    --bg: #fafaf9; --card: #ffffff; --text: #1c1917; --muted: #78716c; --line: #e7e5e4;
+    --accent: #0f766e; --accent-soft: #ccfbf1; --warn: #b45309; --warn-soft: #fff7ed; --say: #f5f5f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0a09; --card: #1c1917; --text: #f5f5f4; --muted: #a8a29e; --line: #292524;
+      --accent: #2dd4bf; --accent-soft: #134e4a; --warn: #fbbf24; --warn-soft: #2a1d0a; --say: #262321;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0a09; --card: #1c1917; --text: #f5f5f4; --muted: #a8a29e; --line: #292524;
+    --accent: #2dd4bf; --accent-soft: #134e4a; --warn: #fbbf24; --warn-soft: #2a1d0a; --say: #262321;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Inter", system-ui, -apple-system, sans-serif; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; padding: 10px 16px; }
+  nav a { display: inline-block; margin-right: 6px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 13px; }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 24px; margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 0 0 16px; }
+  h2 { font-size: 18px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  h2 .time { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+  h3 { font-size: 15px; margin: 16px 0 6px; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .lead { color: var(--muted); }
+  .warn { border: 1.5px solid var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+  .warn b { color: var(--warn); }
+  .say { background: var(--say); border-left: 3px solid var(--accent); padding: 8px 12px; margin: 6px 0 10px; border-radius: 0 6px 6px 0; font-style: italic; }
+  .table-wrap { overflow-x: auto; margin: 6px 0 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--say); font-weight: 600; }
+  td[contenteditable] { min-width: 90px; background: var(--card); outline: none; }
+  td[contenteditable]:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+  details { border-top: 1px solid var(--line); padding: 8px 0; }
+  details:first-of-type { border-top: none; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::before { content: "▸ "; color: var(--accent); }
+  details[open] summary::before { content: "▾ "; }
+  details > div { padding: 6px 0 0 16px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .check label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .check label:first-child { border-top: none; }
+  .check input { margin-top: 4px; accent-color: var(--accent); width: 17px; height: 17px; flex: none; }
+  .check input:checked + span { color: var(--muted); text-decoration: line-through; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  #timer { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 20px; min-width: 70px; }
+  @media print { nav, .row, .theme { display: none; } section { break-inside: avoid; border: none; padding: 0; } details { display: block; } details > div { display: block; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#heute">Heute</a><a href="#bilanz">Bilanz</a><a href="#territory">Territory</a><a href="#call">Cold Call</a><a href="#discovery">Discovery</a><a href="#curveball">Curveball</a><a href="#fragen">Fragen</a><a href="#fakten">Fakten</a>
+</nav>
+
+<main>
+<h1>Powernaut Hunting Case: Session-Vorbereitung</h1>
+<div class="sub">Ablauf: 0–30 Bilanz · 35–45 Territory · 45–55 Cold Call · 55–83 Discovery · 83–88 Curveball · 88–95 deine Fragen. Formulierungen für das Gespräch sind auf Englisch.</div>
+
+<!-- HEUTE -->
+<section id="heute">
+<h2>Heute erledigen</h2>
+<div class="warn"><b>Zuerst:</b> Das PDF muss laut Briefing mindestens 24 Stunden vor der Session bei talent@powernaut.io sein. Ist der Termin morgen, schick es jetzt. Bist du schon unter 24 Stunden, schreib dazu: "Apologies for the short notice – here is my submission."</div>
+<div class="check" data-key="today">
+  <label><input type="checkbox"><span>Einreichung samt Begleitmail an talent@powernaut.io geschickt (Nachname, Datum, Telefon ergänzt)</span></label>
+  <label><input type="checkbox"><span>Bilanz-Tabelle unten mit echten Zahlen gefüllt</span></label>
+  <label><input type="checkbox"><span>Referenzen vorgewarnt, mit denselben Zahlen</span></label>
+  <label><input type="checkbox"><span>LinkedIn geprüft: Jill Huber, Zaher Daher, Mark Pruissen noch in ihren Rollen?</span></label>
+  <label><input type="checkbox"><span>Eddy-Grid-Meldung (Solar Magazine, 3.11.2026) und BKW-Powerflex-Seite selbst geöffnet</span></label>
+  <label><input type="checkbox"><span>Cold Call einmal laut geübt, mit Timer (unten)</span></label>
+  <label><input type="checkbox"><span>Discovery-Ablauf einmal laut durchgesprochen</span></label>
+</div>
+</section>
+
+<!-- LEITLINIEN -->
+<section>
+<h2>Leitlinien für alle Teile</h2>
+<ul>
+<li><b>Bewertet wird Coachability, nicht Politur.</b> Feedback annehmen, kurz zurückspiegeln, sofort umsetzen, nicht verteidigen.</li>
+<li><b>Nur Aussagen, hinter denen du stehst.</b> Weißt du etwas nicht, sag: "I don't know, here's how I'd find out."</li>
+<li><b>Ziel jedes Gesprächs ist der nächste Schritt</b>, keine Produktpräsentation. Powernaut macht keine kostenlosen Pilots.</li>
+<li><b>Zahlen müssen stimmen.</b> Was du in der Bilanz sagst, prüfen sie bei deinen Referenzen nach.</li>
+</ul>
+</section>
+
+<!-- BILANZ -->
+<section id="bilanz">
+<h2>Deine Bilanz der letzten zwei Jahre <span class="time">0–30 Min</span></h2>
+<p class="lead">Bewertet wird nur Präzision und Konsistenz. Die Zellen sind editierbar und werden in diesem Browser gespeichert. Ich habe bewusst nichts eingetragen.</p>
+<div class="table-wrap">
+<table id="track">
+<tr><th>Zeitraum</th><th>Rolle / Firma</th><th>Quota</th><th>Erreicht (Betrag + %)</th><th>Stack Rank</th><th>Selbst generiert</th><th>Größter Deal</th><th>Referenz</th></tr>
+<tr><td>H1 2025</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr><td>H2 2025</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr><td>H1 2026</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr><td>H2 2026</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+</table>
+</div>
+<ul>
+<li><b>Pro Deal bereithalten:</b> Wie entstand er (kalt, Inbound, Partner)? Wer hat gekauft? Wie lang war der Zyklus? Was war der erste bezahlte Schritt?</li>
+<li><b>Schwache Phasen offen nennen:</b> Ursache und was du geändert hast. Nicht runden.</li>
+<li><b>Definitionen vorher festlegen:</b> ARR oder TCV? Netto oder brutto? Dann durchhalten.</li>
+</ul>
+</section>
+
+<!-- TERRITORY -->
+<section id="territory">
+<h2>Territory Challenge <span class="time">35–45 Min</span></h2>
+<p class="lead">Sie greifen zwei Picks und eine Ablehnung an. Verteidigen oder umschwenken zählt beides, wenn es begründet ist. Deine Reihenfolge: 1. Sunrock, 2. Sorgenia, 3. GEN-I.</p>
+
+<details open><summary>Sunrock: "Helin is installed and Eddy Grid does settlement. Where's the gap?"</summary><div>
+<div class="say">"Eddy Grid settles imbalance with TenneT. Sunrock keeps its own trading and wants transparency per connection, tied to metering. Reconciling its own positions, asset data and Eddy Grid's statements across 200 sites is the gap. Helin is the data layer, and I'd work alongside it, not replace it."</div></div></details>
+
+<details><summary>Sunrock: "Go-live is 1 January, you're too late."</summary><div>
+<div class="say">"The pain shows up in the first months of statements, not on go-live day. I'd open now and follow up when the first imbalance invoices land in January–February."</div></div></details>
+
+<details><summary>Sorgenia: "Its batteries are at gas plants and you have no named contact."</summary><div>
+<div class="say">"Agreed, that's why it's #2, not #1. The fit is the fleet: 300+ plants and an inverter retrofit on ~180 of them. I'd find the asset-management lead through LinkedIn and the people behind the asset-management job postings."</div></div></details>
+
+<details><summary>GEN-I: "They sell their own platform. You're a competitor."</summary><div>
+<div class="say">"That's the main risk. I enter on commissioning and settlement, not optimisation. If the first conversation shows they see us as a competitor, I disqualify fast and move on."</div></div></details>
+
+<details><summary>Sonnedix-Ablehnung: "Spanish supply licence, 180+ projects, next-gen IPP."</summary><div>
+<p>Hier bewusst umschwenken. Das zeigt Lernfähigkeit.</p>
+<div class="say">"Fair. That's a real trigger, so I'd move them from 'no' to 'watch'. The shape is still large ground-mount, so they're not a first-quarter account for me."</div></div></details>
+
+<details><summary>Centrica-Ablehnung: "Its trading arm is Danish, so EU."</summary><div>
+<div class="say">"Right, that's why I didn't reject them on geography. They're a competitor with their own software for 19.5 GW. The batteries they toll are prospects, and Centrica could be a channel to them, not a buyer."</div></div></details>
+
+<details><summary>"Why not Enercity or Yuso?"</summary><div>
+<p>Enercity ist die Reserve. Der Einstieg wäre die Anlagenseite neben Kraken. Yuso hat eine eigene Plattform und ist daher eher Partner.</p></div></details>
+
+<h3>Wie du das Gebiet Woche für Woche führst</h3>
+<ul>
+<li><b>Montag:</b> nach Auslösern suchen (Fachpresse, Stellenanzeigen, Regulierung, Inbetriebnahmen) und 2–3 Konten in die aktive Liste nehmen.</li>
+<li><b>Dienstag bis Donnerstag:</b> feste Call-Blöcke am Vormittag. 30 aktive Konten mit je 2–3 Personen über E-Mail, LinkedIn und Telefon, mit neuem Blickwinkel bei jedem Kontakt.</li>
+<li><b>Freitag:</b> Pipeline-Review mit einer Frage pro Deal: "What's the paid next step and when?" Deals ohne Bewegung ehrlich rausnehmen.</li>
+<li><b>Kennzahlen:</b> erste Meetings pro Woche, neue Opportunities, Anteil mit bezahltem nächstem Schritt.</li>
+<li><b>Schwerpunkt:</b> BE, NL, DE und CH zuerst. Frankreich nur mit Warm Intro, auch bei Sunrocks Frankreich-Ausbau.</li>
+<li><b>Ingenieure</b> ab dem zweiten Meeting dazuholen.</li>
+</ul>
+</section>
+
+<!-- COLD CALL -->
+<section id="call">
+<h2>Cold Call mit Jill Huber (BKW) <span class="time">45–55 Min</span></h2>
+<p class="lead">Deine schriftliche Ansprache blieb unbeantwortet. Sie kennen die echte Person. Ziel ist nur das Meeting.</p>
+<div class="row"><span id="timer">0:00</span><button id="tStart">Start</button><button id="tReset">Reset</button><span class="note">Übungstimer: Opener plus Frage unter 60 Sekunden</span></div>
+
+<h3>Leitfaden</h3>
+<div class="say">"Hi Jill, Patrick from Powernaut. This is a cold call. Can I take 30 seconds, and you decide if it's worth more?"</div>
+<div class="say">"Flexeny brings BKW a lot of business sites, most of them below the 500 kW where Powerflex is easy. When a new customer signs, how long until their battery is actually bidding, and who does the work in between?"</div>
+<p><b>Dann zuhören und nachbohren:</b> "How many sites is that this year? What happens when it takes longer?"</p>
+<div class="say">"That gap is what we look at with operators in Switzerland and the Benelux. I'm not asking you to buy anything, just 20 minutes to walk through one real onboarding. Tuesday or Thursday?"</div>
+
+<h3>Einwände</h3>
+<details><summary>"We built that ourselves. Powerflex has run for 10 years."</summary><div><div class="say">"That's exactly why I called you. You know where it stops scaling. Is it the same effort for a 150 kW site as for a 2 MW one?"</div></div></details>
+<details><summary>"We already have the PV Manager with Synergi."</summary><div><div class="say">"Good. That covers control. I'm asking about the work around it: onboarding, prequalification, contracts and the monthly statement per site."</div></div></details>
+<details><summary>"Send me an email."</summary><div><div class="say">"Happy to. So it's useful, which is bigger for you right now: onboarding new sites, or the month-end statements?"</div><p>Dann genau das schicken.</p></div></details>
+<details><summary>"I'm not responsible for that."</summary><div><div class="say">"Who would be? Martin Kauert, or someone in Chris Cotting's team? Can I mention we spoke?"</div></div></details>
+<details><summary>"No time / no budget."</summary><div><div class="say">"Understood. This is 20 minutes, not a project. If there's no gap, you'll hear it from me first."</div></div></details>
+<details><summary>"How did you get my number?"</summary><div><p>Ehrlich und kurz antworten, dann direkt zurück zur Frage.</p></div></details>
+<p class="note">Nicht machen: die Plattform erklären, Preise nennen, "hardware-free" als Hauptargument nutzen. BKW hat schon eine Lösung ohne Hardware.</p>
+</section>
+
+<!-- DISCOVERY -->
+<section id="discovery">
+<h2>Discovery <span class="time">55–83 Min</span></h2>
+<p class="lead">Sie liefern die Situation nicht mit. Aufdecken, beziffern, bezahlten nächsten Schritt sichern. Etwa zur Hälfte gibt es Coaching und eine Wiederholung.</p>
+
+<h3>1. Rahmen setzen (1 Minute)</h3>
+<div class="say">"Thanks for the time. My goal: understand how a new site goes from signed to earning money today, and see if there's a gap worth fixing. At the end, we decide together whether there's a next step, or not. OK?"</div>
+
+<h3>2. Ist-Zustand aufdecken</h3>
+<ul>
+<li>"Walk me through the last site you onboarded, from contract to first bid. Who touched it?"</li>
+<li>"Which systems are involved: OEM portals, spreadsheets, Powerflex, Swissgrid prequalification?"</li>
+<li>"Where does it wait? What's the longest a site has sat offline before someone noticed?"</li>
+<li>"How is the customer's monthly statement produced? How many hours, and who does it?"</li>
+<li>"What changed with the new rule from 1 January on grid operators using flexibility?"</li>
+</ul>
+
+<h3>3. Beziffern (Werte vom Gegenüber holen)</h3>
+<div class="table-wrap"><table>
+<tr><th>Hebel</th><th>Rechnung</th></tr>
+<tr><td>Onboarding-Aufwand</td><td>Neue Sites pro Jahr × Stunden pro Site × interner Stundensatz</td></tr>
+<tr><td>Verzögerte Erlöse</td><td>Sites × Tage bis zum ersten Gebot × Erlös pro Tag und Site</td></tr>
+<tr><td>Unbemerkte Ausfälle</td><td>Offline-Tage pro Jahr × Erlös pro Tag</td></tr>
+<tr><td>Abrechnung</td><td>Stunden pro Monat × 12 × Stundensatz, plus Fehler und Reklamationen</td></tr>
+<tr><td>Wachstumsgrenze</td><td>"How many more sites before you need another person?"</td></tr>
+</table></div>
+<p class="note">Keine eigenen Zahlen einsetzen. Immer fragen: "Roughly how many? Per month or per year?" Am Ende die Summe zurückspiegeln und bestätigen lassen.</p>
+
+<h3>4. Entscheidung und Weg dorthin</h3>
+<ul>
+<li>"Who else feels this? Who signs off on something like this?" Typischerweise Chris Cotting.</li>
+<li>"What would have to be true for you to fix this in the first half of 2027?"</li>
+<li>"How did BKW buy the last tool like this? Procurement, IT security, legal?"</li>
+</ul>
+
+<h3>5. Bezahlter nächster Schritt</h3>
+<div class="say">"Here's what I'd suggest: a scoped, paid first phase on one workflow, say onboarding your next 20 Flexeny sites, with clear success criteria we agree now and a money-back guarantee if we miss them. If it works, there's a contractual path to the rest. Next step: a 45-minute session with our engineer and Chris Cotting on [date] to agree scope and criteria. Does that work?"</div>
+<p class="note">Kein kostenloser Pilot. Das Datum im Gespräch festmachen, nicht "I'll send something over".</p>
+
+<h3>Beim Coaching-Stopp</h3>
+<div class="say">"Got it. You want me to [their point in my words]. Let me redo that part."</div>
+<p>Dann genau diesen Teil sichtbar anders machen. Nicht erklären, warum du es vorher anders gemacht hast.</p>
+</section>
+
+<!-- CURVEBALL -->
+<section id="curveball">
+<h2>Curveball <span class="time">83–88 Min</span></h2>
+<details open><summary>Der Kunde will einen kostenlosen Pilot.</summary><div><div class="say">"We don't do free pilots, because they don't get prioritised on either side. What we do is a scoped paid phase with a money-back guarantee, so your risk is the same and we both commit."</div></div></details>
+<details><summary>Dein Champion verlässt die Firma.</summary><div><p>Sofort anrufen, um Übergabe und Intro bitten. Den Economic Buyer direkt kontaktieren. Den Deal im Forecast ehrlich neu bewerten.</p></div></details>
+<details><summary>Ein Wettbewerber ist um die Hälfte günstiger.</summary><div><p>Erst verstehen, was genau im Angebot steckt. Dann zurück zum bezifferten Schmerz und zum Erfolgskriterium. Nicht reflexhaft Rabatt geben.</p></div></details>
+<details><summary>Der Einkauf will 30 % Rabatt vor der Unterschrift.</summary><div><p>Nur gegen Gegenleistung: längere Laufzeit, Referenz, mehr Scope. Sonst Scope verkleinern statt Preis senken.</p></div></details>
+<details><summary>Warm Intro nach Frankreich oder Großbritannien angeboten.</summary><div><p>Annehmen. Laut Briefing zählen diese Märkte nur mit Warm Intro, die Regel ist damit erfüllt.</p></div></details>
+<details><summary>Der Kunde will ein Feature, das es nicht gibt.</summary><div><p>Transparent sein. Mit dem Produktteam klären, ob es zur Co-Entwicklung passt. Nichts zusagen, was nicht bestätigt ist.</p></div></details>
+<details><summary>Der Deal ist seit 6 Wochen still.</summary><div><p>Neuer Blickwinkel statt Nachfass: ein Ereignis, eine Zahl, eine andere Person. Danach ehrlich fragen, ob der Deal noch lebt.</p></div></details>
+</section>
+
+<!-- FRAGEN -->
+<section id="fragen">
+<h2>Deine Fragen an Powernaut <span class="time">88–95 Min</span></h2>
+<ol>
+<li>"How did DSG and Romande Energie start: which first workflow, what size, how long from first call to signature?"</li>
+<li>"What does a typical first paid deal look like in scope and value, and what's the expansion path?"</li>
+<li>"What's the quota and ramp for this role, and what did the AEs who hit it do differently?"</li>
+<li>"Which territory would I own, and what pipeline is already there?"</li>
+<li>"How much engineering time can an AE get per deal?"</li>
+<li>"What has to be true in my first 90 days for you to say this hire worked?"</li>
+<li>"How do you think about runway and the next round?" <span class="note">Respektvoll fragen. Öffentlich gefunden: eine Runde über 2,4 Mio. € (Dezember 2024).</span></li>
+</ol>
+</section>
+
+<!-- FAKTEN -->
+<section id="fakten">
+<h2>Fakten zum Mitnehmen</h2>
+<div class="table-wrap"><table>
+<tr><th>Thema</th><th>Fakt (Stand: öffentliche Such-Auszüge)</th></tr>
+<tr><td>Powernaut</td><td>Gegründet Januar 2024 in Gent. Florentijn Degroote (CEO), Serge Morel (CTO). Eine gefundene Runde über 2,4 Mio. € (Dez. 2024, Lead Revent). Kunden öffentlich: DSG (NL, 350 MW), Romande Energie (CH, per Ausschreibung), EDF Luminus (Pilot). Ohne Hardware nur mit Hersteller-Cloud, es gibt auch eine Gateway-Variante. Nord-Pool-Partner seit etwa August 2026.</td></tr>
+<tr><td>Sunrock</td><td>Eddy Grid wird ab 1.1.2027 Bilanzkreisverantwortlicher für 344 MWp an etwa 200 Standorten (Solar Magazine, 3.11.2026). CEO Bram Poeth. Head of Energy Trading Zaher Daher, Director Asset Management Mark Pruissen (Teamseite undatiert). Seit 2020 im Besitz von COFRA. Helin ist installiert.</td></tr>
+<tr><td>Sorgenia</td><td>EF Solare übernommen (Abschluss 2.12.2025): 300+ Anlagen, ca. 920 MW. 962,84 MW laut Elemens, von Sorgenia beauftragt. Wechselrichter-Umrüstung bei ca. 180 Anlagen. 70 MW Batterien genehmigt (Termoli, Lodi).</td></tr>
+<tr><td>GEN-I</td><td>Ziel ca. 800 MW gemanagte Batterien bis Ende 2026 (unter Vertrag). Sunotec-Einheit live am 16.7.2026, geplant war Ende März. Energy-Sharing seit 1.7.2026 mit Abrechnung im 15-Minuten-Takt. CEO Jure Soklič seit 1.9.2026.</td></tr>
+<tr><td>BKW</td><td>Powerflex: PV ab 500 kW (früher 200 kW laut älterem Datenblatt). BKW übernimmt Anbindung, Steuerung, Abrechnung und Monitoring selbst. Flexeny: mehr als 50 analysierte Energiesysteme. PV Manager mit Synergi (16.9.2026). Südvolt-Kauf (Sept. 2025). StromVV Art. 19b–d seit 1.1.2026. Jill Huber (Business Developer Power Flexibility), Martin Kauert (Senior Manager Power Flexibility), Chris Cotting (MD Energy Sales).</td></tr>
+</table></div>
+<p class="note"><b>Nicht geprüft:</b> Keine Quellseite ließ sich in der Recherche vollständig öffnen. Vor der Session selbst anklicken. Die Behauptung "etwa ein Viertel der Kosten von Gateway-Lösungen" ist öffentlich nicht belegt, präsentier sie als Powernauts Angabe aus dem Briefing.</p>
+</section>
+
+<div class="row theme"><button id="theme">Hell/Dunkel wechseln</button><button onclick="window.print()">Drucken</button></div>
+</main>
+
+<script>
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  // Checklist
+  document.querySelectorAll('.check').forEach(box => {
+    const key = 'pn-check-' + box.dataset.key;
+    let saved = []; try { saved = JSON.parse(store.get(key) || '[]'); } catch (e) {}
+    const inputs = [...box.querySelectorAll('input')];
+    inputs.forEach((inp, i) => {
+      inp.checked = !!saved[i];
+      inp.addEventListener('change', () => store.set(key, JSON.stringify(inputs.map(x => x.checked))));
+    });
+  });
+  // Track record table
+  const cells = [...document.querySelectorAll('#track td[contenteditable]')];
+  let tdata = []; try { tdata = JSON.parse(store.get('pn-track') || '[]'); } catch (e) {}
+  cells.forEach((c, i) => {
+    if (tdata[i]) c.textContent = tdata[i];
+    c.addEventListener('input', () => store.set('pn-track', JSON.stringify(cells.map(x => x.textContent))));
+  });
+  // Timer
+  let t0 = null, elapsed = 0, iv = null; const tEl = document.getElementById('timer');
+  const show = s => { tEl.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); tEl.style.color = s > 60 ? 'var(--warn)' : ''; };
+  document.getElementById('tStart').onclick = e => {
+    if (iv) { clearInterval(iv); iv = null; elapsed = Date.now() - t0; e.target.textContent = 'Start'; return; }
+    t0 = Date.now() - elapsed;
+    iv = setInterval(() => show(Math.floor((Date.now() - t0) / 1000)), 250); e.target.textContent = 'Stop';
+  };
+  document.getElementById('tReset').onclick = () => { clearInterval(iv); iv = null; t0 = null; elapsed = 0; show(0); document.getElementById('tStart').textContent = 'Start'; };
+  // Theme
+  const root = document.documentElement; const th = store.get('pn-theme'); if (th) root.dataset.theme = th;
+  document.getElementById('theme').onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; store.set('pn-theme', root.dataset.theme);
+  };
+</script>
+</body>
+</html>
